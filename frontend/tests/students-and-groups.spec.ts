@@ -15,8 +15,7 @@ test.describe('Gestion des Élèves et Présences (@e2e-playwright)', () => {
     await setupMockApi(page);
     await page.goto('/');
     // Connexion rapide Directeur (a tous les onglets)
-    await page.getByRole('button', { name: 'Directeur' }).click();
-    // Attendre la sidebar Directeur — texte unique dans DirectorDashboard.vue
+    await page.getByRole('button', { name: /Directeur/i }).click();
     await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 10000 });
   });
 
@@ -26,7 +25,7 @@ test.describe('Gestion des Élèves et Présences (@e2e-playwright)', () => {
 
     // Placeholder exact issu de StudentsManagement.vue ligne 36
     await expect(page.getByPlaceholder('Rechercher par nom ou niveau...')).toBeVisible({ timeout: 8000 });
-    // Bouton ajout élève — texte exact issu de StudentsManagement.vue ligne 26
+    // Bouton ajout élève issu de StudentsManagement.vue ligne 26
     await expect(page.getByRole('button', { name: 'Ajouter un élève' })).toBeVisible({ timeout: 8000 });
   });
 

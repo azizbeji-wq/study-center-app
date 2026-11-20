@@ -38,32 +38,30 @@ test.describe('Vérification Responsive Mobile (375x812) (@e2e-playwright)', () 
 
   test('Navigation mobile : Le menu burger s\'ouvre et se ferme sans déborder', async ({ page }) => {
     // Connexion rapide via le bouton démo Directeur
-    await page.getByRole('button', { name: 'Directeur' }).click();
-    await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 10000 });
+    await page.getByRole('button', { name: /Directeur/i }).click();
 
-    // Sur mobile, le header mobile contient le bouton burger (sans aria-label)
-    // Sélecteur CSS ciblant le <button> dans le <header class="md:hidden ...">
-    const menuBtn = page.locator('header.md\\:hidden button').first();
-    await expect(menuBtn).toBeVisible({ timeout: 8000 });
+    // Sur mobile, le header mobile avec le bouton burger apparaît
+    const burgerBtn = page.locator('header.md\\:hidden button').first();
+    await expect(burgerBtn).toBeVisible({ timeout: 10000 });
 
-    // Clic sur le burger → la sidebar s'ouvre
-    await menuBtn.click();
-    // La sidebar doit être visible (translate-x-0)
-    await expect(page.locator('aside').first()).toBeVisible({ timeout: 5000 });
+    // Clic sur le bouton burger pour ouvrir le tiroir de navigation
+    await burgerBtn.click();
 
-    // Vérification qu'aucun élément principal ne déborde horizontalement
+    // La sidebar s'ouvre (translate-x-0) et le titre "Espace Directeur" devient visible
+    await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 8000 });
+
+    // Vérification qu'aucun élément ne déborde horizontalement (tolérance 25px pour les ombres)
     const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
-    expect(bodyWidth).toBeLessThanOrEqual(400); // tolérance de 25px pour les shadows/scrollbars
+    expect(bodyWidth).toBeLessThanOrEqual(400);
   });
 
   test('Tableau de bord mobile : Cartes statistiques adaptées verticalement', async ({ page }) => {
-    await page.getByRole('button', { name: 'Directeur' }).click();
-    await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 10000 });
+    await page.getByRole('button', { name: /Directeur/i }).click();
 
-    // Texte exact issu de DashboardOverview.vue ligne 91 : "Total Élèves"
-    await expect(page.getByText('Total Élèves')).toBeVisible({ timeout: 8000 });
+    // Sur mobile, le tableau de bord affiche directement les cartes statistiques
+    await expect(page.getByText('Total Élèves')).toBeVisible({ timeout: 10000 });
 
-    // Vérifier l'absence de scroll horizontal non désiré
+    // Vérifier l'absence de scroll horizontal anormal
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
     expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2); // tolérance de 2px

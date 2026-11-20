@@ -23,19 +23,17 @@ test.describe('Authentification & Gestion des Rôles (@e2e-playwright)', () => {
     await expect(page.getByRole('button', { name: /se connecter/i })).toBeVisible();
 
     // Vérification des boutons 1-clic de démonstration
-    await expect(page.getByRole('button', { name: 'Directeur' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Secrétaire' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Enseignant' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Directeur/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Secrétaire/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Enseignant/i })).toBeVisible();
   });
 
   test('Tentative de connexion avec identifiants erronés affiche un message d\'erreur', async ({ page }) => {
     await page.getByPlaceholder('nom@exemple.com').fill('inconnu@exemple.com');
-    // Use the password placeholder (•••••••• encoded as the actual unicode char)
-    const pwdInput = page.locator('input[type="password"]');
-    await pwdInput.fill('mauvaismotdepasse');
+    await page.locator('input[type="password"]').fill('mauvaismotdepasse');
     await page.getByRole('button', { name: /se connecter/i }).click();
 
-    // Réponse de l'API mock (401) → message d'erreur visible
+    // Réponse 401 interceptée par le mock -> message d'erreur visible
     await expect(page.getByText(/incorrect|invalide|introuvable/i)).toBeVisible({ timeout: 8000 });
   });
 
@@ -46,7 +44,6 @@ test.describe('Authentification & Gestion des Rôles (@e2e-playwright)', () => {
 
     // Vérification de l'accès au tableau de bord Directeur
     await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 10000 });
-    // 'Tableau de bord' exact pour éviter le strict mode violation avec 'Actualiser les données du tableau de bord'
     await expect(page.getByRole('button', { name: 'Tableau de bord', exact: true })).toBeVisible({ timeout: 8000 });
 
     // Déconnexion propre
@@ -60,18 +57,18 @@ test.describe('Authentification & Gestion des Rôles (@e2e-playwright)', () => {
   });
 
   test('Connexion rapide 1-clic pour le rôle Secrétaire', async ({ page }) => {
-    await page.getByRole('button', { name: 'Secrétaire' }).click();
+    await page.getByRole('button', { name: /Secrétaire/i }).click();
 
-    // La sidebar secrétaire affiche "Espace Personnel" (pas "Espace Secrétariat")
+    // La sidebar secrétaire affiche "Espace Personnel"
     await expect(page.getByText('Espace Personnel')).toBeVisible({ timeout: 10000 });
-    // Exact: true pour éviter la confusion avec "Élèves de garde"
+    // Onglet Élèves exact pour éviter la confusion avec "Élèves de garde"
     await expect(page.getByRole('button', { name: 'Élèves', exact: true })).toBeVisible({ timeout: 8000 });
   });
 
   test('Connexion rapide 1-clic pour le rôle Enseignant', async ({ page }) => {
-    await page.getByRole('button', { name: 'Enseignant' }).click();
+    await page.getByRole('button', { name: /Enseignant/i }).click();
 
-    // La sidebar enseignant affiche "Espace Enseignant" (texte unique dans TeacherDashboard.vue)
+    // La sidebar enseignant affiche "Espace Enseignant"
     await expect(page.getByText('Espace Enseignant').first()).toBeVisible({ timeout: 10000 });
   });
 

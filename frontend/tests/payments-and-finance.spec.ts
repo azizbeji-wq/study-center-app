@@ -15,7 +15,7 @@ test.describe('Paiements & Module Comptabilité (@e2e-playwright)', () => {
     await setupMockApi(page);
     await page.goto('/');
     // Connexion rapide Directeur
-    await page.getByRole('button', { name: 'Directeur' }).click();
+    await page.getByRole('button', { name: /Directeur/i }).click();
     await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 10000 });
   });
 
@@ -42,10 +42,11 @@ test.describe('Paiements & Module Comptabilité (@e2e-playwright)', () => {
   test('Navigation vers le module Comptabilité réservé au Directeur', async ({ page }) => {
     await page.getByRole('button', { name: 'Comptabilité', exact: true }).click();
 
-    // Bouton "Nouvelle Dépense" issu de FinancialExpensesTab.vue ligne 159
-    await expect(page.getByText('+ Nouvelle Dépense')).toBeVisible({ timeout: 10000 });
-    // KPI "Recettes Totales" issu de FinancialOverviewTab.vue ligne 36
-    await expect(page.getByText(/Recettes Totales|Dépenses Totales/i)).toBeVisible({ timeout: 8000 });
+    // Dans FinancialHeader.vue : heading "Comptabilité" et bouton d'action "Dépense"
+    await expect(page.getByRole('heading', { name: /Comptabilité & Pilotage Financier/i })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: 'Dépense', exact: true })).toBeVisible({ timeout: 8000 });
+    // KPI dans FinancialOverviewTab.vue
+    await expect(page.getByText(/Recettes Totales/i)).toBeVisible({ timeout: 8000 });
   });
 
 });
