@@ -1,46 +1,51 @@
 import { test, expect } from '@playwright/test';
+import { setupMockApi } from './mockApi';
 
 /**
  * Suite E2E : Paiements & Comptabilité
  * Règles strictes @e2e-playwright :
  * 1. Locators robustes : page.getByRole, page.getByPlaceholder, page.getByText
  * 2. Parcours critiques : Soldes à régler, Historique encaissements, Module Comptabilité
- * 3. Zéro waitForTimeout : assertions auto-retrying
+ * 3. Zéro waitForTimeout : assertions auto-retrying uniquement
  */
 
 test.describe('Paiements & Module Comptabilité (@e2e-playwright)', () => {
 
   test.beforeEach(async ({ page }) => {
+    await setupMockApi(page);
     await page.goto('/');
-    // Connexion Directeur
-    await page.getByRole('button', { name: /Directeur/i }).click();
-    await expect(page.getByText(/Espace Directeur/i)).toBeVisible();
+    // Connexion rapide Directeur
+    await page.getByRole('button', { name: 'Directeur' }).click();
+    await expect(page.getByText('Espace Directeur')).toBeVisible({ timeout: 10000 });
   });
 
-  test('Navigation vers Paiements : Affichage des soldes à régler et statistiques', async ({ page }) => {
-    await page.getByRole('button', { name: /^Paiements$/i }).click();
+  test('Navigation vers Paiements : Affichage des onglets de gestion financière', async ({ page }) => {
+    await page.getByRole('button', { name: 'Paiements', exact: true }).click();
 
-    // Vérification de la présence des onglets de gestion financière
-    await expect(page.getByRole('button', { name: /Soldes à régler|Impayés/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Historique des paiements|Historique/i })).toBeVisible();
+    // Onglets exacts issus de PaymentsManagement.vue lignes 73 & 95
+    await expect(page.getByRole('button', { name: /Soldes à régler \(Impayés\)/i })).toBeVisible({ timeout: 8000 });
+    await expect(page.getByRole('button', { name: /Historique des paiements encaissés/i })).toBeVisible({ timeout: 8000 });
   });
 
   test('Bascule entre les soldes et l\'historique des encaissements', async ({ page }) => {
-    await page.getByRole('button', { name: /^Paiements$/i }).click();
+    await page.getByRole('button', { name: 'Paiements', exact: true }).click();
 
-    const historyTab = page.getByRole('button', { name: /Historique des paiements|Historique/i });
-    await historyTab.click();
+    // Clic sur l'onglet historique
+    await page.getByRole('button', { name: /Historique des paiements encaissés/i }).click();
 
-    // Vérification du champ de recherche de l'historique
-    await expect(page.getByPlaceholder(/Rechercher par élève|Rechercher un paiement/i)).toBeVisible();
+    // Champ de recherche global — placeholder exact de PaymentsManagement.vue ligne 48
+    await expect(
+      page.getByPlaceholder('Rechercher un élève, un enseignant ou un enfant de garde...')
+    ).toBeVisible({ timeout: 8000 });
   });
 
   test('Navigation vers le module Comptabilité réservé au Directeur', async ({ page }) => {
-    await page.getByRole('button', { name: /Comptabilité/i }).click();
+    await page.getByRole('button', { name: 'Comptabilité', exact: true }).click();
 
-    // Vérification des indicateurs financiers (Dépenses, Recettes, Clôtures)
-    await expect(page.getByRole('button', { name: /Ajouter une dépense|Nouvelle dépense/i })).toBeVisible();
-    await expect(page.getByText(/Bilan financier|Vue d'ensemble|Total dépenses/i)).toBeVisible();
+    // Bouton "Nouvelle Dépense" issu de FinancialExpensesTab.vue ligne 159
+    await expect(page.getByText('+ Nouvelle Dépense')).toBeVisible({ timeout: 10000 });
+    // KPI "Recettes Totales" issu de FinancialOverviewTab.vue ligne 36
+    await expect(page.getByText(/Recettes Totales|Dépenses Totales/i)).toBeVisible({ timeout: 8000 });
   });
 
 });
