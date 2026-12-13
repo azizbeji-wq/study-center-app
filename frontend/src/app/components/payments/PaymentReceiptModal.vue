@@ -2,13 +2,13 @@
   <div v-if="isOpen && payment" class="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4" @click="$emit('close')">
     <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto mx-4 md:mx-auto" @click.stop>
       <!-- Cadre Reçu -->
-      <div id="printable-receipt" class="border-2 border-dashed border-indigo-200 rounded-xl p-6 bg-slate-50/50">
+      <div id="printable-receipt" class="border-2 border-dashed border-[#1F3A33]/25 rounded-xl p-6 bg-slate-50/50">
         <!-- En-tête -->
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
           <div class="flex items-center gap-3">
             <img src="/logo.png" alt="Logo" class="w-12 h-12 object-contain" />
             <div>
-              <h2 class="text-xl font-black text-indigo-900 tracking-tight">CENTRE D'ÉTUDES</h2>
+              <h2 class="text-xl font-black text-[#1F3A33] tracking-tight">CENTRE D'ÉTUDES</h2>
               <p class="text-xs text-gray-500 font-medium">Soutien Scolaire & Garderie</p>
             </div>
           </div>
@@ -36,7 +36,7 @@
           </div>
           <div class="flex justify-between py-1 border-b border-gray-100">
             <span class="text-gray-500">Quantité réglée :</span>
-            <span class="font-semibold text-indigo-700">
+            <span class="font-semibold text-[#1F3A33]">
               {{ payment.daycareChildId ? payment.monthsPaid + ' mois de garderie' : payment.sessionsPaid + ' séance(s)' }}
             </span>
           </div>
@@ -48,9 +48,9 @@
           </div>
 
           <!-- Cadre Montant -->
-          <div class="mt-4 p-4 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
-            <span class="text-sm font-bold text-indigo-950 uppercase">Montant Réglé :</span>
-            <span class="text-2xl font-black text-indigo-700">{{ Number(payment.amount).toFixed(2) }} TND</span>
+          <div class="mt-4 p-4 rounded-xl bg-[#F4F1E8] border border-[#1F3A33]/25 flex items-center justify-between">
+            <span class="text-sm font-bold text-[#1F3A33] uppercase">Montant Réglé :</span>
+            <span class="text-2xl font-black text-[#1F3A33]">{{ Number(payment.amount).toFixed(2) }} TND</span>
           </div>
 
           <!-- Signatures -->
@@ -86,7 +86,7 @@
         <button
           type="button"
           @click="printReceipt"
-          class="min-h-[44px] flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 shadow-md transition-colors focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          class="min-h-[44px] flex items-center gap-2 px-5 py-2.5 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] shadow-md transition-colors focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
         >
           <Printer class="w-4 h-4" />
           <span>Imprimer le reçu</span>

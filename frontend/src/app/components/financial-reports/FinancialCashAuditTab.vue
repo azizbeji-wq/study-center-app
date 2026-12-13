@@ -39,7 +39,7 @@ function onDateChange(e: Event) {
             :value="journalDate"
             type="date"
             @change="onDateChange"
-            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]"
           />
         </div>
       </div>
@@ -68,10 +68,10 @@ function onDateChange(e: Event) {
         </div>
 
         <!-- Solde Net Global -->
-        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
-          <span class="text-xs font-semibold text-indigo-800 uppercase tracking-wider">Flux Net de la Journée</span>
-          <p class="text-2xl font-black text-indigo-950 mt-1">{{ (summaryData?.dailyCashJournal?.netTotal || 0).toLocaleString('fr-FR') }} TND</p>
-          <p class="text-[11px] text-indigo-700 mt-0.5">Encaissements nets générés</p>
+        <div class="bg-[#F4F1E8] border border-[#1F3A33]/25 rounded-xl p-4">
+          <span class="text-xs font-semibold text-[#1F3A33] uppercase tracking-wider">Flux Net de la Journée</span>
+          <p class="text-2xl font-black text-[#1F3A33] mt-1">{{ (summaryData?.dailyCashJournal?.netTotal || 0).toLocaleString('fr-FR') }} TND</p>
+          <p class="text-[11px] text-[#1F3A33] mt-0.5">Encaissements nets générés</p>
         </div>
       </div>
 
@@ -104,7 +104,7 @@ function onDateChange(e: Event) {
       <div class="p-4 border-b border-gray-100 flex items-center justify-between">
         <div>
           <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
-            <ShieldAlert class="w-4 h-4 text-indigo-600" />
+            <ShieldAlert class="w-4 h-4 text-[#1F3A33]" />
             <span>Traçabilité & Journal d'Audit des Paiements</span>
           </h3>
           <p class="text-xs text-gray-500 mt-0.5">Historique certifié : qui a créé, modifié, validé ou supprimé un paiement</p>
@@ -142,7 +142,7 @@ function onDateChange(e: Event) {
                 {{ log.user_name || 'Système' }}
               </td>
               <td class="py-3 px-3">
-                <span :class="['px-2 py-0.5 rounded-full text-[10px] font-bold', log.user_role === 'director' ? 'bg-indigo-50 text-indigo-700' : 'bg-gray-100 text-gray-700']">
+                <span :class="['px-2 py-0.5 rounded-full text-[10px] font-bold', log.user_role === 'director' ? 'bg-[#F4F1E8] text-[#1F3A33]' : 'bg-gray-100 text-gray-700']">
                   {{ log.user_role === 'director' ? 'Directeur' : 'Personnel' }}
                 </span>
               </td>

@@ -134,7 +134,7 @@ const totalTeachersRemaining = computed(() => {
         <div class="flex items-center gap-2">
           <button
             @click="handlePrint"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Printer class="w-3.5 h-3.5" />
             <span>Imprimer / PDF (A4)</span>

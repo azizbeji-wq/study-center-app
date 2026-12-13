@@ -70,7 +70,7 @@
       <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-linear-to-r from-violet-50 to-purple-50 hover:from-violet-100 hover:to-purple-100 border border-[#1F3A33]/25/90 text-[#1F3A33] transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#1F3A33] hover:from-violet-100 hover:to-purple-100 border border-[#1F3A33]/25/90 text-[#1F3A33] transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">

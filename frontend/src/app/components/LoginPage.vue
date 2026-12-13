@@ -81,7 +81,7 @@
         <button
           type="submit"
           :disabled="loading"
-          class="w-full min-h-[44px] py-3 px-4 bg-[#1F3A33] hover:bg-[#1F3A33] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#1F3A33] hover:bg-[#1F3A33] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#1F3A33]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
         >
           <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           <LogIn v-else class="w-4 h-4" />

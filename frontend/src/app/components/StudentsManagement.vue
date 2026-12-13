@@ -186,7 +186,7 @@
 
         <div class="space-y-4">
           <!-- Discount & Calculation Card -->
-          <div class="bg-linear-to-r from-indigo-50 to-purple-50 p-4 rounded-xl border border-indigo-100 space-y-2">
+          <div class="bg-[#1F3A33] p-4 rounded-xl border border-[#1F3A33]/25 space-y-2">
             <div class="flex justify-between items-center text-xs">
               <span class="text-gray-600">Tarif brut:</span>
               <span class="font-semibold text-gray-900">{{ selectedStudent.calculated_fee?.gross ?? selectedStudent.base_fee ?? 0 }} TND</span>
@@ -392,7 +392,7 @@
                 <span>Déduction remise ({{ formData.remise }}{{ formData.discount_type === 'percentage' ? '%' : ' TND' }}) :</span>
                 <span class="font-bold">-{{ calculatedDiscountValue }} TND</span>
               </div>
-              <div class="flex items-center justify-between pt-1 border-t border-amber-200/70 text-indigo-950 font-bold">
+              <div class="flex items-center justify-between pt-1 border-t border-amber-200/70 text-[#1F3A33] font-bold">
                 <span class="text-xs uppercase tracking-wide text-[#1F3A33]">Total net mensuel élève :</span>
                 <span class="text-base font-black text-[#1F3A33]">{{ calculatedNetPreview }} TND / mois</span>
               </div>

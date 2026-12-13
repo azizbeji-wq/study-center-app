@@ -8,7 +8,7 @@
       </div>
       <button
         @click="loadStats"
-        class="min-h-[44px] px-4 py-2 text-xs bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 shadow-xs flex items-center justify-center gap-2 font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer"
+        class="min-h-[44px] px-4 py-2 text-xs bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 shadow-xs flex items-center justify-center gap-2 font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C] cursor-pointer"
         aria-label="Actualiser les données du tableau de bord"
       >
         <RotateCw :class="['w-4 h-4 text-gray-600', { 'animate-spin': loading }]" />
@@ -95,10 +95,10 @@
       <!-- Garderie -->
       <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
-            <Baby class="w-5 h-5 text-orange-600" />
+          <div class="w-10 h-10 bg-[#F4F1E8] rounded-xl flex items-center justify-center">
+            <Baby class="w-5 h-5 text-[#1F3A33]" />
           </div>
-          <span class="text-xs text-orange-700 font-semibold bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+          <span class="text-xs text-[#1F3A33] font-semibold bg-[#F4F1E8] px-2.5 py-0.5 rounded-full border border-[#1F3A33]/25">
             Garderie
           </span>
         </div>
@@ -177,8 +177,8 @@
 
       <div v-else class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
-            <Calendar class="w-5 h-5 text-purple-600" />
+          <div class="w-10 h-10 bg-[#F4F1E8] rounded-xl flex items-center justify-center">
+            <Calendar class="w-5 h-5 text-[#1F3A33]" />
           </div>
         </div>
         <p class="text-2xl font-bold text-gray-900 mb-1 tabular-nums">{{ statsData.weeklyLessons }}</p>
@@ -192,7 +192,7 @@
       <!-- Teachers Performance -->
       <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center gap-2 mb-4">
-          <BookOpen class="w-5 h-5 text-indigo-600" />
+          <BookOpen class="w-5 h-5 text-[#1F3A33]" />
           <h3 class="text-base font-black text-gray-900">Enseignants & Matières</h3>
         </div>
         <div class="space-y-3">
@@ -203,13 +203,13 @@
           >
             <div class="flex-1 min-w-0 pr-3">
               <p class="text-sm font-bold text-gray-900 truncate">{{ teacher.name }}</p>
-              <p class="text-xs text-indigo-600 font-medium truncate">{{ teacher.subject }}</p>
+              <p class="text-xs text-[#1F3A33] font-medium truncate">{{ teacher.subject }}</p>
               <div v-if="showRevenue && teacher.teacher_share !== undefined" class="mt-1 flex items-center gap-2 text-[11px]">
                 <span class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-flex items-center gap-1">
                   <Coins class="w-3 h-3 text-emerald-600" />
                   <span>Part: {{ teacher.teacher_share }} TND/m</span>
                 </span>
-                <span v-if="teacher.center_share !== undefined" class="text-indigo-700 font-semibold bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">
+                <span v-if="teacher.center_share !== undefined" class="text-[#1F3A33] font-semibold bg-[#F4F1E8] px-1.5 py-0.5 rounded border border-[#1F3A33]/25">
                   Centre: +{{ teacher.center_share }} TND
                 </span>
               </div>
@@ -220,7 +220,7 @@
                 <p class="text-[10px] uppercase font-semibold text-gray-400">élèves</p>
               </div>
               <div>
-                <p class="text-sm font-bold text-indigo-600">{{ teacher.lessons }}</p>
+                <p class="text-sm font-bold text-[#1F3A33]">{{ teacher.lessons }}</p>
                 <p class="text-[10px] uppercase font-semibold text-gray-400">leçons/sem</p>
               </div>
             </div>
@@ -259,12 +259,12 @@
                 'w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0',
                 activity.type === 'payment' ? 'bg-emerald-100 text-emerald-600' :
                 activity.type === 'student' ? 'bg-blue-100 text-blue-600' :
-                activity.type === 'daycare' ? 'bg-orange-100 text-orange-600' :
+                activity.type === 'daycare' ? 'bg-[#F4F1E8] text-[#1F3A33]' :
                 activity.type === 'expense' ? 'bg-rose-100 text-rose-600' :
                 activity.type === 'teacher' ? 'bg-teal-100 text-teal-600' :
-                activity.type === 'account' ? 'bg-indigo-100 text-indigo-600' :
+                activity.type === 'account' ? 'bg-[#F4F1E8] text-[#1F3A33]' :
                 activity.type === 'attendance' ? 'bg-cyan-100 text-cyan-600' :
-                'bg-purple-100 text-purple-600'
+                'bg-[#F4F1E8] text-[#1F3A33]'
               ]"
             >
               <DollarSign v-if="activity.type === 'payment'" class="w-4.5 h-4.5" />
@@ -282,8 +282,8 @@
                 <span
                   class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold"
                   :class="activity.user_role === 'secretary'
-                    ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                    : 'bg-indigo-50 text-indigo-700 border border-indigo-200'"
+                    ? 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25'
+                    : 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25'"
                 >
                   <User class="w-3 h-3" />
                   <span>Par {{ activity.user_name || 'Directeur' }}</span>

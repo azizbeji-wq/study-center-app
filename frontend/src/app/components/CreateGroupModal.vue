@@ -8,7 +8,7 @@
       class="bg-white rounded-2xl shadow-2xl w-full max-w-lg my-6 flex flex-col border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-gradient-to-r from-violet-700 via-purple-700 to-violet-800 text-white flex items-center justify-between shrink-0 shadow-sm">
+      <div class="px-6 py-4.5 bg-[#1F3A33] text-white flex items-center justify-between shrink-0 shadow-sm">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center font-bold text-lg border border-white/20 shadow-inner">
             <Users class="w-5 h-5 text-white" />
@@ -59,7 +59,7 @@
         <div class="space-y-1.5">
           <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
             <span>Nom du groupe <span class="text-red-500">*</span></span>
-            <span v-if="suggestedGroupsForSelectedLevel.length > 0" class="text-[11px] font-normal text-violet-600 flex items-center gap-1">
+            <span v-if="suggestedGroupsForSelectedLevel.length > 0" class="text-[11px] font-normal text-[#1F3A33] flex items-center gap-1">
               <Sparkles class="w-3 h-3" />
               Suggestions rapides
             </span>
@@ -70,7 +70,7 @@
               type="text"
               required
               placeholder="ex: Bac M1, Groupe 3ème Math B, 9B1..."
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-600 focus:bg-white transition-all placeholder:text-gray-400"
+              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all placeholder:text-gray-400"
             />
           </div>
           <!-- Suggestions cliquables -->
@@ -81,7 +81,7 @@
               :key="sug"
               type="button"
               @click="form.name = sug"
-              class="px-2 py-0.5 text-[10px] font-semibold bg-violet-50 hover:bg-violet-100 text-violet-700 rounded-md border border-violet-200/60 transition-colors cursor-pointer"
+              class="px-2 py-0.5 text-[10px] font-semibold bg-[#F4F1E8] hover:bg-[#F4F1E8] text-[#1F3A33] rounded-md border border-[#1F3A33]/25/60 transition-colors cursor-pointer"
             >
               {{ sug }}
             </button>
@@ -101,7 +101,7 @@
             <select
               v-model="form.level"
               required
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-600 focus:bg-white transition-all cursor-pointer font-medium"
+              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all cursor-pointer font-medium"
             >
               <option disabled value="">Sélectionnez un niveau scolaire</option>
 
@@ -154,13 +154,13 @@
         <div class="space-y-1.5">
           <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
             <span>Matière enseignée <span class="text-red-500">*</span></span>
-            <span class="text-[11px] font-normal text-violet-600">Vos matières affiliées</span>
+            <span class="text-[11px] font-normal text-[#1F3A33]">Vos matières affiliées</span>
           </label>
           <div class="relative">
             <select
               v-model="form.subject"
               required
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-600 focus:bg-white transition-all cursor-pointer font-medium"
+              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all cursor-pointer font-medium"
             >
               <option disabled value="">Sélectionnez la matière</option>
               <option v-for="subj in normalizedSubjects" :key="subj" :value="subj">
@@ -183,7 +183,7 @@
               min="1"
               max="50"
               placeholder="15 élèves"
-              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-600 focus:bg-white transition-all"
+              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all"
             />
           </div>
 
@@ -195,7 +195,7 @@
               v-model="form.notes"
               type="text"
               placeholder="ex: Salle 2, créneau samedi"
-              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-600 focus:bg-white transition-all"
+              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all"
             />
           </div>
         </div>
@@ -214,7 +214,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-md shadow-violet-600/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            class="px-5 py-2.5 rounded-xl bg-[#1F3A33] hover:bg-[#1F3A33] text-white text-xs font-bold shadow-md shadow-[#1F3A33]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
             <Plus v-else class="w-4 h-4" />

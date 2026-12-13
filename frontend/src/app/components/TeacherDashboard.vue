@@ -81,7 +81,7 @@
         <button
           v-if="primaryRole !== 'teacher'"
           @click="$emit('switch-back'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-linear-to-r from-indigo-50 to-blue-50 hover:from-indigo-100 hover:to-blue-100 border border-[#1F3A33]/25 text-[#1F3A33] transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#1F3A33] hover:from-indigo-100 hover:to-blue-100 border border-[#1F3A33]/25 text-[#1F3A33] transition-all shadow-2xs group cursor-pointer"
           :title="primaryRole === 'director' ? 'Retourner à l\'espace Direction' : 'Retourner à l\'espace Personnel'"
         >
           <div class="flex items-center gap-2 min-w-0">
@@ -178,7 +178,7 @@
 
       <!-- Bannière Mode Double Rôle (Directeur ou Personnel en Mode Enseignant) -->
       <div v-if="primaryRole !== 'teacher'" class="px-4 md:px-6 pt-4 shrink-0">
-        <div class="bg-linear-to-r from-indigo-800 via-indigo-700 to-violet-700 text-white rounded-2xl p-3.5 px-4.5 shadow-sm border border-[#1F3A33]/25/30 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-[#1F3A33] text-white rounded-2xl p-3.5 px-4.5 shadow-sm border border-[#1F3A33]/25/30 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white shadow-xs shrink-0">
               <component :is="primaryRole === 'director' ? Building2 : ClipboardList" class="w-5 h-5" />
@@ -209,7 +209,7 @@
       <div v-if="teacherProfile" class="px-4 md:px-6 pt-4 shrink-0 hidden sm:block">
         <div class="bg-white rounded-2xl p-4 border border-gray-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-violet-600 to-purple-500 text-white flex items-center justify-center font-black text-sm shadow-sm">
+            <div class="w-11 h-11 rounded-2xl bg-[#1F3A33] text-white flex items-center justify-center font-black text-sm shadow-sm">
               {{ currentDisplayName.charAt(0).toUpperCase() }}
             </div>
             <div>
@@ -247,7 +247,7 @@
 
             <button
               @click="selectTab('attendance')"
-              class="px-3 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-sm shadow-violet-600/20 cursor-pointer"
+              class="px-3 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-sm shadow-[#1F3A33]/20 cursor-pointer"
             >
               <UserCheck class="w-3.5 h-3.5" />
               <span>Faire l'appel</span>
@@ -295,7 +295,7 @@
             <div
               v-for="session in todaySessions"
               :key="session.id"
-              class="bg-white rounded-2xl p-5 border-2 border-violet-100 hover:border-[#1F3A33]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              class="bg-white rounded-2xl p-5 border-2 border-[#1F3A33]/25 hover:border-[#1F3A33]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -321,7 +321,7 @@
                 <button
                   @click="handleTakeAttendanceFromSchedule({ group_name: session.group_name, subject_name: session.subject })"
                   data-tour="teacher-attendance-btn"
-                  class="min-h-[44px] w-full px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] active:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm shadow-violet-600/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C] cursor-pointer"
+                  class="min-h-[44px] w-full px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] active:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm shadow-[#1F3A33]/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C] cursor-pointer"
                   :aria-label="`Faire l'appel pour le cours de ${session.subject} avec le groupe ${session.group_name}`"
                 >
                   <UserCheck class="w-4 h-4" />
@@ -349,7 +349,7 @@
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 @click="selectTab('schedule')"
-                class="min-h-[44px] px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-violet-600/20 flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C]"
+                class="min-h-[44px] px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#1F3A33]/20 flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C]"
               >
                 <Calendar class="w-4 h-4" />
                 <span>Consulter tout le planning</span>
@@ -388,7 +388,7 @@
             <div class="flex items-center gap-2 shrink-0">
               <button
                 @click="showCreateGroupModal = true"
-                class="px-3.5 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-violet-600/20 cursor-pointer"
+                class="px-3.5 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#1F3A33]/20 cursor-pointer"
               >
                 <Plus class="w-3.5 h-3.5" />
                 <span>Créer un groupe</span>
@@ -425,7 +425,7 @@
             <div class="pt-2">
               <button
                 @click="showCreateGroupModal = true"
-                class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-violet-600/20 cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#1F3A33]/20 cursor-pointer"
               >
                 <Plus class="w-4 h-4" />
                 <span>Créer un groupe</span>
@@ -504,7 +504,7 @@
 
                 <button
                   @click="openAttendanceForGroup(grp.group_name, grp.subjects?.[0])"
-                  class="px-3 py-1.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm shadow-violet-600/20 cursor-pointer"
+                  class="px-3 py-1.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm shadow-[#1F3A33]/20 cursor-pointer"
                 >
                   <UserCheck class="w-3.5 h-3.5" />
                   <span>Faire l'appel</span>

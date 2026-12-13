@@ -8,13 +8,13 @@
           @input="$emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
           type="text"
           placeholder="Rechercher une école par nom ou ville..."
-          class="w-full pl-9 pr-8 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          class="w-full pl-9 pr-8 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
         />
       </div>
 
       <button
         @click="$emit('openSchoolModal', null)"
-        class="flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-xs text-sm cursor-pointer"
+        class="flex items-center justify-center gap-2 px-4 py-2 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] transition-colors shadow-xs text-sm cursor-pointer"
       >
         <Plus class="w-4 h-4" />
         <span>Nouvelle école</span>
@@ -28,7 +28,7 @@
       <p class="text-xs text-gray-500 mt-1">Ajoutez une école pour pouvoir y rattacher des emplois du temps.</p>
       <button
         @click="$emit('openSchoolModal', null)"
-        class="mt-4 px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700 cursor-pointer"
+        class="mt-4 px-4 py-2 bg-[#1F3A33] text-white text-xs font-semibold rounded-lg hover:bg-[#1F3A33] cursor-pointer"
       >
         Ajouter une école
       </button>
@@ -43,7 +43,7 @@
         <div>
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-[#F4F1E8] border border-[#1F3A33]/25 text-[#1F3A33] flex items-center justify-center shrink-0">
                 <Building2 class="w-5 h-5" />
               </div>
               <div>
@@ -55,7 +55,7 @@
               </div>
             </div>
 
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25">
               {{ getSchoolImportCount(school.id) }} emploi(s)
             </span>
           </div>
@@ -69,7 +69,7 @@
         <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
           <button
             @click="$emit('viewSchoolImports', school.id)"
-            class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 hover:underline cursor-pointer"
+            class="text-xs font-semibold text-[#1F3A33] hover:text-[#1F3A33] flex items-center gap-1 hover:underline cursor-pointer"
           >
             <span>Voir les emplois du temps</span>
             <ChevronRight class="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@
           <div class="flex items-center gap-1">
             <button
               @click="$emit('openSchoolModal', school)"
-              class="p-1.5 text-gray-500 hover:text-indigo-600 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+              class="p-1.5 text-gray-500 hover:text-[#1F3A33] hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
               title="Modifier l'école"
               aria-label="Modifier"
             >

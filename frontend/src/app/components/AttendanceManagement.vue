@@ -13,7 +13,7 @@
         <button
           @click="openBatchModal"
           data-tour="attendance-take-btn"
-          class="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2.5 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] transition-colors shadow-sm"
         >
           <UserCheck class="w-4 h-4" />
           Faire l'appel de groupe
@@ -60,7 +60,7 @@
             <p class="text-xs font-semibold text-gray-500 uppercase">Total Séances</p>
             <p class="text-2xl font-bold text-gray-900 mt-1">{{ attendances.length }}</p>
           </div>
-          <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
+          <div class="w-10 h-10 bg-[#F4F1E8] text-[#1F3A33] rounded-lg flex items-center justify-center">
             <Calendar class="w-5 h-5" />
           </div>
         </div>
@@ -93,10 +93,10 @@
       <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-xs font-semibold text-purple-600 uppercase">Groupes Actifs</p>
-            <p class="text-2xl font-bold text-purple-700 mt-1">{{ uniqueGroups.length }}</p>
+            <p class="text-xs font-semibold text-[#1F3A33] uppercase">Groupes Actifs</p>
+            <p class="text-2xl font-bold text-[#1F3A33] mt-1">{{ uniqueGroups.length }}</p>
           </div>
-          <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center">
+          <div class="w-10 h-10 bg-[#F4F1E8] text-[#1F3A33] rounded-lg flex items-center justify-center">
             <Users class="w-5 h-5" />
           </div>
         </div>
@@ -111,7 +111,7 @@
           <label class="block text-xs font-semibold text-gray-700 mb-1">Filtrer par Groupe</label>
           <select
             v-model="filterGroup"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
           >
             <option value="">Tous les groupes</option>
             <option v-for="grp in allAvailableGroups" :key="grp" :value="grp">{{ grp }}</option>
@@ -124,7 +124,7 @@
           <input
             type="date"
             v-model="filterDate"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
           />
         </div>
 
@@ -133,7 +133,7 @@
           <label class="block text-xs font-semibold text-gray-700 mb-1">Enseignant</label>
           <select
             v-model="filterTeacherId"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
           >
             <option value="">Tous les enseignants</option>
             <option v-for="t in teachers" :key="t.id" :value="t.id">{{ t.name }} ({{ t.subject }})</option>
@@ -149,7 +149,7 @@
               type="text"
               placeholder="Nom de l'élève..."
               v-model="searchTerm"
-              class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
             />
           </div>
         </div>
@@ -160,7 +160,7 @@
         <button
           v-if="filterGroup || filterDate || filterTeacherId || searchTerm"
           @click="resetFilters"
-          class="text-indigo-600 hover:text-indigo-800 font-medium"
+          class="text-[#1F3A33] hover:text-[#1F3A33] font-medium"
         >
           Réinitialiser les filtres
         </button>
@@ -186,7 +186,7 @@
             <!-- Student -->
             <td class="px-6 py-4">
               <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                <div class="w-8 h-8 rounded-full bg-[#F4F1E8] text-[#1F3A33] flex items-center justify-center text-xs font-bold">
                   {{ att.student?.name?.charAt(0) || '?' }}
                 </div>
                 <div>
@@ -224,7 +224,7 @@
                   'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium',
                   att.status === 'present' ? 'bg-green-100 text-green-800' :
                   att.status === 'absent' ? 'bg-red-100 text-red-800' :
-                  att.status === 'excused' ? 'bg-yellow-100 text-yellow-800' : 'bg-orange-100 text-orange-800'
+                  att.status === 'excused' ? 'bg-yellow-100 text-yellow-800' : 'bg-[#F4F1E8] text-[#1F3A33]'
                 ]"
               >
                 <component :is="getStatusIcon(att.status)" class="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@
 
             <!-- Sessions count (sans calcul) -->
             <td class="px-6 py-4">
-              <span v-if="att.student" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span v-if="att.student" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25">
                 Présent {{ getStudentPresenceRate(att.student.id) }} séance(s)
               </span>
               <span v-else class="text-xs text-gray-400">-</span>
@@ -245,7 +245,7 @@
               <div class="flex items-center justify-end gap-1.5">
                 <button
                   @click="openStudentSummary(att.student)"
-                  class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                  class="p-1.5 text-[#1F3A33] hover:bg-[#F4F1E8] rounded-lg transition-colors"
                   title="Fiche financière & présence"
                 >
                   <FileText class="w-4 h-4" />
@@ -290,7 +290,7 @@
                 type="date"
                 v-model="batchForm.session_date"
                 required
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C]"
               />
             </div>
 
@@ -300,7 +300,7 @@
                 v-model="batchForm.group_name"
                 @change="onBatchGroupChange"
                 required
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 font-medium"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] font-medium"
               >
                 <option value="" disabled>Choisir un groupe</option>
                 <option v-for="grp in allAvailableGroups" :key="grp" :value="grp">{{ grp }}</option>
@@ -313,7 +313,7 @@
                 v-model="batchForm.subject_name"
                 @change="onBatchSubjectChange"
                 required
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 font-medium"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] font-medium"
               >
                 <option value="" disabled>Choisir la matière</option>
                 <option v-for="sub in activeGroupSubjects" :key="sub" :value="sub">{{ sub }}</option>
@@ -325,7 +325,7 @@
               <select
                 v-model="batchForm.teacher_id"
                 :disabled="!batchForm.subject_name || batchTeacherOptions.list.length === 0"
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-indigo-500 disabled:bg-gray-100 disabled:text-gray-400 font-medium"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] disabled:bg-gray-100 disabled:text-gray-400 font-medium"
               >
                 <option :value="undefined">
                   {{ !batchForm.subject_name
@@ -350,7 +350,7 @@
             <div
               v-if="studentsInSelectedGroup.length > 0"
               aria-live="polite"
-              class="mb-3 p-3 bg-indigo-50/80 border border-indigo-200 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-gray-800"
+              class="mb-3 p-3 bg-[#F4F1E8]/80 border border-[#1F3A33]/25 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-gray-800"
             >
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-gray-500 font-semibold">{{ studentsInSelectedGroup.length }} élèves :</span>
@@ -432,7 +432,7 @@
             <button
               type="submit"
               :disabled="submitting || studentsInSelectedGroup.length === 0"
-              class="min-h-[44px] px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs font-bold rounded-xl disabled:opacity-50 transition-all shadow-md shadow-indigo-600/20 cursor-pointer flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600"
+              class="min-h-[44px] px-5 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33] active:bg-[#1F3A33] text-white text-xs font-bold rounded-xl disabled:opacity-50 transition-all shadow-md shadow-[#1F3A33]/20 cursor-pointer flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C]"
             >
               <CheckCircle2 class="w-4 h-4" />
               <span>{{ submitting ? 'Enregistrement...' : 'Enregistrer la feuille d\'appel' }}</span>
@@ -454,7 +454,7 @@
         </div>
 
         <!-- Financial & Attendance Card -->
-        <div class="bg-linear-to-br from-indigo-50 to-blue-50 border border-indigo-100 rounded-xl p-4 space-y-3">
+        <div class="bg-[#1F3A33] border border-[#1F3A33]/25 rounded-xl p-4 space-y-3">
           <div class="flex justify-between items-center text-sm">
             <span class="text-gray-600">Tarif Brut de base:</span>
             <span class="font-bold text-gray-900">{{ studentFeeDetails.gross }} TND</span>
@@ -465,9 +465,9 @@
             <span class="font-bold">-{{ studentFeeDetails.discount }} TND</span>
           </div>
 
-          <div class="pt-2 border-t border-indigo-200/60 flex justify-between items-center">
+          <div class="pt-2 border-t border-[#1F3A33]/25/60 flex justify-between items-center">
             <span class="text-base font-bold text-gray-900">Total Net à Payer:</span>
-            <span class="text-xl font-black text-indigo-700">{{ studentFeeDetails.net }} TND</span>
+            <span class="text-xl font-black text-[#1F3A33]">{{ studentFeeDetails.net }} TND</span>
           </div>
         </div>
 

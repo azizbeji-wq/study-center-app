@@ -19,7 +19,7 @@
 
         <button
           @click="openAddModal()"
-          class="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] transition-colors shadow-sm"
         >
           <Plus class="w-4 h-4" />
           Enregistrer un paiement
@@ -47,13 +47,13 @@
         type="text"
         placeholder="Rechercher un élève, un enseignant ou un enfant de garde..."
         v-model="searchTerm"
-        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base shadow-sm"
+        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F6F5C] text-base shadow-sm"
       />
     </div>
 
     <!-- Loading -->
     <div v-if="loading" class="flex justify-center py-12">
-      <div class="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-8 h-8 border-4 border-[#1F3A33]/25 border-t-transparent rounded-full animate-spin"></div>
     </div>
 
     <template v-else>
@@ -65,7 +65,7 @@
           :class="[
             'px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
             activeMainTab === 'dues'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-[#1F3A33] text-white shadow-sm'
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           ]"
         >
@@ -87,7 +87,7 @@
           :class="[
             'px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
             activeMainTab === 'history'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-[#1F3A33] text-white shadow-sm'
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           ]"
         >

@@ -118,7 +118,7 @@
           </button>
         </div>
 
-        <div class="space-y-1.5 text-xs text-gray-600 bg-[#F4F1E8]/40 p-3 rounded-lg border border-orange-100/60">
+        <div class="space-y-1.5 text-xs text-gray-600 bg-[#F4F1E8]/40 p-3 rounded-lg border border-[#1F3A33]/25/60">
           <div class="flex items-center gap-2">
             <span class="text-gray-400 font-medium">Parent:</span>
             <span class="font-medium text-gray-900">{{ child.parentName }}</span>
@@ -174,7 +174,7 @@
           <h3 class="text-xl font-bold text-gray-900">Détails de l'enfant</h3>
           <button @click="selectedChild = null" class="text-gray-400 hover:text-gray-600">✕</button>
         </div>
-        <div class="flex items-center gap-4 bg-[#F4F1E8]/50 p-4 rounded-xl border border-orange-100">
+        <div class="flex items-center gap-4 bg-[#F4F1E8]/50 p-4 rounded-xl border border-[#1F3A33]/25">
           <div class="w-14 h-14 bg-[#F4F1E8] rounded-full flex items-center justify-center text-[#1F3A33]">
             <Baby class="w-8 h-8" />
           </div>
