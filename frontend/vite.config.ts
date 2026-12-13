@@ -21,7 +21,7 @@ export default defineConfig({
     figmaAssetResolver(),
     vue(),
     tailwindcss(),
-  ],
+  ] as any,
   server: {
     proxy: {
       '/api': {
