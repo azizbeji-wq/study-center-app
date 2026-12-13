@@ -1,5 +1,5 @@
 <template>
-  <div class="size-full min-h-screen flex items-center justify-center bg-[#4F3F7A] p-4">
+  <div class="size-full min-h-screen flex items-center justify-center bg-[#F5F4F8] p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 space-y-6 animate-in fade-in zoom-in-95">
       <!-- En-tête avec Logo -->
       <div class="flex flex-col items-center text-center">

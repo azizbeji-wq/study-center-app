@@ -10,18 +10,18 @@
     <!-- Sidebar / Drawer -->
     <aside 
       :class="[
-        'fixed inset-y-0 left-0 z-50 w-64 bg-[#4F3F7A] text-white border-r border-[#6A5A96] flex flex-col transition-transform duration-300 md:translate-x-0 md:static shrink-0',
+        'fixed inset-y-0 left-0 z-50 w-64 bg-white text-[#1E1A2B] border-r border-[#E5E7EB] flex flex-col transition-transform duration-300 md:translate-x-0 md:static shrink-0',
         isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
       ]"
     >
       <!-- Sidebar Header (Logo) -->
-      <div class="h-16 flex items-center px-6 border-b border-[#6A5A96] gap-3 shrink-0">
-        <div class="w-9 h-9 bg-white rounded-lg p-1 flex items-center justify-center shadow-xs shrink-0">
+      <div class="h-16 flex items-center px-6 border-b border-[#E5E7EB] gap-3 shrink-0">
+        <div class="w-9 h-9 bg-white rounded-lg border border-[#E5E7EB] p-1 flex items-center justify-center shadow-xs shrink-0">
           <img src="/logo.png" alt="Logo" class="w-full h-full object-contain" />
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold text-white leading-tight truncate">Centre d'Études</h1>
-          <p class="text-xs text-white/85 flex items-center gap-1.5">
+          <h1 class="text-base font-bold text-[#1E1A2B] leading-tight truncate">Centre d'Études</h1>
+          <p class="text-xs text-[#5A5470] flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[#7FB3D5] inline-block" aria-hidden="true"></span>
             <span>Espace Personnel</span>
           </p>
@@ -60,12 +60,12 @@
           :class="[
             'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px] cursor-pointer',
             activeTab === tab.id
-              ? 'bg-[#ECE8F5] text-[#1E1A2B] font-bold'
-              : 'text-white/90 hover:bg-[#6A5A96] hover:text-white'
+              ? 'bg-[#F3F1F8] text-[#4F3F7A] font-bold'
+              : 'text-[#5A5470] hover:bg-[#F5F5F7] hover:text-[#1E1A2B]'
           ]"
         >
           <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#E8B828] shrink-0" aria-hidden="true"></span>
-          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#4F3F7A]' : 'text-white/80']" aria-hidden="true" />
+          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#4F3F7A]' : 'text-[#5A5470]']" aria-hidden="true" />
           {{ tab.label }}
         </button>
       </nav>

@@ -17,28 +17,28 @@
     </div>
 
     <!-- BLOC ACTIONS RAPIDES (Directeur et Secrétaire) -->
-    <div class="bg-[#4F3F7A] text-white rounded-2xl p-5 shadow-md border border-[#6A5A96]">
+    <div class="bg-white text-[#1E1A2B] rounded-2xl p-5 shadow-xs border border-[#E5E7EB]">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-2">
-          <Zap class="w-4 h-4 text-[#6B4700]" aria-hidden="true" />
-          <h3 class="text-sm font-bold uppercase tracking-wider text-[#ECE8F5]">Actions rapides</h3>
+          <Zap class="w-4 h-4 text-[#4F3F7A]" aria-hidden="true" />
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#1E1A2B]">Actions rapides</h3>
         </div>
-        <span class="text-sm text-[#ECE8F5]/80 font-medium">Accès direct aux tâches fréquentes</span>
+        <span class="text-sm text-[#5A5470] font-medium">Accès direct aux tâches fréquentes</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <!-- Action 1 : Ajouter un élève -->
         <button
           @click="$emit('quick-action', 'add-student')"
-          class="min-h-[44px] px-4 py-3 bg-[#6A5A96] hover:bg-[#7A6AA8] rounded-xl text-left font-bold text-sm text-[#ECE8F5] border border-[#ECE8F5]/20 transition-colors flex items-center gap-3 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#4F3F7A] hover:bg-[#6A5A96] rounded-xl text-left font-bold text-sm text-white border border-[#4F3F7A] transition-colors flex items-center gap-3 cursor-pointer"
           title="Ouvrir le formulaire d'inscription d'un nouvel élève"
         >
-          <div class="w-9 h-9 rounded-lg bg-[#E8B828] flex items-center justify-center shrink-0 text-[#4F3F7A]">
+          <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0 text-white">
             <UserPlus class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Ajouter un élève</p>
-            <p class="text-xs font-normal text-[#ECE8F5]/85 truncate">Inscription et matières</p>
+            <p class="text-xs font-normal text-white/85 truncate">Inscription et matières</p>
           </div>
         </button>
 
