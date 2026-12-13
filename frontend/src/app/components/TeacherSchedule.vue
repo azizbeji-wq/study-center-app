@@ -18,7 +18,7 @@
           class="px-3.5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-violet-600/20 cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>+ Planifier un cours</span>
+          <span>Planifier un cours</span>
         </button>
 
         <button
@@ -163,7 +163,7 @@
           class="inline-flex items-center gap-2 px-4 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-violet-600/20 cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>+ Planifier un premier cours</span>
+          <span>Planifier un premier cours</span>
         </button>
       </div>
     </div>
@@ -256,7 +256,7 @@
             <div class="pt-2.5 border-t border-gray-100 flex items-center justify-between text-xs mt-1">
               <div class="flex items-center gap-1 text-gray-600 font-semibold text-[11px]">
                 <MapPin class="w-3.5 h-3.5 text-gray-400" />
-                <span>Salle {{ item.room }}</span>
+                <span>{{ formatRoomLabel(item.room) }}</span>
               </div>
 
               <button
@@ -524,6 +524,12 @@ interface ScheduleItem {
 }
 
 const loading = ref(false);
+
+function formatRoomLabel(room?: string | null): string {
+  const value = (room || '').trim();
+  if (!value) return 'Salle standard';
+  return /^salle\b/i.test(value) ? value : `Salle ${value}`;
+}
 const submitting = ref(false);
 const scheduleList = ref<ScheduleItem[]>([]);
 const teacherGroups = ref<any[]>([]);

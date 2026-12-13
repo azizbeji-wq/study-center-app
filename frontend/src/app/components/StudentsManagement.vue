@@ -50,11 +50,12 @@
       <div class="w-full overflow-x-auto pb-4"><table class="w-full whitespace-nowrap">
         <thead class="bg-gray-50/75 border-b border-gray-200">
           <tr>
-            <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Nom</th>
-            <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Niveau</th>
-            <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Matières</th>
-            <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Frais mensuels</th>
-            <th class="px-6 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Nom</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Niveau</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Groupe</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Matières</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Frais mensuels</th>
+            <th class="px-6 py-3.5 text-right text-sm font-semibold text-[#1B2A26]">Actions</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
@@ -68,7 +69,7 @@
                   <div class="flex items-center gap-2">
                     <span class="text-sm font-semibold text-gray-900">{{ student.name }}</span>
                     <span
-                      v-if="student.is_remise"
+                      v-if="student.is_remise && Number(student.remise) > 0"
                       class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800"
                     >
                       Remise {{ student.remise }}{{ student.discount_type === 'percentage' ? '%' : ' TND' }}
@@ -79,12 +80,19 @@
               </div>
             </td>
             <td class="px-6 py-4">
-              <div class="space-y-1">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  {{ student.group_name || 'Non assigné' }}
-                </span>
-                <p class="text-xs text-gray-600 font-medium">{{ student.level }}</p>
-              </div>
+              <span class="text-sm font-medium text-[#1B2A26]">{{ student.level || '—' }}</span>
+            </td>
+            <td class="px-6 py-4">
+              <span
+                :class="[
+                  'inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-semibold border',
+                  student.group_name
+                    ? 'bg-[#DDE8F3] text-[#1F4568] border-[#1F4568]/20'
+                    : 'bg-[#F4F5F1] text-[#566660] border-[#DCE2DD]'
+                ]"
+              >
+                {{ student.group_name || 'Sans groupe' }}
+              </span>
             </td>
             <td class="px-6 py-4">
               <div class="flex flex-wrap gap-1.5">
@@ -323,7 +331,7 @@
                   class="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
                 />
                 <label for="has-remise" class="text-xs font-bold text-amber-900 uppercase tracking-wider cursor-pointer">
-                  Accorder une Remise (Discount)
+                  Accorder une remise
                 </label>
               </div>
               <span v-if="formData.is_remise" class="text-xs font-medium text-amber-700">
@@ -414,7 +422,7 @@
                 class="mt-1 inline-flex items-center gap-1 px-3 py-1 bg-white hover:bg-gray-100 text-indigo-600 border border-indigo-200 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Plus class="w-3 h-3" />
-                <span>+ Assigner une matière maintenant</span>
+                <span>Assigner une matière maintenant</span>
               </button>
             </div>
 

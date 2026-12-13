@@ -304,7 +304,7 @@
                     <span class="text-sm font-black text-gray-900">{{ session.time }}</span>
                   </div>
                   <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
-                    Salle {{ session.room || 'Standard' }}
+                    {{ formatRoomLabel(session.room) }}
                   </span>
                 </div>
 
@@ -389,7 +389,7 @@
                 class="px-3.5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-violet-600/20 cursor-pointer"
               >
                 <Plus class="w-3.5 h-3.5" />
-                <span>+ Créer un groupe</span>
+                <span>Créer un groupe</span>
               </button>
 
               <button
@@ -426,7 +426,7 @@
                 class="inline-flex items-center gap-2 px-4 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-violet-600/20 cursor-pointer"
               >
                 <Plus class="w-4 h-4" />
-                <span>+ Créer un groupe</span>
+                <span>Créer un groupe</span>
               </button>
             </div>
           </div>
@@ -484,7 +484,7 @@
                 <div v-if="grp.schedule_slots && grp.schedule_slots.length > 0" class="space-y-1.5 pt-3 border-t border-gray-100 text-xs text-gray-600">
                   <div v-for="(slot, sIdx) in grp.schedule_slots" :key="sIdx" class="flex items-center justify-between text-[11px]">
                     <span class="font-bold text-gray-800">{{ slot.day }}</span>
-                    <span>{{ slot.time }} (Salle {{ slot.room }})</span>
+                    <span>{{ slot.time }} ({{ formatRoomLabel(slot.room) }})</span>
                   </div>
                 </div>
               </div>
@@ -625,6 +625,12 @@ defineEmits<{
 }>();
 
 const currentDisplayName = ref(props.userName);
+
+function formatRoomLabel(room?: string | null): string {
+  const value = (room || '').trim();
+  if (!value) return 'Salle standard';
+  return /^salle\b/i.test(value) ? value : `Salle ${value}`;
+}
 const showAccountModal = ref(false);
 const showCreateGroupModal = ref(false);
 const showEditGroupModal = ref(false);

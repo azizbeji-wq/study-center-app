@@ -275,7 +275,7 @@
               class="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 self-start sm:self-auto"
             >
               <UserPlus class="w-4 h-4" />
-              <span>+ Nouveau Personnel</span>
+              <span>Nouveau Personnel</span>
             </button>
           </div>
 

@@ -233,16 +233,24 @@
 
       <!-- Recent Activity -->
       <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2">
-            <Activity class="w-5 h-5 text-indigo-600" />
-            <h3 class="text-base font-black text-gray-900">Activité Récente</h3>
+            <Activity class="w-5 h-5 text-[#1F3A33]" aria-hidden="true" />
+            <h3 class="text-base font-black text-gray-900">Activité récente</h3>
           </div>
-          <span class="text-xs text-gray-400 font-medium">Historique en direct</span>
+          <button
+            v-if="loginActivityCount > 0"
+            type="button"
+            @click="showLoginActivities = !showLoginActivities"
+            class="min-h-[44px] px-3 py-1.5 text-xs font-semibold text-[#1F3A33] hover:bg-[#F4F1E8] rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3A33]"
+          >
+            {{ showLoginActivities ? 'Masquer les connexions' : `Afficher les connexions (${loginActivityCount})` }}
+          </button>
+          <span v-else class="text-xs text-[#566660] font-medium">Historique en direct</span>
         </div>
         <div class="space-y-3">
           <div
-            v-for="activity in recentActivity"
+            v-for="activity in displayedActivities"
             :key="activity.id"
             class="flex items-start gap-3 p-3 hover:bg-gray-50/80 rounded-xl transition-colors border border-gray-100/70"
           >
@@ -352,6 +360,20 @@ interface ActivityItem {
 }
 
 const recentActivity = ref<ActivityItem[]>([]);
+const showLoginActivities = ref(false);
+
+const isLoginActivity = (item: ActivityItem): boolean => {
+  const action = (item.action || '').toLowerCase();
+  const msg = (item.message || '').toLowerCase();
+  return action === 'login' || msg.includes('connexion au système') || msg.includes("s'est connecté");
+};
+
+const loginActivityCount = computed(() => recentActivity.value.filter(isLoginActivity).length);
+
+const displayedActivities = computed(() => {
+  if (showLoginActivities.value) return recentActivity.value;
+  return recentActivity.value.filter((item) => !isLoginActivity(item));
+});
 
 async function loadStats() {
   loading.value = true;

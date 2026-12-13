@@ -84,7 +84,7 @@
             ]"
           >
             <UserPlus class="w-3.5 h-3.5 text-violet-600" />
-            <span>+ Ajouter un Élève Existant</span>
+            <span>Ajouter un Élève Existant</span>
           </button>
         </div>
 
