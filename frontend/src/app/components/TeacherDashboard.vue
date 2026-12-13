@@ -601,6 +601,12 @@
       @created="fetchScheduleRequests"
     />
 
+    <!-- Feuille pour prévenir un parent -->
+    <ParentContactSheet
+      :is-open="showParentContactSheet"
+      @close="showParentContactSheet = false"
+    />
+
     <!-- Modale Gestion des Élèves du Groupe -->
     <GroupStudentsModal
       :is-open="showGroupStudentsModal"
@@ -655,13 +661,14 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import {
   LogOut, Calendar, Users, UserCheck, UserCog, Menu, RotateCw, Plus, UserPlus,
   Pencil, Trash2, Sparkles, Clock, Search, BookOpen, Building2, ClipboardList, Coffee,
-  NotebookPen, CalendarOff
+  NotebookPen, CalendarOff, MessageCircle
 } from 'lucide-vue-next';
 import TeacherSchedule from './TeacherSchedule.vue';
 import TeacherAttendance from './TeacherAttendance.vue';
 import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActions.vue';
 import SessionNoteSheet from './SessionNoteSheet.vue';
 import ScheduleRequestModal from './ScheduleRequestModal.vue';
+import ParentContactSheet from './ParentContactSheet.vue';
 import { findCurrentOrUpcomingSession, formatLocalDateISO } from '../utils/teacherQuickAttendance';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
@@ -700,6 +707,7 @@ const showGroupStudentsModal = ref(false);
 const selectedGroupForStudents = ref<any>(null);
 const showSessionNoteSheet = ref(false);
 const showScheduleRequestModal = ref(false);
+const showParentContactSheet = ref(false);
 const scheduleRequests = ref<any[]>([]);
 const isMobileMenuOpen = ref(false);
 const isSearchOpen = ref(false);
@@ -973,12 +981,14 @@ const quickActions = computed<TeacherQuickAction[]>(() => [
     disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
   },
   {
-    id: 'view-schedule',
-    title: 'Consulter le planning',
-    description: 'Voir et organiser vos créneaux de la semaine.',
-    icon: Calendar,
-    event: 'open-schedule',
-    permission: 'schedule',
+    id: 'contact-parent',
+    title: 'Prévenir un parent',
+    description: 'Contacter les parents des absents ou retardataires.',
+    icon: MessageCircle,
+    event: 'open-parent-contact',
+    permission: 'attendance',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
   },
 ]);
 
@@ -1016,6 +1026,11 @@ function handleQuickAction(action: TeacherQuickAction) {
     case 'open-schedule-request':
       if (!hasNoGroups.value) {
         showScheduleRequestModal.value = true;
+      }
+      break;
+    case 'open-parent-contact':
+      if (!hasNoGroups.value) {
+        showParentContactSheet.value = true;
       }
       break;
     case 'open-attendance':

@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\GuideController;
 use App\Http\Controllers\Api\SessionNoteController;
 use App\Http\Controllers\Api\ScheduleRequestController;
+use App\Http\Controllers\Api\ParentContactController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -166,6 +167,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/users/{id}/reset-password', [UserController::class, 'resetPassword']);
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
     });
+
+    // Élèves absents / en retard de la dernière séance (enseignant connecté uniquement, sans données de paiement)
+    Route::get('/teacher/last-session-absences', [ParentContactController::class, 'lastSessionAbsences']);
 
     /*
     |----------------------------------------------------------------------
