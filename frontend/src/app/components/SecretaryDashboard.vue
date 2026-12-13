@@ -70,19 +70,19 @@
       <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-linear-to-r from-violet-50 to-purple-50 hover:from-violet-100 hover:to-purple-100 border border-violet-200/90 text-violet-800 transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-linear-to-r from-violet-50 to-purple-50 hover:from-violet-100 hover:to-purple-100 border border-[#1F3A33]/25/90 text-[#1F3A33] transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-violet-600 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#1F3A33] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               <GraduationCap class="w-4 h-4" />
             </div>
             <div class="text-left min-w-0">
-              <p class="text-xs font-bold text-gray-900 group-hover:text-violet-900 leading-tight truncate">Espace Enseignant</p>
-              <p class="text-[10px] text-violet-600 font-medium truncate">Mes cours & groupes</p>
+              <p class="text-xs font-bold text-gray-900 group-hover:text-[#1F3A33] leading-tight truncate">Espace Enseignant</p>
+              <p class="text-[10px] text-[#1F3A33] font-medium truncate">Mes cours & groupes</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-violet-500 group-hover:text-violet-700 group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+          <span class="text-xs font-bold text-[#1F3A33] group-hover:text-[#1F3A33] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
         </button>
       </div>
 
@@ -141,7 +141,7 @@
 
           <button
             @click="$emit('switch-portal', 'teacher')"
-            class="px-2.5 py-1.5 rounded-lg bg-violet-50 border border-violet-200 text-violet-700 text-xs font-bold flex items-center gap-1.5 hover:bg-violet-100 transition-colors shadow-2xs cursor-pointer min-h-[44px]"
+            class="px-2.5 py-1.5 rounded-lg bg-[#F4F1E8] border border-[#1F3A33]/25 text-[#1F3A33] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F4F1E8] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
             title="Basculer vers l'espace enseignant"
           >
             <GraduationCap class="w-3.5 h-3.5" />

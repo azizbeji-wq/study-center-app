@@ -17,58 +17,58 @@
     </div>
 
     <!-- BLOC ACTIONS RAPIDES (Directeur et Secrétaire) -->
-    <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white rounded-2xl p-5 shadow-md border border-indigo-700/50">
-      <div class="flex items-center justify-between mb-3.5">
+    <div class="bg-[#1F3A33] text-[#F4F1E8] rounded-2xl p-5 shadow-md border border-[#2B4D44]">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-2">
-          <Zap class="w-4 h-4 text-amber-400" />
-          <h3 class="text-xs font-black uppercase tracking-wider text-indigo-100">Actions Rapides</h3>
+          <Zap class="w-4 h-4 text-[#F2C94C]" aria-hidden="true" />
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#F4F1E8]">Actions rapides</h3>
         </div>
-        <span class="text-[11px] text-indigo-300 font-medium">Accès direct aux tâches fréquentes</span>
+        <span class="text-sm text-[#F4F1E8]/80 font-medium">Accès direct aux tâches fréquentes</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <!-- Action 1 : Ajouter un élève -->
         <button
           @click="$emit('quick-action', 'add-student')"
-          class="min-h-[44px] px-4 py-3 bg-white/10 hover:bg-white/20 active:bg-white/25 backdrop-blur-md rounded-xl text-left font-bold text-xs text-white border border-white/15 transition-all flex items-center gap-3 shadow-2xs active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-900 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#2B4D44] hover:bg-[#355f54] rounded-xl text-left font-bold text-sm text-[#F4F1E8] border border-[#F4F1E8]/20 transition-colors flex items-center gap-3 cursor-pointer"
           title="Ouvrir le formulaire d'inscription d'un nouvel élève"
         >
-          <div class="w-8 h-8 rounded-lg bg-indigo-500/30 flex items-center justify-center shrink-0 text-white">
-            <UserPlus class="w-4 h-4" />
+          <div class="w-9 h-9 rounded-lg bg-[#F2C94C] flex items-center justify-center shrink-0 text-[#1F3A33]">
+            <UserPlus class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Ajouter un élève</p>
-            <p class="text-[10px] font-medium text-indigo-200 truncate">Inscription & matières</p>
+            <p class="text-xs font-normal text-[#F4F1E8]/85 truncate">Inscription et matières</p>
           </div>
         </button>
 
         <!-- Action 2 : Faire l'appel -->
         <button
           @click="$emit('quick-action', 'take-attendance')"
-          class="min-h-[44px] px-4 py-3 bg-white/10 hover:bg-white/20 active:bg-white/25 backdrop-blur-md rounded-xl text-left font-bold text-xs text-white border border-white/15 transition-all flex items-center gap-3 shadow-2xs active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-900 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#2B4D44] hover:bg-[#355f54] rounded-xl text-left font-bold text-sm text-[#F4F1E8] border border-[#F4F1E8]/20 transition-colors flex items-center gap-3 cursor-pointer"
           title="Pointer les présences d'une classe ou séance"
         >
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
-            <UserCheck class="w-4 h-4" />
+          <div class="w-9 h-9 rounded-lg bg-[#F4F1E8]/15 flex items-center justify-center shrink-0 text-[#F2C94C]">
+            <UserCheck class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Faire l'appel</p>
-            <p class="text-[10px] font-medium text-emerald-200 truncate">Présences de groupe</p>
+            <p class="text-xs font-normal text-[#F4F1E8]/85 truncate">Présences de groupe</p>
           </div>
         </button>
 
         <!-- Action 3 : Encaisser un paiement -->
         <button
           @click="$emit('quick-action', 'add-payment')"
-          class="min-h-[44px] px-4 py-3 bg-white/10 hover:bg-white/20 active:bg-white/25 backdrop-blur-md rounded-xl text-left font-bold text-xs text-white border border-white/15 transition-all flex items-center gap-3 shadow-2xs active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-900 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#2B4D44] hover:bg-[#355f54] rounded-xl text-left font-bold text-sm text-[#F4F1E8] border border-[#F4F1E8]/20 transition-colors flex items-center gap-3 cursor-pointer"
           title="Enregistrer un nouveau paiement et éditer un reçu"
         >
-          <div class="w-8 h-8 rounded-lg bg-amber-500/30 flex items-center justify-center shrink-0 text-amber-300">
-            <DollarSign class="w-4 h-4" />
+          <div class="w-9 h-9 rounded-lg bg-[#F4F1E8]/15 flex items-center justify-center shrink-0 text-[#F2C94C]">
+            <DollarSign class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Encaisser un paiement</p>
-            <p class="text-[10px] font-medium text-amber-200 truncate">Reçus & cotisations</p>
+            <p class="text-xs font-normal text-[#F4F1E8]/85 truncate">Reçus et cotisations</p>
           </div>
         </button>
       </div>

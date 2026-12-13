@@ -1,5 +1,5 @@
 <template>
-  <div class="size-full min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-4">
+  <div class="size-full min-h-screen flex items-center justify-center bg-[#1F3A33] p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 space-y-6 animate-in fade-in zoom-in-95">
       <!-- En-tête avec Logo -->
       <div class="flex flex-col items-center text-center">
@@ -43,7 +43,7 @@
               type="email"
               required
               placeholder="nom@exemple.com"
-              class="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-medium"
+              class="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 transition-all font-medium"
             />
           </div>
         </div>
@@ -63,7 +63,7 @@
               :type="showPassword ? 'text' : 'password'"
               required
               placeholder="••••••••"
-              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-medium"
+              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 transition-all font-medium"
             />
             <button
               type="button"
@@ -81,7 +81,7 @@
         <button
           type="submit"
           :disabled="loading"
-          class="w-full min-h-[44px] py-3 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#1F3A33] hover:bg-[#1F3A33] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
         >
           <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           <LogIn v-else class="w-4 h-4" />
@@ -104,13 +104,13 @@
           type="button"
           @click="fillAndLogin('director@studycenter.com', 'director123')"
           :disabled="loading"
-          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-indigo-900 transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-[#1F3A33]/25 bg-[#F4F1E8]/80 hover:bg-[#F4F1E8] text-[#1F3A33] transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
           title="Se connecter avec le compte Directeur (director@studycenter.com)"
         >
-          <Crown class="w-4 h-4 text-indigo-700 shrink-0" />
+          <Crown class="w-4 h-4 text-[#1F3A33] shrink-0" />
           <div class="text-left">
             <span class="block leading-tight">Directeur</span>
-            <span class="text-[10px] font-normal text-indigo-700/80">Gestion totale</span>
+            <span class="text-[10px] font-normal text-[#1F3A33]/80">Gestion totale</span>
           </div>
         </button>
 
@@ -118,13 +118,13 @@
           type="button"
           @click="fillAndLogin('secretary@studycenter.com', 'secretary123')"
           :disabled="loading"
-          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-purple-200 bg-purple-50/80 hover:bg-purple-100 text-purple-900 transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-purple-500 focus:outline-none"
+          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-[#1F3A33]/25 bg-[#F4F1E8]/80 hover:bg-[#F4F1E8] text-[#1F3A33] transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
           title="Se connecter avec le compte Secrétaire (secretary@studycenter.com)"
         >
-          <ClipboardList class="w-4 h-4 text-purple-700 shrink-0" />
+          <ClipboardList class="w-4 h-4 text-[#1F3A33] shrink-0" />
           <div class="text-left">
             <span class="block leading-tight">Secrétaire</span>
-            <span class="text-[10px] font-normal text-purple-700/80">Accueil & Frais</span>
+            <span class="text-[10px] font-normal text-[#1F3A33]/80">Accueil & Frais</span>
           </div>
         </button>
 
@@ -150,7 +150,7 @@
           <a
             href="/guide_utilisation.html"
             target="_blank"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors hover:underline"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F3A33] hover:text-[#1F3A33] transition-colors hover:underline"
           >
             <BookOpen class="w-3.5 h-3.5" />
             <span>Consulter le Guide d'Utilisation Officiel</span>
