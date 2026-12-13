@@ -74,6 +74,9 @@
       </div>
     </div>
 
+    <!-- Demandes d'empêchement à traiter -->
+    <PendingScheduleRequestsCard />
+
     <!-- Stats Grid (avec Indicateur Impayés Cliquable) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Total Élèves -->
@@ -299,6 +302,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
+import PendingScheduleRequestsCard from './PendingScheduleRequestsCard.vue';
 import {
   Users, UserPlus, DollarSign, Calendar, TrendingUp, BookOpen, Baby,
   Activity, User, Clock, Receipt, ShieldCheck, UserCheck, Zap, AlertCircle, RotateCw, Coins

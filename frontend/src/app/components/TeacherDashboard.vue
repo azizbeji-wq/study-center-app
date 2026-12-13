@@ -295,6 +295,42 @@
             @action="handleQuickAction"
           />
 
+          <!-- Suivi des demandes d'empêchement -->
+          <section
+            v-if="scheduleRequests.length > 0"
+            aria-labelledby="teacher-requests-heading"
+            class="rounded-2xl bg-[#F4F5F1] border border-[#1F3A33]/12 p-4 space-y-2.5"
+          >
+            <h3 id="teacher-requests-heading" class="text-sm font-bold text-[#1F3A33]">
+              Mes demandes d'empêchement
+            </h3>
+            <ul class="space-y-2">
+              <li
+                v-for="req in scheduleRequests"
+                :key="req.id"
+                class="rounded-xl bg-[#F4F1E8] border border-[#1F3A33]/15 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <div class="min-w-0">
+                  <span class="font-bold text-[#1F3A33]">{{ req.group_name }}</span>
+                  <span class="text-[#1F3A33]/75"> • {{ req.session_date }} • {{ req.type }}</span>
+                  <p class="text-[#1F3A33]/80 mt-0.5">{{ req.reason }}</p>
+                </div>
+                <span
+                  :class="[
+                    'px-2.5 py-1 rounded-full font-bold shrink-0',
+                    req.status === 'acceptée'
+                      ? 'bg-[#1F3A33] text-[#F4F1E8]'
+                      : req.status === 'refusée'
+                        ? 'bg-red-100 text-red-900 border border-red-200'
+                        : 'bg-[#F2C94C] text-[#1F3A33]'
+                  ]"
+                >
+                  {{ formatRequestStatus(req.status) }}
+                </span>
+              </li>
+            </ul>
+          </section>
+
           <!-- Liste des cartes de séances du jour -->
           <div v-if="todaySessions.length > 0" data-tour="teacher-today-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <div
@@ -556,6 +592,15 @@
       @close="showSessionNoteSheet = false"
     />
 
+    <!-- Feuille de demande d'empêchement -->
+    <ScheduleRequestModal
+      :is-open="showScheduleRequestModal"
+      :groups="groupsList"
+      :schedule="teacherSchedule"
+      @close="showScheduleRequestModal = false"
+      @created="fetchScheduleRequests"
+    />
+
     <!-- Modale Gestion des Élèves du Groupe -->
     <GroupStudentsModal
       :is-open="showGroupStudentsModal"
@@ -610,12 +655,13 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import {
   LogOut, Calendar, Users, UserCheck, UserCog, Menu, RotateCw, Plus, UserPlus,
   Pencil, Trash2, Sparkles, Clock, Search, BookOpen, Building2, ClipboardList, Coffee,
-  NotebookPen
+  NotebookPen, CalendarOff
 } from 'lucide-vue-next';
 import TeacherSchedule from './TeacherSchedule.vue';
 import TeacherAttendance from './TeacherAttendance.vue';
 import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActions.vue';
 import SessionNoteSheet from './SessionNoteSheet.vue';
+import ScheduleRequestModal from './ScheduleRequestModal.vue';
 import { findCurrentOrUpcomingSession, formatLocalDateISO } from '../utils/teacherQuickAttendance';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
@@ -653,6 +699,8 @@ const selectedGroupToEdit = ref<any>(null);
 const showGroupStudentsModal = ref(false);
 const selectedGroupForStudents = ref<any>(null);
 const showSessionNoteSheet = ref(false);
+const showScheduleRequestModal = ref(false);
+const scheduleRequests = ref<any[]>([]);
 const isMobileMenuOpen = ref(false);
 const isSearchOpen = ref(false);
 const isGuideOpen = ref(false);
@@ -915,20 +963,22 @@ const quickActions = computed<TeacherQuickAction[]>(() => [
     disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
   },
   {
+    id: 'schedule-request',
+    title: 'Signaler un empêchement',
+    description: 'Demander une annulation, un report ou un remplacement.',
+    icon: CalendarOff,
+    event: 'open-schedule-request',
+    permission: 'schedule',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
     id: 'view-schedule',
     title: 'Consulter le planning',
     description: 'Voir et organiser vos créneaux de la semaine.',
     icon: Calendar,
     event: 'open-schedule',
     permission: 'schedule',
-  },
-  {
-    id: 'manage-groups',
-    title: 'Gérer mes groupes',
-    description: 'Accéder à vos classes et effectifs.',
-    icon: Users,
-    event: 'open-groups',
-    permission: 'teacher_portal',
   },
 ]);
 
@@ -961,6 +1011,11 @@ function handleQuickAction(action: TeacherQuickAction) {
     case 'open-session-note':
       if (!hasNoGroups.value) {
         showSessionNoteSheet.value = true;
+      }
+      break;
+    case 'open-schedule-request':
+      if (!hasNoGroups.value) {
+        showScheduleRequestModal.value = true;
       }
       break;
     case 'open-attendance':
@@ -1013,6 +1068,21 @@ async function fetchProfile() {
   }
 }
 
+function formatRequestStatus(status: string): string {
+  if (status === 'acceptée') return 'Acceptée';
+  if (status === 'refusée') return 'Refusée';
+  return 'En attente';
+}
+
+async function fetchScheduleRequests() {
+  try {
+    const res = await api.get('/api/schedule-requests');
+    scheduleRequests.value = res.data?.requests || [];
+  } catch (err) {
+    console.error('Erreur chargement demandes empêchement:', err);
+  }
+}
+
 async function fetchGroups() {
   loadingGroups.value = true;
   try {
@@ -1044,6 +1114,7 @@ onMounted(() => {
   fetchProfile();
   fetchGroups();
   fetchScheduleData();
+  fetchScheduleRequests();
   loadProgress();
 });
 

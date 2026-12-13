@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\GuideController;
 use App\Http\Controllers\Api\SessionNoteController;
+use App\Http\Controllers\Api\ScheduleRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,6 +56,11 @@ Route::middleware('auth:sanctum')->group(function () {
     // Comptes rendus de séance (lecture : directeur, secrétaire, enseignant du groupe ; écriture : enseignant du groupe uniquement)
     Route::get('/session-notes', [SessionNoteController::class, 'show']);
     Route::put('/session-notes', [SessionNoteController::class, 'upsert']);
+
+    // Demandes d'empêchement enseignant (POST : enseignant pour ses groupes ; GET : ses demandes ou toutes pour staff ; PATCH : directeur/secrétaire)
+    Route::get('/schedule-requests', [ScheduleRequestController::class, 'index']);
+    Route::post('/schedule-requests', [ScheduleRequestController::class, 'store']);
+    Route::patch('/schedule-requests/{id}', [ScheduleRequestController::class, 'decide']);
 
     // Profil utilisateur & Changement de mot de passe (Directeur & Secrétaire)
     Route::get('/profile', [UserController::class, 'profile']);
