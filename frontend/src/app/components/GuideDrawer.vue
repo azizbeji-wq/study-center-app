@@ -42,15 +42,15 @@
         <!-- En-tête -->
         <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0 bg-white">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-[#1F3A33] flex items-center justify-center shrink-0">
-              <BookOpen class="w-4 h-4 text-[#F4F1E8]" />
+            <div class="w-8 h-8 rounded-xl bg-[#4F3F7A] flex items-center justify-center shrink-0">
+              <BookOpen class="w-4 h-4 text-[#ECE8F5]" />
             </div>
             <h2 :id="titleId" class="text-base font-bold text-gray-900">Guide d'utilisation</h2>
           </div>
           <button
             ref="closeButtonRef"
             @click="close"
-            class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F3A33]"
+            class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
             aria-label="Fermer le guide"
           >
             <X class="w-5 h-5" />
@@ -83,7 +83,7 @@
                 class="h-2 bg-gray-200 rounded-full overflow-hidden"
               >
                 <div
-                  class="h-full bg-[#1F3A33] rounded-full transition-all duration-500"
+                  class="h-full bg-[#4F3F7A] rounded-full transition-all duration-500"
                   :style="{ width: `${checklistProgress}%` }"
                 />
               </div>
@@ -99,19 +99,19 @@
                 :key="item.key"
                 class="flex items-start gap-3 p-3 rounded-xl border transition-colors"
                 :class="isDone(item.key)
-                  ? 'bg-[#1F3A33]/5 border-[#1F3A33]/20'
+                  ? 'bg-[#4F3F7A]/5 border-[#4F3F7A]/20'
                   : 'bg-gray-50 border-gray-200'"
               >
                 <button
                   @click="toggleChecklist(item)"
-                  class="shrink-0 w-5 h-5 mt-0.5 rounded-full border-2 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F3A33]"
+                  class="shrink-0 w-5 h-5 mt-0.5 rounded-full border-2 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
                   :class="isDone(item.key)
-                    ? 'bg-[#1F3A33] border-[#1F3A33]'
+                    ? 'bg-[#4F3F7A] border-[#4F3F7A]'
                     : 'border-gray-300 bg-white'"
                   :aria-label="isDone(item.key) ? `Marquer non fait : ${item.label}` : `Marquer fait : ${item.label}`"
                   :aria-pressed="isDone(item.key)"
                 >
-                  <Check v-if="isDone(item.key)" class="w-3 h-3 text-[#F4F1E8]" />
+                  <Check v-if="isDone(item.key)" class="w-3 h-3 text-[#ECE8F5]" />
                 </button>
                 <div class="flex-1 min-w-0">
                   <p
@@ -124,7 +124,7 @@
                   <button
                     v-if="item.targetTab && !isDone(item.key)"
                     @click="navigateToTab(item.targetTab)"
-                    class="mt-1.5 text-xs font-bold text-[#1F3A33] hover:underline focus:outline-none focus:ring-1 focus:ring-[#1F3A33] rounded"
+                    class="mt-1.5 text-xs font-bold text-[#4F3F7A] hover:underline focus:outline-none focus:ring-1 focus:ring-[#4F3F7A] rounded"
                   >
                     Aller a cet onglet &rarr;
                   </button>
@@ -144,12 +144,12 @@
             </p>
             <button
               @click="startTour"
-              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1F3A33] hover:bg-[#1F3A33]/90 text-[#F4F1E8] font-bold text-sm rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F3A33] focus:ring-offset-2"
+              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 bg-[#4F3F7A] hover:bg-[#4F3F7A]/90 text-white font-bold text-sm rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] focus:ring-offset-2"
             >
               <Play class="w-4 h-4" />
               Lancer la visite guidée de cette page
             </button>
-            <p v-if="isTourDone(currentTab)" class="text-xs text-[#1F3A33] font-medium mt-2 text-center">
+            <p v-if="isTourDone(currentTab)" class="text-xs text-[#4F3F7A] font-medium mt-2 text-center">
               Visite deja effectuee. Vous pouvez la relancer.
             </p>
           </div>
@@ -167,7 +167,7 @@
                 class="group rounded-xl border border-gray-200 bg-gray-50 overflow-hidden"
               >
                 <summary
-                  class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer list-none min-h-[44px] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3A33] rounded-xl"
+                  class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer list-none min-h-[44px] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F3F7A] rounded-xl"
                 >
                   <span class="text-sm font-semibold text-gray-800">{{ step.title }}</span>
                   <ChevronDown class="w-4 h-4 text-gray-400 transition-transform group-open:rotate-180 shrink-0" />
@@ -188,7 +188,7 @@
             <a
               href="/guide_utilisation.html"
               target="_blank"
-              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-[#1F3A33] text-[#1F3A33] font-bold text-sm rounded-xl hover:bg-[#1F3A33]/5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F3A33] no-underline"
+              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-[#4F3F7A] text-[#4F3F7A] font-bold text-sm rounded-xl hover:bg-[#4F3F7A]/5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] no-underline"
             >
               <BookOpen class="w-4 h-4" />
               <span>Ouvrir le manuel officiel</span>

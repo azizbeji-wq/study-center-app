@@ -10,18 +10,21 @@
     <!-- Sidebar / Drawer -->
     <aside 
       :class="[
-        'fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 flex flex-col transition-transform duration-300 md:translate-x-0 md:static shrink-0',
+        'fixed inset-y-0 left-0 z-50 w-64 bg-[#4F3F7A] text-white border-r border-[#6A5A96] flex flex-col transition-transform duration-300 md:translate-x-0 md:static shrink-0',
         isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
       ]"
     >
       <!-- Sidebar Header (Logo) -->
-      <div class="h-16 flex items-center px-6 border-b border-gray-200 gap-3 shrink-0">
-        <div class="w-8 h-8 bg-white rounded-lg border border-gray-200 p-1 flex items-center justify-center shadow-xs">
+      <div class="h-16 flex items-center px-6 border-b border-[#6A5A96] gap-3 shrink-0">
+        <div class="w-9 h-9 bg-white rounded-lg p-1 flex items-center justify-center shadow-xs shrink-0">
           <img src="/logo.png" alt="Logo" class="w-full h-full object-contain" />
         </div>
-        <div>
-          <h1 class="text-base font-bold text-gray-900 leading-tight">Centre d'Études</h1>
-          <p class="text-[10px] text-gray-500">Espace Personnel</p>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold text-white leading-tight truncate">Centre d'Études</h1>
+          <p class="text-xs text-white/85 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#7FB3D5] inline-block" aria-hidden="true"></span>
+            <span>Espace Personnel</span>
+          </p>
         </div>
       </div>
 
@@ -40,12 +43,12 @@
         </button>
         <button
           @click="isGuideOpen = true"
-          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#1F3A33]/10 hover:bg-[#1F3A33]/20 border border-[#1F3A33]/20 text-[#1F3A33] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#1F3A33]"
+          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#4F3F7A]/10 hover:bg-[#4F3F7A]/20 border border-[#4F3F7A]/20 text-[#4F3F7A] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
           aria-label="Guide d'utilisation (Touche ?)"
           title="Guide d'utilisation (Touche ?)"
         >
           <BookOpen class="w-4 h-4" />
-          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#1F3A33] text-[#F4F1E8]">?</span>
+          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#4F3F7A] text-white">?</span>
         </button>
       </div>
 
@@ -55,13 +58,14 @@
           :key="tab.id"
           @click="selectTab(tab.id)"
           :class="[
-            'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px]',
+            'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px] cursor-pointer',
             activeTab === tab.id
-              ? 'bg-emerald-50 text-emerald-700'
-              : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+              ? 'bg-[#ECE8F5] text-[#1E1A2B] font-bold'
+              : 'text-white/90 hover:bg-[#6A5A96] hover:text-white'
           ]"
         >
-          <component :is="tab.icon" :class="['w-5 h-5', activeTab === tab.id ? 'text-emerald-600' : 'text-gray-400']" />
+          <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#E8B828] shrink-0" aria-hidden="true"></span>
+          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#4F3F7A]' : 'text-white/80']" aria-hidden="true" />
           {{ tab.label }}
         </button>
       </nav>
@@ -70,19 +74,19 @@
       <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#1F3A33] hover:from-violet-100 hover:to-purple-100 border border-[#1F3A33]/25/90 text-[#1F3A33] transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#6A5A96] hover:bg-[#7A6AA8] border border-white/20 text-white transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-[#1F3A33] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#4F3F7A] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               <GraduationCap class="w-4 h-4" />
             </div>
             <div class="text-left min-w-0">
-              <p class="text-xs font-bold text-gray-900 group-hover:text-[#1F3A33] leading-tight truncate">Espace Enseignant</p>
-              <p class="text-[10px] text-[#1F3A33] font-medium truncate">Mes cours & groupes</p>
+              <p class="text-xs font-bold text-gray-900 group-hover:text-[#4F3F7A] leading-tight truncate">Espace Enseignant</p>
+              <p class="text-[10px] text-[#4F3F7A] font-medium truncate">Mes cours & groupes</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-[#1F3A33] group-hover:text-[#1F3A33] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+          <span class="text-xs font-bold text-[#4F3F7A] group-hover:text-[#4F3F7A] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
         </button>
       </div>
 
@@ -141,7 +145,7 @@
 
           <button
             @click="$emit('switch-portal', 'teacher')"
-            class="px-2.5 py-1.5 rounded-lg bg-[#F4F1E8] border border-[#1F3A33]/25 text-[#1F3A33] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F4F1E8] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
+            class="px-2.5 py-1.5 rounded-lg bg-[#ECE8F5] border border-[#4F3F7A]/25 text-[#4F3F7A] text-xs font-bold flex items-center gap-1.5 hover:bg-[#ECE8F5] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
             title="Basculer vers l'espace enseignant"
           >
             <GraduationCap class="w-3.5 h-3.5" />

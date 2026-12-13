@@ -8,7 +8,7 @@
       </div>
       <button
         @click="loadStats"
-        class="min-h-[44px] px-4 py-2 text-xs bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 shadow-xs flex items-center justify-center gap-2 font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F6F5C] cursor-pointer"
+        class="min-h-[44px] px-4 py-2 text-xs bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 shadow-xs flex items-center justify-center gap-2 font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4F3F7A] cursor-pointer"
         aria-label="Actualiser les données du tableau de bord"
       >
         <RotateCw :class="['w-4 h-4 text-gray-600', { 'animate-spin': loading }]" />
@@ -17,58 +17,58 @@
     </div>
 
     <!-- BLOC ACTIONS RAPIDES (Directeur et Secrétaire) -->
-    <div class="bg-[#1F3A33] text-[#F4F1E8] rounded-2xl p-5 shadow-md border border-[#2B4D44]">
+    <div class="bg-[#4F3F7A] text-white rounded-2xl p-5 shadow-md border border-[#6A5A96]">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-2">
-          <Zap class="w-4 h-4 text-[#F2C94C]" aria-hidden="true" />
-          <h3 class="text-sm font-bold uppercase tracking-wider text-[#F4F1E8]">Actions rapides</h3>
+          <Zap class="w-4 h-4 text-[#6B4700]" aria-hidden="true" />
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#ECE8F5]">Actions rapides</h3>
         </div>
-        <span class="text-sm text-[#F4F1E8]/80 font-medium">Accès direct aux tâches fréquentes</span>
+        <span class="text-sm text-[#ECE8F5]/80 font-medium">Accès direct aux tâches fréquentes</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <!-- Action 1 : Ajouter un élève -->
         <button
           @click="$emit('quick-action', 'add-student')"
-          class="min-h-[44px] px-4 py-3 bg-[#2B4D44] hover:bg-[#355f54] rounded-xl text-left font-bold text-sm text-[#F4F1E8] border border-[#F4F1E8]/20 transition-colors flex items-center gap-3 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#6A5A96] hover:bg-[#7A6AA8] rounded-xl text-left font-bold text-sm text-[#ECE8F5] border border-[#ECE8F5]/20 transition-colors flex items-center gap-3 cursor-pointer"
           title="Ouvrir le formulaire d'inscription d'un nouvel élève"
         >
-          <div class="w-9 h-9 rounded-lg bg-[#F2C94C] flex items-center justify-center shrink-0 text-[#1F3A33]">
+          <div class="w-9 h-9 rounded-lg bg-[#E8B828] flex items-center justify-center shrink-0 text-[#4F3F7A]">
             <UserPlus class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Ajouter un élève</p>
-            <p class="text-xs font-normal text-[#F4F1E8]/85 truncate">Inscription et matières</p>
+            <p class="text-xs font-normal text-[#ECE8F5]/85 truncate">Inscription et matières</p>
           </div>
         </button>
 
         <!-- Action 2 : Faire l'appel -->
         <button
           @click="$emit('quick-action', 'take-attendance')"
-          class="min-h-[44px] px-4 py-3 bg-[#2B4D44] hover:bg-[#355f54] rounded-xl text-left font-bold text-sm text-[#F4F1E8] border border-[#F4F1E8]/20 transition-colors flex items-center gap-3 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#E8B828] hover:bg-[#d8a91e] rounded-xl text-left font-bold text-sm text-[#1E1A2B] border border-[#E8B828] transition-colors flex items-center gap-3 cursor-pointer"
           title="Pointer les présences d'une classe ou séance"
         >
-          <div class="w-9 h-9 rounded-lg bg-[#F4F1E8]/15 flex items-center justify-center shrink-0 text-[#F2C94C]">
+          <div class="w-9 h-9 rounded-lg bg-[#1E1A2B]/10 flex items-center justify-center shrink-0 text-[#1E1A2B]">
             <UserCheck class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Faire l'appel</p>
-            <p class="text-xs font-normal text-[#F4F1E8]/85 truncate">Présences de groupe</p>
+            <p class="text-xs font-normal text-[#1E1A2B]/85 truncate">Présences de groupe</p>
           </div>
         </button>
 
         <!-- Action 3 : Encaisser un paiement -->
         <button
           @click="$emit('quick-action', 'add-payment')"
-          class="min-h-[44px] px-4 py-3 bg-[#2B4D44] hover:bg-[#355f54] rounded-xl text-left font-bold text-sm text-[#F4F1E8] border border-[#F4F1E8]/20 transition-colors flex items-center gap-3 cursor-pointer"
+          class="min-h-[44px] px-4 py-3 bg-[#E8B828] hover:bg-[#d8a91e] rounded-xl text-left font-bold text-sm text-[#1E1A2B] border border-[#E8B828] transition-colors flex items-center gap-3 cursor-pointer"
           title="Enregistrer un nouveau paiement et éditer un reçu"
         >
-          <div class="w-9 h-9 rounded-lg bg-[#F4F1E8]/15 flex items-center justify-center shrink-0 text-[#F2C94C]">
+          <div class="w-9 h-9 rounded-lg bg-[#1E1A2B]/10 flex items-center justify-center shrink-0 text-[#1E1A2B]">
             <DollarSign class="w-4 h-4" aria-hidden="true" />
           </div>
           <div class="min-w-0">
             <p class="leading-tight truncate">Encaisser un paiement</p>
-            <p class="text-xs font-normal text-[#F4F1E8]/85 truncate">Reçus et cotisations</p>
+            <p class="text-xs font-normal text-[#1E1A2B]/85 truncate">Reçus et cotisations</p>
           </div>
         </button>
       </div>
@@ -95,10 +95,10 @@
       <!-- Garderie -->
       <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <div class="w-10 h-10 bg-[#F4F1E8] rounded-xl flex items-center justify-center">
-            <Baby class="w-5 h-5 text-[#1F3A33]" />
+          <div class="w-10 h-10 bg-[#ECE8F5] rounded-xl flex items-center justify-center">
+            <Baby class="w-5 h-5 text-[#4F3F7A]" />
           </div>
-          <span class="text-xs text-[#1F3A33] font-semibold bg-[#F4F1E8] px-2.5 py-0.5 rounded-full border border-[#1F3A33]/25">
+          <span class="text-xs text-[#4F3F7A] font-semibold bg-[#ECE8F5] px-2.5 py-0.5 rounded-full border border-[#4F3F7A]/25">
             Garderie
           </span>
         </div>
@@ -177,8 +177,8 @@
 
       <div v-else class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center justify-between mb-3">
-          <div class="w-10 h-10 bg-[#F4F1E8] rounded-xl flex items-center justify-center">
-            <Calendar class="w-5 h-5 text-[#1F3A33]" />
+          <div class="w-10 h-10 bg-[#ECE8F5] rounded-xl flex items-center justify-center">
+            <Calendar class="w-5 h-5 text-[#4F3F7A]" />
           </div>
         </div>
         <p class="text-2xl font-bold text-gray-900 mb-1 tabular-nums">{{ statsData.weeklyLessons }}</p>
@@ -192,7 +192,7 @@
       <!-- Teachers Performance -->
       <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center gap-2 mb-4">
-          <BookOpen class="w-5 h-5 text-[#1F3A33]" />
+          <BookOpen class="w-5 h-5 text-[#4F3F7A]" />
           <h3 class="text-base font-black text-gray-900">Enseignants & Matières</h3>
         </div>
         <div class="space-y-3">
@@ -203,13 +203,13 @@
           >
             <div class="flex-1 min-w-0 pr-3">
               <p class="text-sm font-bold text-gray-900 truncate">{{ teacher.name }}</p>
-              <p class="text-xs text-[#1F3A33] font-medium truncate">{{ teacher.subject }}</p>
+              <p class="text-xs text-[#4F3F7A] font-medium truncate">{{ teacher.subject }}</p>
               <div v-if="showRevenue && teacher.teacher_share !== undefined" class="mt-1 flex items-center gap-2 text-[11px]">
                 <span class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-flex items-center gap-1">
                   <Coins class="w-3 h-3 text-emerald-600" />
                   <span>Part: {{ teacher.teacher_share }} TND/m</span>
                 </span>
-                <span v-if="teacher.center_share !== undefined" class="text-[#1F3A33] font-semibold bg-[#F4F1E8] px-1.5 py-0.5 rounded border border-[#1F3A33]/25">
+                <span v-if="teacher.center_share !== undefined" class="text-[#4F3F7A] font-semibold bg-[#ECE8F5] px-1.5 py-0.5 rounded border border-[#4F3F7A]/25">
                   Centre: +{{ teacher.center_share }} TND
                 </span>
               </div>
@@ -220,7 +220,7 @@
                 <p class="text-[10px] uppercase font-semibold text-gray-400">élèves</p>
               </div>
               <div>
-                <p class="text-sm font-bold text-[#1F3A33]">{{ teacher.lessons }}</p>
+                <p class="text-sm font-bold text-[#4F3F7A]">{{ teacher.lessons }}</p>
                 <p class="text-[10px] uppercase font-semibold text-gray-400">leçons/sem</p>
               </div>
             </div>
@@ -235,18 +235,18 @@
       <div class="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2">
-            <Activity class="w-5 h-5 text-[#1F3A33]" aria-hidden="true" />
+            <Activity class="w-5 h-5 text-[#4F3F7A]" aria-hidden="true" />
             <h3 class="text-base font-black text-gray-900">Activité récente</h3>
           </div>
           <button
             v-if="loginActivityCount > 0"
             type="button"
             @click="showLoginActivities = !showLoginActivities"
-            class="min-h-[44px] px-3 py-1.5 text-xs font-semibold text-[#1F3A33] hover:bg-[#F4F1E8] rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3A33]"
+            class="min-h-[44px] px-3 py-1.5 text-xs font-semibold text-[#4F3F7A] hover:bg-[#ECE8F5] rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F3F7A]"
           >
             {{ showLoginActivities ? 'Masquer les connexions' : `Afficher les connexions (${loginActivityCount})` }}
           </button>
-          <span v-else class="text-xs text-[#566660] font-medium">Historique en direct</span>
+          <span v-else class="text-xs text-[#5A5470] font-medium">Historique en direct</span>
         </div>
         <div class="space-y-3">
           <div
@@ -259,12 +259,12 @@
                 'w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0',
                 activity.type === 'payment' ? 'bg-emerald-100 text-emerald-600' :
                 activity.type === 'student' ? 'bg-blue-100 text-blue-600' :
-                activity.type === 'daycare' ? 'bg-[#F4F1E8] text-[#1F3A33]' :
+                activity.type === 'daycare' ? 'bg-[#ECE8F5] text-[#4F3F7A]' :
                 activity.type === 'expense' ? 'bg-rose-100 text-rose-600' :
                 activity.type === 'teacher' ? 'bg-teal-100 text-teal-600' :
-                activity.type === 'account' ? 'bg-[#F4F1E8] text-[#1F3A33]' :
+                activity.type === 'account' ? 'bg-[#ECE8F5] text-[#4F3F7A]' :
                 activity.type === 'attendance' ? 'bg-cyan-100 text-cyan-600' :
-                'bg-[#F4F1E8] text-[#1F3A33]'
+                'bg-[#ECE8F5] text-[#4F3F7A]'
               ]"
             >
               <DollarSign v-if="activity.type === 'payment'" class="w-4.5 h-4.5" />
@@ -282,8 +282,8 @@
                 <span
                   class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold"
                   :class="activity.user_role === 'secretary'
-                    ? 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25'
-                    : 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25'"
+                    ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25'
+                    : 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25'"
                 >
                   <User class="w-3 h-3" />
                   <span>Par {{ activity.user_name || 'Directeur' }}</span>
@@ -297,12 +297,12 @@
             </div>
           </div>
           <div v-if="displayedActivities.length === 0" class="text-center py-6 space-y-2">
-            <p class="text-sm font-medium text-[#566660]">Aucune activité récente.</p>
+            <p class="text-sm font-medium text-[#5A5470]">Aucune activité récente.</p>
             <button
               v-if="loginActivityCount > 0 && !showLoginActivities"
               type="button"
               @click="showLoginActivities = true"
-              class="min-h-[44px] px-3 py-1.5 text-sm font-semibold text-[#1F3A33] underline underline-offset-2 hover:bg-[#F4F1E8] rounded-lg cursor-pointer"
+              class="min-h-[44px] px-3 py-1.5 text-sm font-semibold text-[#4F3F7A] underline underline-offset-2 hover:bg-[#ECE8F5] rounded-lg cursor-pointer"
             >
               Afficher les connexions ({{ loginActivityCount }})
             </button>

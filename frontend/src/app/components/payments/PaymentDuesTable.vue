@@ -11,9 +11,9 @@
           :key="k.value"
           @click="$emit('update:duesKind', k.value)"
           :class="[
-            'px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-colors focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none',
+            'px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-colors focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none',
             duesKind === k.value
-              ? 'bg-[#1F3A33] text-white'
+              ? 'bg-[#4F3F7A] text-white'
               : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
           ]"
         >
@@ -25,7 +25,7 @@
           :key="f.value"
           @click="$emit('update:duesFilter', f.value)"
           :class="[
-            'px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-colors focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none',
+            'px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-colors focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none',
             duesFilter === f.value
               ? 'bg-gray-800 text-white'
               : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
@@ -108,7 +108,7 @@
                   v-if="isDirector"
                   type="button"
                   @click="$emit('extractStudent', row.studentId)"
-                  class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F4F1E8] text-[#1F3A33] rounded-lg transition-colors border border-[#1F3A33]/25 focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#ECE8F5] text-[#4F3F7A] rounded-lg transition-colors border border-[#4F3F7A]/25 focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                   title="Générer l'extrait de compte de cet élève"
                   aria-label="Générer l'extrait de compte de cet élève"
                 >
@@ -146,7 +146,7 @@
                   type="button"
                   @click="$emit('collectStudent', { studentId: row.studentId, teacherId: row.teacherId })"
                   data-tour="payments-collect-btn"
-                  class="inline-flex items-center justify-center px-3.5 py-2 min-h-[44px] bg-[#1F3A33] text-white text-xs font-semibold rounded-lg hover:bg-[#1F3A33] transition-colors shadow-xs focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="inline-flex items-center justify-center px-3.5 py-2 min-h-[44px] bg-[#4F3F7A] text-white text-xs font-semibold rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-xs focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 >
                   Encaisser
                 </button>
@@ -177,7 +177,7 @@
           <tr v-for="row in filteredDaycareDues" :key="row.key" class="hover:bg-gray-50/80 transition-colors">
             <td class="px-5 py-3.5">
               <p class="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
-                <Baby class="w-4 h-4 text-[#1F3A33] shrink-0" />
+                <Baby class="w-4 h-4 text-[#4F3F7A] shrink-0" />
                 <span>{{ row.name }}</span>
               </p>
               <p class="text-xs text-gray-500">Parent : {{ row.parentName }}</p>
@@ -233,7 +233,7 @@
                 <button
                   type="button"
                   @click="$emit('collectDaycare', row.daycareChildId)"
-                  class="inline-flex items-center justify-center px-3.5 py-2 min-h-[44px] bg-[#1F3A33] text-white text-xs font-semibold rounded-lg hover:bg-[#1F3A33] transition-colors shadow-xs focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="inline-flex items-center justify-center px-3.5 py-2 min-h-[44px] bg-[#4F3F7A] text-white text-xs font-semibold rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-xs focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 >
                   Encaisser
                 </button>

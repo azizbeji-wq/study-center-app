@@ -19,7 +19,7 @@
 
         <button
           @click="openAddModal()"
-          class="flex items-center gap-2 px-4 py-2 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2 bg-[#4F3F7A] text-white font-medium rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-sm"
         >
           <Plus class="w-4 h-4" />
           Enregistrer un paiement
@@ -47,13 +47,13 @@
         type="text"
         placeholder="Rechercher un élève, un enseignant ou un enfant de garde..."
         v-model="searchTerm"
-        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F6F5C] text-base shadow-sm"
+        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] text-base shadow-sm"
       />
     </div>
 
     <!-- Loading -->
     <div v-if="loading" class="flex justify-center py-12">
-      <div class="w-8 h-8 border-4 border-[#1F3A33]/25 border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-8 h-8 border-4 border-[#4F3F7A]/25 border-t-transparent rounded-full animate-spin"></div>
     </div>
 
     <template v-else>
@@ -65,7 +65,7 @@
           :class="[
             'px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
             activeMainTab === 'dues'
-              ? 'bg-[#1F3A33] text-white shadow-sm'
+              ? 'bg-[#4F3F7A] text-white shadow-sm'
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           ]"
         >
@@ -87,7 +87,7 @@
           :class="[
             'px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
             activeMainTab === 'history'
-              ? 'bg-[#1F3A33] text-white shadow-sm'
+              ? 'bg-[#4F3F7A] text-white shadow-sm'
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           ]"
         >

@@ -8,7 +8,7 @@
       <!-- Header -->
       <div class="px-6 py-4 bg-gray-900 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-[#1F3A33]/30 border border-[#1F3A33]/25/30 flex items-center justify-center text-indigo-400">
+          <div class="w-9 h-9 rounded-xl bg-[#4F3F7A]/30 border border-[#4F3F7A]/25/30 flex items-center justify-center text-indigo-400">
             <UserCog class="w-5 h-5" />
           </div>
           <div>
@@ -36,7 +36,7 @@
             :class="[
               'flex items-center gap-2 py-3 px-4 border-b-2 font-bold text-xs sm:text-sm transition-all',
               activeTab === 'profile'
-                ? 'border-[#1F3A33]/25 text-[#1F3A33] bg-white/70'
+                ? 'border-[#4F3F7A]/25 text-[#4F3F7A] bg-white/70'
                 : 'border-transparent text-gray-600 hover:text-gray-900'
             ]"
           >
@@ -50,7 +50,7 @@
             :class="[
               'flex items-center gap-2 py-3 px-4 border-b-2 font-bold text-xs sm:text-sm transition-all',
               activeTab === 'team'
-                ? 'border-[#1F3A33]/25 text-[#1F3A33] bg-white/70'
+                ? 'border-[#4F3F7A]/25 text-[#4F3F7A] bg-white/70'
                 : 'border-transparent text-gray-600 hover:text-gray-900'
             ]"
           >
@@ -61,7 +61,7 @@
 
         <span
           class="text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider hidden sm:inline-block"
-          :class="currentRole === 'director' ? 'bg-[#F4F1E8] text-[#1F3A33]' : 'bg-emerald-100 text-emerald-800'"
+          :class="currentRole === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : 'bg-emerald-100 text-emerald-800'"
         >
           {{ currentRole === 'director' ? 'Directeur (Accès Maître)' : 'Personnel' }}
         </span>
@@ -99,12 +99,12 @@
             <div class="flex items-center justify-between border-b border-gray-200/80 pb-3">
               <div>
                 <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
-                  <User class="w-4 h-4 text-[#1F3A33]" />
+                  <User class="w-4 h-4 text-[#4F3F7A]" />
                   <span>Informations Personnelles</span>
                 </h3>
                 <p class="text-xs text-gray-500 mt-0.5">Votre identité et vos coordonnées dans l'application</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-lg font-bold border" :class="currentRole === 'director' ? 'bg-[#F4F1E8] text-[#1F3A33] border-[#1F3A33]/25' : 'bg-emerald-50 text-emerald-700 border-emerald-200'">
+              <span class="text-xs px-2.5 py-1 rounded-lg font-bold border" :class="currentRole === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A] border-[#4F3F7A]/25' : 'bg-emerald-50 text-emerald-700 border-emerald-200'">
                 {{ currentRole === 'director' ? 'Directeur' : 'Personnel' }}
               </span>
             </div>
@@ -117,7 +117,7 @@
                   type="text"
                   required
                   placeholder="Ex: Mohamed Ben Salem"
-                  class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 bg-white"
+                  class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                 />
               </div>
 
@@ -128,7 +128,7 @@
                   type="email"
                   required
                   placeholder="nom@studycenter.com"
-                  class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 bg-white"
+                  class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                 />
               </div>
 
@@ -138,7 +138,7 @@
                   v-model="profileForm.phone"
                   type="text"
                   placeholder="+216 20 000 000"
-                  class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 bg-white"
+                  class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                 />
               </div>
 
@@ -146,7 +146,7 @@
                 <button
                   type="submit"
                   :disabled="loadingProfile"
-                  class="inline-flex items-center gap-2 px-5 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+                  class="inline-flex items-center gap-2 px-5 py-2 bg-[#4F3F7A] hover:bg-[#4F3F7A] disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
                 >
                   <RefreshCw v-if="loadingProfile" class="w-3.5 h-3.5 animate-spin" />
                   <Save v-else class="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@
                       :type="showCurrentPass ? 'text' : 'password'"
                       required
                       placeholder="••••••••"
-                      class="w-full px-3.5 py-2 pr-10 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 bg-white"
+                      class="w-full px-3.5 py-2 pr-10 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                     />
                     <button
                       type="button"
@@ -198,7 +198,7 @@
                       required
                       minlength="6"
                       placeholder="••••••••"
-                      class="w-full px-3.5 py-2 pr-10 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 bg-white"
+                      class="w-full px-3.5 py-2 pr-10 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                     />
                     <button
                       type="button"
@@ -220,7 +220,7 @@
                       required
                       minlength="6"
                       placeholder="••••••••"
-                      class="w-full px-3.5 py-2 pr-10 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#1F6F5C] focus:border-[#1F3A33]/25 bg-white"
+                      class="w-full px-3.5 py-2 pr-10 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                     />
                     <button
                       type="button"
@@ -259,20 +259,20 @@
         <!-- ============================================================== -->
         <div v-if="activeTab === 'team' && currentRole === 'director'" class="space-y-4">
           <!-- Bandeau d'action -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#F4F1E8]/70 border border-[#1F3A33]/25 rounded-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#ECE8F5]/70 border border-[#4F3F7A]/25 rounded-2xl">
             <div>
-              <h3 class="text-sm font-bold text-[#1F3A33] flex items-center gap-2">
-                <ShieldAlert class="w-4 h-4 text-[#1F3A33]" />
+              <h3 class="text-sm font-bold text-[#4F3F7A] flex items-center gap-2">
+                <ShieldAlert class="w-4 h-4 text-[#4F3F7A]" />
                 <span>Gestion Exclusive des Accès par la Direction (Idée 1)</span>
               </h3>
-              <p class="text-xs text-[#1F3A33]/80 mt-0.5">
+              <p class="text-xs text-[#4F3F7A]/80 mt-0.5">
                 Seul le Directeur a l'autorité de créer des membres du personnel et de gérer les accès au centre.
               </p>
             </div>
 
             <button
               @click="openCreateModal"
-              class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 self-start sm:self-auto"
+              class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4F3F7A] hover:bg-[#4F3F7A] text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 self-start sm:self-auto"
             >
               <UserPlus class="w-4 h-4" />
               <span>Nouveau Personnel</span>
@@ -297,7 +297,7 @@
                     <div class="flex items-center gap-2.5">
                       <div
                         class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs"
-                        :class="user.role === 'director' ? 'bg-[#F4F1E8] text-[#1F3A33]' : (user.role === 'teacher' ? 'bg-[#F4F1E8] text-[#1F3A33]' : 'bg-emerald-100 text-emerald-800')"
+                        :class="user.role === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : (user.role === 'teacher' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : 'bg-emerald-100 text-emerald-800')"
                       >
                         {{ user.name.charAt(0).toUpperCase() }}
                       </div>
@@ -316,7 +316,7 @@
                   <td class="py-3 px-4">
                     <span
                       class="text-xs px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1"
-                      :class="user.role === 'director' ? 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25' : (user.role === 'teacher' ? 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25' : 'bg-emerald-50 text-emerald-700 border border-emerald-200')"
+                      :class="user.role === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : (user.role === 'teacher' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : 'bg-emerald-50 text-emerald-700 border border-emerald-200')"
                     >
                       <UserCheck class="w-3 h-3" />
                       {{ user.role === 'director' ? 'Directeur' : (user.role === 'teacher' ? 'Enseignant' : 'Personnel') }}
@@ -324,7 +324,7 @@
                     <div class="mt-1">
                       <span
                         v-if="user.role === 'director'"
-                        class="text-[10px] text-[#1F3A33] font-semibold"
+                        class="text-[10px] text-[#4F3F7A] font-semibold"
                       >
                         Accès Maître
                       </span>
@@ -370,7 +370,7 @@
                       <!-- Modifier les infos -->
                       <button
                         @click="openEditModal(user)"
-                        class="p-1.5 text-gray-500 hover:text-[#1F3A33] hover:bg-[#F4F1E8] rounded-lg transition-colors"
+                        class="p-1.5 text-gray-500 hover:text-[#4F3F7A] hover:bg-[#ECE8F5] rounded-lg transition-colors"
                         title="Modifier le compte"
                       >
                         <Pencil class="w-4 h-4" />
@@ -422,8 +422,8 @@
       <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto mx-4 md:mx-auto">
         <div class="flex items-center justify-between border-b border-gray-100 pb-3">
           <div class="flex items-center gap-2">
-            <UserPlus v-if="!editingUser" class="w-5 h-5 text-[#1F3A33]" />
-            <Pencil v-else class="w-5 h-5 text-[#1F3A33]" />
+            <UserPlus v-if="!editingUser" class="w-5 h-5 text-[#4F3F7A]" />
+            <Pencil v-else class="w-5 h-5 text-[#4F3F7A]" />
             <h3 class="text-sm font-bold text-gray-900">
               {{ editingUser ? 'Modifier le compte' : 'Créer un compte Personnel' }}
             </h3>
@@ -441,7 +441,7 @@
               type="text"
               required
               placeholder="Ex: Sonia Ben Ali"
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1F6F5C] text-xs"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs"
             />
           </div>
 
@@ -452,7 +452,7 @@
               type="email"
               required
               placeholder="personnel@studycenter.com"
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1F6F5C] text-xs"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs"
             />
           </div>
 
@@ -462,7 +462,7 @@
               v-model="userForm.phone"
               type="text"
               placeholder="+216 20 000 000"
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1F6F5C] text-xs"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs"
             />
           </div>
 
@@ -471,7 +471,7 @@
             <select
               v-model="userForm.role"
               :disabled="editingUser?.is_founder"
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1F6F5C] text-xs bg-white"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs bg-white"
             >
               <option value="secretary">Personnel (Autorisations modulables personnalisées)</option>
               <option value="teacher">Enseignant (Emploi du temps, présences, portail prof)</option>
@@ -494,7 +494,7 @@
                 <button
                   type="button"
                   @click="selectAllPermissions"
-                  class="text-[#1F3A33] hover:text-[#1F3A33] font-bold hover:underline"
+                  class="text-[#4F3F7A] hover:text-[#4F3F7A] font-bold hover:underline"
                 >
                   Tout cocher
                 </button>
@@ -519,7 +519,7 @@
                 :class="[
                   'p-2.5 rounded-xl border text-left transition-all',
                   isPresetActive(preset)
-                    ? 'bg-[#F4F1E8] border-[#1F3A33]/25 ring-2 ring-[#1F6F5C]/30/40 shadow-xs'
+                    ? 'bg-[#ECE8F5] border-[#4F3F7A]/25 ring-2 ring-[#4F3F7A]/30/40 shadow-xs'
                     : 'bg-gray-50/80 border-gray-200 hover:bg-white hover:border-gray-300'
                 ]"
               >
@@ -527,7 +527,7 @@
                   <span class="text-[11px] font-bold text-gray-900 truncate">{{ preset.title }}</span>
                   <span
                     class="text-[9px] px-1.5 py-0.2 rounded font-bold"
-                    :class="isPresetActive(preset) ? 'bg-[#F4F1E8] text-[#1F3A33]' : 'bg-gray-200/80 text-gray-700'"
+                    :class="isPresetActive(preset) ? 'bg-[#ECE8F5] text-[#4F3F7A]' : 'bg-gray-200/80 text-gray-700'"
                   >
                     {{ preset.badge }}
                   </span>
@@ -559,7 +559,7 @@
                     :class="[
                       'flex items-start gap-2.5 p-2 rounded-lg border cursor-pointer transition-all select-none',
                       userForm.permissions.includes(item.key)
-                        ? (item.isSensitive ? 'bg-rose-50 border-rose-300 text-rose-950 font-semibold' : 'bg-[#F4F1E8]/80 border-[#1F3A33]/25 text-[#1F3A33] font-semibold')
+                        ? (item.isSensitive ? 'bg-rose-50 border-rose-300 text-rose-950 font-semibold' : 'bg-[#ECE8F5]/80 border-[#4F3F7A]/25 text-[#4F3F7A] font-semibold')
                         : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300'
                     ]"
                   >
@@ -567,7 +567,7 @@
                       type="checkbox"
                       :value="item.key"
                       v-model="userForm.permissions"
-                      class="mt-0.5 rounded border-gray-300 text-[#1F3A33] focus:ring-[#1F6F5C] h-3.5 w-3.5 cursor-pointer"
+                      class="mt-0.5 rounded border-gray-300 text-[#4F3F7A] focus:ring-[#4F3F7A] h-3.5 w-3.5 cursor-pointer"
                     />
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-1.5 flex-wrap">
@@ -596,8 +596,8 @@
           </div>
 
           <!-- Message informatif si rôle Directeur -->
-          <div v-else class="p-3 bg-[#F4F1E8] border border-[#1F3A33]/25 rounded-xl text-[#1F3A33] text-xs flex items-center gap-2">
-            <ShieldCheck class="w-4 h-4 text-[#1F3A33] shrink-0" />
+          <div v-else class="p-3 bg-[#ECE8F5] border border-[#4F3F7A]/25 rounded-xl text-[#4F3F7A] text-xs flex items-center gap-2">
+            <ShieldCheck class="w-4 h-4 text-[#4F3F7A] shrink-0" />
             <span><strong>Rôle Directeur :</strong> Accès maître complet à l'ensemble des modules, clôtures et gestion du système.</span>
           </div>
 
@@ -608,7 +608,7 @@
               <button
                 type="button"
                 @click="generateRandomPassword"
-                class="text-[10px] text-[#1F3A33] hover:text-[#1F3A33] font-bold"
+                class="text-[10px] text-[#4F3F7A] hover:text-[#4F3F7A] font-bold"
               >
                 ⚡ Générer automatique
               </button>
@@ -619,7 +619,7 @@
               required
               minlength="6"
               placeholder="Au moins 6 caractères"
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1F6F5C] text-xs font-mono"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs font-mono"
             />
           </div>
 
@@ -634,7 +634,7 @@
             <button
               type="submit"
               :disabled="submittingUser"
-              class="px-4 py-1.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl font-bold transition-all shadow-xs flex items-center gap-1.5"
+              class="px-4 py-1.5 bg-[#4F3F7A] hover:bg-[#4F3F7A] text-white rounded-xl font-bold transition-all shadow-xs flex items-center gap-1.5"
             >
               <RefreshCw v-if="submittingUser" class="w-3.5 h-3.5 animate-spin" />
               <span>{{ editingUser ? 'Sauvegarder' : 'Créer le compte' }}</span>
@@ -673,7 +673,7 @@
               <button
                 type="button"
                 @click="resetPasswordValue = 'Pass' + Math.floor(100000 + Math.random() * 900000)"
-                class="text-[10px] text-[#1F3A33] hover:text-[#1F3A33] font-bold"
+                class="text-[10px] text-[#4F3F7A] hover:text-[#4F3F7A] font-bold"
               >
                 ⚡ Aléatoire
               </button>
@@ -683,7 +683,7 @@
               type="text"
               required
               minlength="6"
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#1F6F5C] text-xs font-mono"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs font-mono"
             />
           </div>
 

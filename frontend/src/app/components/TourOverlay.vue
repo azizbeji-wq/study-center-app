@@ -60,7 +60,7 @@
             :key="i"
             class="rounded-full transition-all duration-200"
             :class="i === currentIndex
-              ? 'w-5 h-2 bg-[#1F3A33]'
+              ? 'w-5 h-2 bg-[#4F3F7A]'
               : 'w-2 h-2 bg-gray-300'"
           />
         </div>
@@ -70,7 +70,7 @@
           <button
             v-if="currentIndex > 0"
             @click="prev"
-            class="min-h-[44px] px-3 py-2 rounded-xl border border-gray-200 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-[#1F3A33]"
+            class="min-h-[44px] px-3 py-2 rounded-xl border border-gray-200 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
             aria-label="Étape précédente"
           >
             <ChevronLeft class="w-4 h-4" />
@@ -79,7 +79,7 @@
 
           <button
             @click="next"
-            class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#1F3A33] hover:bg-[#1F3A33]/90 text-[#F4F1E8] font-bold text-sm flex items-center justify-center gap-1 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F3A33] focus:ring-offset-2"
+            class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#4F3F7A]/90 text-white font-bold text-sm flex items-center justify-center gap-1 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] focus:ring-offset-2"
           >
             {{ isLast ? 'Terminer' : 'Suivant' }}
             <ChevronRight v-if="!isLast" class="w-4 h-4" />

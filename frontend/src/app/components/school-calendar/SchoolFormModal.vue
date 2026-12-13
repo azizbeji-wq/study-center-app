@@ -29,7 +29,7 @@
             v-model="schoolForm.name"
             type="text"
             placeholder="ex: École Primaire Habib Bourguiba"
-            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
           />
         </div>
 
@@ -39,7 +39,7 @@
             v-model="schoolForm.city"
             type="text"
             placeholder="ex: Tunis, Ariana, Ben Arous..."
-            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
           />
         </div>
 
@@ -49,7 +49,7 @@
             v-model="schoolForm.address"
             type="text"
             placeholder="ex: Avenue Habib Bourguiba, Centre Ville"
-            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
           />
         </div>
       </div>
@@ -73,7 +73,7 @@
           type="button"
           :disabled="!schoolForm.name.trim() || isSavingSchool"
           @click="saveSchool"
-          class="px-4 py-2 bg-[#1F3A33] text-white text-xs font-semibold rounded-lg hover:bg-[#1F3A33] disabled:opacity-50 transition-colors shadow-xs cursor-pointer"
+          class="px-4 py-2 bg-[#4F3F7A] text-white text-xs font-semibold rounded-lg hover:bg-[#4F3F7A] disabled:opacity-50 transition-colors shadow-xs cursor-pointer"
         >
           {{ isSavingSchool ? 'Enregistrement...' : (editingSchool ? 'Mettre à jour' : 'Ajouter') }}
         </button>

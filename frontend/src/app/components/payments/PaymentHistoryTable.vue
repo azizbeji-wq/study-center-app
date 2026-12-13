@@ -25,7 +25,7 @@
               <span
                 :class="[
                   'inline-flex px-2 py-0.5 rounded text-[11px] font-semibold',
-                  payment.daycareChildId ? 'bg-[#F4F1E8] text-[#1F3A33]' : 'bg-[#F4F1E8] text-[#1F3A33]'
+                  payment.daycareChildId ? 'bg-[#ECE8F5] text-[#4F3F7A]' : 'bg-[#ECE8F5] text-[#4F3F7A]'
                 ]"
               >
                 {{ payment.daycareChildId ? 'Garderie' : 'Élève' }}
@@ -38,7 +38,7 @@
             <td class="px-5 py-3.5">
               <span
                 class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold"
-                :class="payment.createdByRole === 'secretary' ? 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25' : 'bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25'"
+                :class="payment.createdByRole === 'secretary' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25'"
               >
                 <span>{{ payment.createdByName || 'Directeur Fondateur' }}</span>
                 <span class="text-[9px] font-medium opacity-75">({{ payment.createdByRole === 'secretary' ? 'Personnel' : 'Directeur' }})</span>
@@ -72,7 +72,7 @@
                 </button>
                 <button
                   @click="$emit('printReceipt', payment)"
-                  class="p-1.5 hover:bg-[#F4F1E8] text-gray-600 hover:text-[#1F3A33] rounded-lg transition-colors"
+                  class="p-1.5 hover:bg-[#ECE8F5] text-gray-600 hover:text-[#4F3F7A] rounded-lg transition-colors"
                   title="Imprimer le reçu"
                 >
                   <Printer class="w-4 h-4" />

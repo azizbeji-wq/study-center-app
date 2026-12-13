@@ -11,7 +11,7 @@
       :disabled="disabled"
       maxlength="10"
       @input="onTextInput"
-      class="w-full min-h-[44px] px-3 py-2 text-sm bg-white border border-[#DCE2DD] rounded-xl text-[#1B2A26] tabular-nums placeholder:text-[#566660] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6F5C]"
+      class="w-full min-h-[44px] px-3 py-2 text-sm bg-white border border-[#E3DDF0] rounded-xl text-[#1E1A2B] tabular-nums placeholder:text-[#5A5470] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F3F7A]"
     />
     <button
       type="button"
@@ -19,7 +19,7 @@
       @click="openNativePicker"
       aria-label="Ouvrir le calendrier"
       title="Choisir une date"
-      class="min-h-[44px] min-w-[44px] shrink-0 rounded-xl border border-[#DCE2DD] bg-[#F4F1E8] hover:bg-white text-[#1F3A33] inline-flex items-center justify-center cursor-pointer disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6F5C]"
+      class="min-h-[44px] min-w-[44px] shrink-0 rounded-xl border border-[#E3DDF0] bg-[#ECE8F5] hover:bg-white text-[#4F3F7A] inline-flex items-center justify-center cursor-pointer disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F3F7A]"
     >
       <Calendar class="w-4 h-4" aria-hidden="true" />
     </button>

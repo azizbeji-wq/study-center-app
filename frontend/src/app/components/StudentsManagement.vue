@@ -20,7 +20,7 @@
         <button
           @click="openAddModal"
           data-tour="students-add-btn"
-          class="flex items-center gap-2 px-4 py-2 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2 bg-[#4F3F7A] text-white font-medium rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-sm"
         >
           <Plus class="w-4 h-4" />
           Ajouter un élève
@@ -36,13 +36,13 @@
         placeholder="Rechercher par nom ou niveau..."
         v-model="searchTerm"
         data-tour="students-filter"
-        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F6F5C] text-base shadow-sm"
+        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] text-base shadow-sm"
       />
     </div>
 
     <!-- Loading State -->
-    <div v-if="loading" role="status" aria-live="polite" class="flex items-center justify-center gap-3 py-12 text-sm font-semibold text-[#1F3A33]">
-      <div class="w-6 h-6 border-2 border-[#1F3A33] border-t-transparent rounded-full animate-spin" aria-hidden="true"></div>
+    <div v-if="loading" role="status" aria-live="polite" class="flex items-center justify-center gap-3 py-12 text-sm font-semibold text-[#4F3F7A]">
+      <div class="w-6 h-6 border-2 border-[#4F3F7A] border-t-transparent rounded-full animate-spin" aria-hidden="true"></div>
       <span>Chargement des élèves…</span>
     </div>
 
@@ -51,19 +51,19 @@
       <div class="w-full overflow-x-auto pb-4"><table class="w-full whitespace-nowrap">
         <thead class="bg-gray-50/75 border-b border-gray-200">
           <tr>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Nom</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Niveau</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Groupe</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Matières</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1B2A26]">Frais mensuels</th>
-            <th class="px-6 py-3.5 text-right text-sm font-semibold text-[#1B2A26]">Actions</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Nom</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Niveau</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Groupe</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Matières</th>
+            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Frais mensuels</th>
+            <th class="px-6 py-3.5 text-right text-sm font-semibold text-[#1E1A2B]">Actions</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
           <tr v-for="student in filteredStudents" :key="student.id" class="hover:bg-gray-50/80 transition-colors">
             <td class="px-6 py-4">
               <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-full bg-[#F4F1E8] text-[#1F3A33] flex items-center justify-center text-sm font-bold">
+                <div class="w-9 h-9 rounded-full bg-[#ECE8F5] text-[#4F3F7A] flex items-center justify-center text-sm font-bold">
                   {{ student.name.charAt(0) }}
                 </div>
                 <div>
@@ -81,7 +81,7 @@
               </div>
             </td>
             <td class="px-6 py-4">
-              <span class="text-sm font-medium text-[#1B2A26]">{{ student.level || '—' }}</span>
+              <span class="text-sm font-medium text-[#1E1A2B]">{{ student.level || '—' }}</span>
             </td>
             <td class="px-6 py-4">
               <span
@@ -89,7 +89,7 @@
                   'inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-semibold border',
                   student.group_name
                     ? 'bg-[#DDE8F3] text-[#1F4568] border-[#1F4568]/20'
-                    : 'bg-[#F4F5F1] text-[#566660] border-[#DCE2DD]'
+                    : 'bg-[#F6F4FA] text-[#5A5470] border-[#E3DDF0]'
                 ]"
               >
                 {{ student.group_name || 'Sans groupe' }}
@@ -102,7 +102,7 @@
                   :key="idx"
                   class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded-md border border-gray-200"
                 >
-                  <BookOpen class="w-3 h-3 text-[#1F3A33]" />
+                  <BookOpen class="w-3 h-3 text-[#4F3F7A]" />
                   {{ sub.subject }}
                 </span>
                 <span v-if="(student.subjects || []).length > 2" class="inline-flex px-2 py-0.5 text-xs font-medium text-gray-500 bg-gray-100 rounded-md">
@@ -138,7 +138,7 @@
                 <button
                   type="button"
                   @click="selectedStudent = student"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F4F1E8] text-[#1B2A26] hover:text-[#1F3A33] rounded-lg transition-colors cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#ECE8F5] text-[#1E1A2B] hover:text-[#4F3F7A] rounded-lg transition-colors cursor-pointer"
                   :title="`Voir la fiche de ${student.name}`"
                   :aria-label="`Voir la fiche de ${student.name}`"
                 >
@@ -147,7 +147,7 @@
                 <button
                   type="button"
                   @click="openEditModal(student)"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#DDE8F3] text-[#1B2A26] hover:text-[#1F4568] rounded-lg transition-colors cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#DDE8F3] text-[#1E1A2B] hover:text-[#1F4568] rounded-lg transition-colors cursor-pointer"
                   :title="`Modifier ${student.name}`"
                   :aria-label="`Modifier ${student.name}`"
                 >
@@ -157,7 +157,7 @@
                   v-if="isDirector || hasPermission('can_delete')"
                   type="button"
                   @click="deleteStudent(student.id)"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F9DDD7] text-[#1B2A26] hover:text-[#8A271B] rounded-lg transition-colors cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F9DDD7] text-[#1E1A2B] hover:text-[#8A271B] rounded-lg transition-colors cursor-pointer"
                   :title="`Supprimer ${student.name}`"
                   :aria-label="`Supprimer ${student.name}`"
                 >
@@ -187,7 +187,7 @@
 
         <div class="space-y-4">
           <!-- Discount & Calculation Card -->
-          <div class="bg-[#1F3A33] p-4 rounded-xl border border-[#1F3A33]/25 space-y-2">
+          <div class="bg-[#4F3F7A] p-4 rounded-xl border border-[#4F3F7A]/25 space-y-2">
             <div class="flex justify-between items-center text-xs">
               <span class="text-gray-600">Tarif brut:</span>
               <span class="font-semibold text-gray-900">{{ selectedStudent.calculated_fee?.gross ?? selectedStudent.base_fee ?? 0 }} TND</span>
@@ -196,9 +196,9 @@
               <span>Remise accordée ({{ selectedStudent.remise }}{{ selectedStudent.discount_type === 'percentage' ? '%' : ' TND' }}):</span>
               <span class="font-bold">-{{ selectedStudent.calculated_fee?.discount ?? 0 }} TND</span>
             </div>
-            <div class="pt-2 border-t border-[#1F3A33]/25/60 flex justify-between items-center">
+            <div class="pt-2 border-t border-[#4F3F7A]/25/60 flex justify-between items-center">
               <span class="text-sm font-bold text-gray-900">Total Mensuel à Payer:</span>
-              <span class="text-lg font-black text-[#1F3A33]">{{ feeValue(selectedStudent) }} TND</span>
+              <span class="text-lg font-black text-[#4F3F7A]">{{ feeValue(selectedStudent) }} TND</span>
             </div>
           </div>
 
@@ -224,7 +224,7 @@
                 class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200"
               >
                 <div class="flex items-center gap-2">
-                  <BookOpen class="w-4 h-4 text-[#1F3A33]" />
+                  <BookOpen class="w-4 h-4 text-[#4F3F7A]" />
                   <span class="text-sm font-medium text-gray-900">{{ sub.subject }}</span>
                 </div>
                 <span class="text-xs text-gray-600 bg-white px-2 py-1 rounded border">{{ sub.teacher }}</span>
@@ -264,7 +264,7 @@
                 v-model="formData.name"
                 type="text"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none text-base"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none text-base"
                 placeholder="Ex: Yassine Trabelsi"
               />
             </div>
@@ -274,7 +274,7 @@
                 v-model="formData.phone"
                 type="text"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none text-base"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none text-base"
                 placeholder="Ex: 21 345 678"
               />
             </div>
@@ -290,7 +290,7 @@
                 v-model="formData.level"
                 @change="onLevelChange"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
               >
                 <option value="" disabled>Sélectionner un niveau</option>
                 <optgroup label="Collège (Base)">
@@ -320,7 +320,7 @@
               </label>
               <select
                 v-model="formData.group_name"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none uppercase font-semibold"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none uppercase font-semibold"
               >
                 <option value="">-- Aucun groupe (Non assigné) --</option>
                 <option v-for="grp in groupOptions" :key="grp" :value="grp">
@@ -338,7 +338,7 @@
                   id="has-remise"
                   v-model="formData.is_remise"
                   type="checkbox"
-                  class="w-4 h-4 text-[#1F3A33] rounded border-gray-300 focus:ring-[#1F6F5C]"
+                  class="w-4 h-4 text-[#4F3F7A] rounded border-gray-300 focus:ring-[#4F3F7A]"
                 />
                 <label for="has-remise" class="text-xs font-bold text-amber-900 uppercase tracking-wider cursor-pointer">
                   Accorder une remise
@@ -354,7 +354,7 @@
                 <label class="block text-xs font-semibold text-gray-700 mb-1">Type de remise</label>
                 <select
                   v-model="formData.discount_type"
-                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C]"
+                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A]"
                 >
                   <option value="fixed">Montant Fixe (TND)</option>
                   <option value="percentage">Pourcentage (%)</option>
@@ -378,7 +378,7 @@
                   step="0.5"
                   required
                   placeholder="Ex: 20"
-                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C]"
+                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A]"
                 />
               </div>
             </div>
@@ -393,9 +393,9 @@
                 <span>Déduction remise ({{ formData.remise }}{{ formData.discount_type === 'percentage' ? '%' : ' TND' }}) :</span>
                 <span class="font-bold">-{{ calculatedDiscountValue }} TND</span>
               </div>
-              <div class="flex items-center justify-between pt-1 border-t border-amber-200/70 text-[#1F3A33] font-bold">
-                <span class="text-xs uppercase tracking-wide text-[#1F3A33]">Total net mensuel élève :</span>
-                <span class="text-base font-black text-[#1F3A33]">{{ calculatedNetPreview }} TND / mois</span>
+              <div class="flex items-center justify-between pt-1 border-t border-amber-200/70 text-[#4F3F7A] font-bold">
+                <span class="text-xs uppercase tracking-wide text-[#4F3F7A]">Total net mensuel élève :</span>
+                <span class="text-base font-black text-[#4F3F7A]">{{ calculatedNetPreview }} TND / mois</span>
               </div>
               <div v-if="formData.is_remise && calculatedDiscountValue > 0" class="mt-1 p-2 rounded-lg bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-1.5">
                 <span class="font-black text-amber-600">ℹ️</span>
@@ -416,7 +416,7 @@
               <button
                 type="button"
                 @click="addSubjectRow"
-                class="text-xs text-[#1F3A33] hover:text-[#1F3A33] font-semibold flex items-center gap-1 cursor-pointer"
+                class="text-xs text-[#4F3F7A] hover:text-[#4F3F7A] font-semibold flex items-center gap-1 cursor-pointer"
               >
                 <Plus class="w-3 h-3" /> Ajouter matière
               </button>
@@ -429,7 +429,7 @@
               <button
                 type="button"
                 @click="addSubjectRow"
-                class="mt-1 inline-flex items-center gap-1 px-3 py-1 bg-white hover:bg-gray-100 text-[#1F3A33] border border-[#1F3A33]/25 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                class="mt-1 inline-flex items-center gap-1 px-3 py-1 bg-white hover:bg-gray-100 text-[#4F3F7A] border border-[#4F3F7A]/25 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Plus class="w-3 h-3" />
                 <span>Assigner une matière maintenant</span>
@@ -446,7 +446,7 @@
                       v-model="sub.teacher_id"
                       @change="onTeacherChange(sub)"
                       required
-                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#1F6F5C] font-medium"
+                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#4F3F7A] font-medium"
                     >
                       <option :value="undefined" disabled>Choisir l'enseignant...</option>
                       <option v-for="t in teachers" :key="t.id" :value="t.id">
@@ -462,7 +462,7 @@
                       v-model="sub.subject_name"
                       required
                       :disabled="!sub.teacher_id"
-                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none disabled:bg-gray-100 disabled:text-gray-400 font-medium"
+                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none disabled:bg-gray-100 disabled:text-gray-400 font-medium"
                     >
                       <option value="" disabled>
                         {{ !sub.teacher_id ? 'Choisir le prof d\'abord' : 'Sélectionner la matière...' }}
@@ -495,7 +495,7 @@
                           min="0"
                           step="1"
                           placeholder="0"
-                          class="w-full pl-2 pr-6 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white focus:ring-2 focus:ring-[#1F6F5C]"
+                          class="w-full pl-2 pr-6 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white focus:ring-2 focus:ring-[#4F3F7A]"
                         />
                         <span class="absolute right-1.5 top-1 text-[10px] text-gray-400 font-bold">TND</span>
                       </div>
@@ -509,13 +509,13 @@
                         min="1"
                         max="30"
                         placeholder="4"
-                        class="w-14 px-1.5 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white text-center focus:ring-2 focus:ring-[#1F6F5C]"
+                        class="w-14 px-1.5 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white text-center focus:ring-2 focus:ring-[#4F3F7A]"
                       />
                     </div>
                   </div>
 
-                  <div class="px-2.5 py-1 bg-[#F4F1E8] border border-[#1F3A33]/25 rounded-lg text-xs font-bold text-[#1F3A33] whitespace-nowrap flex items-center gap-1">
-                    <span class="text-[10px] text-[#1F3A33] uppercase font-semibold">Total matière :</span>
+                  <div class="px-2.5 py-1 bg-[#ECE8F5] border border-[#4F3F7A]/25 rounded-lg text-xs font-bold text-[#4F3F7A] whitespace-nowrap flex items-center gap-1">
+                    <span class="text-[10px] text-[#4F3F7A] uppercase font-semibold">Total matière :</span>
                     <span>{{ Math.round((sub.sessions_per_month || 4) * (sub.price_per_session || 0)) }} TND / mois</span>
                   </div>
                 </div>
@@ -538,7 +538,7 @@
             <button
               type="submit"
               :disabled="submitting"
-              class="px-4 py-2 bg-[#1F3A33] text-white text-sm font-medium rounded-lg hover:bg-[#1F3A33] disabled:opacity-50 transition-colors shadow-sm"
+              class="px-4 py-2 bg-[#4F3F7A] text-white text-sm font-medium rounded-lg hover:bg-[#4F3F7A] disabled:opacity-50 transition-colors shadow-sm"
             >
               {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
             </button>

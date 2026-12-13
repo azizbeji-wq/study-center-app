@@ -8,7 +8,7 @@
       class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-6 flex flex-col border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh]"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-[#1F3A33] text-white flex items-center justify-between shrink-0 shadow-sm">
+      <div class="px-6 py-4.5 bg-[#4F3F7A] text-white flex items-center justify-between shrink-0 shadow-sm">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center font-bold text-lg border border-white/20 shadow-inner">
             <Users class="w-5 h-5 text-white" />
@@ -65,7 +65,7 @@
             :class="[
               'px-3.5 py-2 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer',
               activeSubTab === 'list'
-                ? 'border-[#1F3A33]/25 text-[#1F3A33] bg-white rounded-t-lg shadow-2xs'
+                ? 'border-[#4F3F7A]/25 text-[#4F3F7A] bg-white rounded-t-lg shadow-2xs'
                 : 'border-transparent text-gray-500 hover:text-gray-900'
             ]"
           >
@@ -79,11 +79,11 @@
             :class="[
               'px-3.5 py-2 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer',
               activeSubTab === 'add'
-                ? 'border-[#1F3A33]/25 text-[#1F3A33] bg-white rounded-t-lg shadow-2xs'
+                ? 'border-[#4F3F7A]/25 text-[#4F3F7A] bg-white rounded-t-lg shadow-2xs'
                 : 'border-transparent text-gray-500 hover:text-gray-900'
             ]"
           >
-            <UserPlus class="w-3.5 h-3.5 text-[#1F3A33]" />
+            <UserPlus class="w-3.5 h-3.5 text-[#4F3F7A]" />
             <span>Ajouter un Élève Existant</span>
           </button>
         </div>
@@ -92,9 +92,9 @@
           @click="fetchGroupStudents"
           :disabled="loadingStudents"
           title="Actualiser la liste"
-          class="p-1.5 text-gray-400 hover:text-[#1F3A33] rounded-lg hover:bg-gray-100 transition-colors"
+          class="p-1.5 text-gray-400 hover:text-[#4F3F7A] rounded-lg hover:bg-gray-100 transition-colors"
         >
-          <RotateCw :class="['w-3.5 h-3.5', loadingStudents ? 'animate-spin text-[#1F3A33]' : '']" />
+          <RotateCw :class="['w-3.5 h-3.5', loadingStudents ? 'animate-spin text-[#4F3F7A]' : '']" />
         </button>
       </div>
 
@@ -109,13 +109,13 @@
               v-model="groupSearchQuery"
               type="text"
               placeholder="Filtrer parmi les élèves du groupe..."
-              class="w-full pl-9 pr-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:outline-none"
+              class="w-full pl-9 pr-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:outline-none"
             />
           </div>
 
           <!-- Chargement -->
           <div v-if="loadingStudents" class="flex flex-col items-center justify-center py-12 text-gray-400">
-            <Loader2 class="w-7 h-7 text-[#1F3A33] animate-spin mb-2" />
+            <Loader2 class="w-7 h-7 text-[#4F3F7A] animate-spin mb-2" />
             <span class="text-xs">Chargement des élèves du groupe...</span>
           </div>
 
@@ -124,7 +124,7 @@
             v-else-if="filteredGroupStudents.length === 0"
             class="text-center py-10 px-4 bg-gray-50/80 rounded-2xl border border-dashed border-gray-200 space-y-3"
           >
-            <div class="w-12 h-12 rounded-xl bg-[#F4F1E8] text-[#1F3A33] flex items-center justify-center mx-auto">
+            <div class="w-12 h-12 rounded-xl bg-[#ECE8F5] text-[#4F3F7A] flex items-center justify-center mx-auto">
               <Users class="w-6 h-6" />
             </div>
             <div>
@@ -138,7 +138,7 @@
             <button
               type="button"
               @click="activeSubTab = 'add'"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#4F3F7A] hover:bg-[#4F3F7A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
               <UserPlus class="w-3.5 h-3.5" />
               <span>Ajouter un élève maintenant</span>
@@ -153,7 +153,7 @@
               class="p-3.5 flex items-center justify-between gap-3 hover:bg-gray-50/70 transition-colors"
             >
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#F4F1E8] text-[#1F3A33] font-black text-xs flex items-center justify-center shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-[#ECE8F5] text-[#4F3F7A] font-black text-xs flex items-center justify-center shrink-0">
                   {{ (student.name || 'E').charAt(0).toUpperCase() }}
                 </div>
                 <div class="min-w-0">
@@ -194,13 +194,13 @@
 
         <!-- VUE 2 : AJOUTER UN ÉLÈVE EXISTANT AU GROUPE -->
         <div v-else class="space-y-4">
-          <div class="bg-[#F4F1E8]/70 border border-[#1F3A33]/25 rounded-2xl p-4 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-[#1F3A33] text-white flex items-center justify-center shrink-0">
+          <div class="bg-[#ECE8F5]/70 border border-[#4F3F7A]/25 rounded-2xl p-4 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#4F3F7A] text-white flex items-center justify-center shrink-0">
               <UserPlus class="w-4 h-4" />
             </div>
-            <div class="text-xs text-[#1F3A33]">
+            <div class="text-xs text-[#4F3F7A]">
               <p class="font-bold">Ajout d'élèves existants au groupe « {{ group?.group_name || group?.name }} »</p>
-              <p class="text-[#1F3A33]/90 text-[11px] mt-0.5">
+              <p class="text-[#4F3F7A]/90 text-[11px] mt-0.5">
                 Recherchez parmi tous les élèves enregistrés dans le centre d'études pour les assigner instantanément à votre classe.
               </p>
             </div>
@@ -214,7 +214,7 @@
                 v-model="existingSearchQuery"
                 type="text"
                 placeholder="Rechercher par nom d'élève, téléphone, niveau..."
-                class="w-full pl-10 pr-3.5 py-2.5 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:outline-none"
+                class="w-full pl-10 pr-3.5 py-2.5 text-xs bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:outline-none"
               />
               <button
                 v-if="existingSearchQuery"
@@ -232,7 +232,7 @@
               :class="[
                 'px-3 py-2 text-xs font-bold rounded-xl border transition-all flex items-center gap-1.5 shrink-0 cursor-pointer',
                 filterSameLevelOnly
-                  ? 'bg-[#1F3A33] text-white border-[#1F3A33]/25 shadow-xs'
+                  ? 'bg-[#4F3F7A] text-white border-[#4F3F7A]/25 shadow-xs'
                   : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
               ]"
             >
@@ -243,7 +243,7 @@
 
           <!-- Chargement de la base élèves -->
           <div v-if="loadingAllStudents" class="flex flex-col items-center justify-center py-12 text-gray-400">
-            <Loader2 class="w-7 h-7 text-[#1F3A33] animate-spin mb-2" />
+            <Loader2 class="w-7 h-7 text-[#4F3F7A] animate-spin mb-2" />
             <span class="text-xs">Recherche dans la base des élèves...</span>
           </div>
 
@@ -260,7 +260,7 @@
               v-if="filterSameLevelOnly"
               type="button"
               @click="filterSameLevelOnly = false"
-              class="text-xs text-[#1F3A33] font-bold hover:underline"
+              class="text-xs text-[#4F3F7A] font-bold hover:underline"
             >
               Afficher tous les niveaux
             </button>
@@ -277,7 +277,7 @@
               <div
                 v-for="candidate in filteredExistingCandidates"
                 :key="candidate.id"
-                class="p-3 sm:p-3.5 flex items-center justify-between gap-3 hover:bg-[#F4F1E8]/40 transition-colors"
+                class="p-3 sm:p-3.5 flex items-center justify-between gap-3 hover:bg-[#ECE8F5]/40 transition-colors"
               >
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="w-9 h-9 rounded-xl bg-gray-100 text-gray-700 font-black text-xs flex items-center justify-center shrink-0">
@@ -295,7 +295,7 @@
                         <Phone class="w-3 h-3 text-gray-400" />
                         {{ candidate.phone }}
                       </span>
-                      <span v-if="candidate.group_name" class="text-[10px] text-[#1F3A33] font-medium">
+                      <span v-if="candidate.group_name" class="text-[10px] text-[#4F3F7A] font-medium">
                         Groupe act. : {{ candidate.group_name }}
                       </span>
                     </div>
@@ -307,7 +307,7 @@
                   type="button"
                   @click="addStudentToGroup(candidate)"
                   :disabled="actionStudentId === candidate.id"
-                  class="px-3 py-1.5 bg-[#1F3A33] hover:bg-[#1F3A33] text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
+                  class="px-3 py-1.5 bg-[#4F3F7A] hover:bg-[#4F3F7A] text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
                 >
                   <Loader2 v-if="actionStudentId === candidate.id" class="w-3.5 h-3.5 animate-spin" />
                   <Plus v-else class="w-3.5 h-3.5" />
@@ -328,7 +328,7 @@
           <button
             type="button"
             @click="emit('openAttendance', group?.group_name || group?.name, group?.subjects?.[0] || group?.subject)"
-            class="px-3 py-2 bg-[#F4F1E8] hover:bg-[#F4F1E8] text-[#1F3A33] border border-[#1F3A33]/25/70 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
+            class="px-3 py-2 bg-[#ECE8F5] hover:bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25/70 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
             title="Ouvrir la feuille de présence et exporter en PDF"
           >
             <Printer class="w-3.5 h-3.5" />

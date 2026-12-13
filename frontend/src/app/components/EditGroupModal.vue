@@ -8,7 +8,7 @@
       class="bg-white rounded-2xl shadow-2xl w-full max-w-lg my-6 flex flex-col border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-[#1F3A33] text-white flex items-center justify-between shrink-0 shadow-sm">
+      <div class="px-6 py-4.5 bg-[#4F3F7A] text-white flex items-center justify-between shrink-0 shadow-sm">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center font-bold text-lg border border-white/20 shadow-inner">
             <Pencil class="w-5 h-5 text-white" />
@@ -57,7 +57,7 @@
               type="text"
               required
               placeholder="ex: Bac M1, Groupe 3ème Math B..."
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all"
+              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all"
             />
           </div>
         </div>
@@ -71,7 +71,7 @@
             <select
               v-model="form.level"
               required
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all cursor-pointer font-medium"
+              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all cursor-pointer font-medium"
             >
               <optgroup label="Baccalauréat (4ème Année)">
                 <option v-for="lvl in bacLevels" :key="lvl.id" :value="lvl.name">{{ lvl.name }}</option>
@@ -102,7 +102,7 @@
             <select
               v-model="form.subject"
               required
-              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all cursor-pointer font-medium"
+              class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all cursor-pointer font-medium"
             >
               <option disabled value="">Sélectionnez la matière</option>
               <option v-for="subj in availableSubjects" :key="subj" :value="subj">
@@ -121,7 +121,7 @@
               type="number"
               min="1"
               max="50"
-              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all"
+              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all"
             />
           </div>
 
@@ -131,7 +131,7 @@
               v-model="form.notes"
               type="text"
               placeholder="ex: Salle 2, Samedi"
-              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 focus:border-[#1F3A33]/25 focus:bg-white transition-all"
+              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all"
             />
           </div>
         </div>
@@ -150,7 +150,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="px-5 py-2.5 rounded-xl bg-[#1F3A33] hover:bg-[#1F3A33] text-white text-xs font-bold shadow-md shadow-[#1F3A33]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            class="px-5 py-2.5 rounded-xl bg-[#4F3F7A] hover:bg-[#4F3F7A] text-white text-xs font-bold shadow-md shadow-[#4F3F7A]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
             <CheckCircle2 v-else class="w-4 h-4" />

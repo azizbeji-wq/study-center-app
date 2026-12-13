@@ -5,7 +5,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2.5">
-          <Calendar class="w-7 h-7 text-[#1F3A33]" />
+          <Calendar class="w-7 h-7 text-[#4F3F7A]" />
           Calendrier Scolaire des Écoles Primaires
         </h2>
         <p class="text-sm text-gray-500 mt-1">
@@ -18,13 +18,13 @@
           @click="openSchoolModal()"
           class="flex items-center gap-2 px-3.5 py-2 bg-white text-gray-700 font-medium rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors shadow-xs text-sm cursor-pointer"
         >
-          <Building2 class="w-4 h-4 text-[#1F3A33]" />
+          <Building2 class="w-4 h-4 text-[#4F3F7A]" />
           <span>Ajouter une école</span>
         </button>
 
         <button
           @click="openImport()"
-          class="flex items-center gap-2 px-4 py-2 bg-[#1F3A33] text-white font-medium rounded-lg hover:bg-[#1F3A33] transition-colors shadow-sm text-sm cursor-pointer"
+          class="flex items-center gap-2 px-4 py-2 bg-[#4F3F7A] text-white font-medium rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-sm text-sm cursor-pointer"
         >
           <Upload class="w-4 h-4" />
           <span>Importer un emploi du temps</span>
@@ -83,7 +83,7 @@
         :class="[
           'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer',
           activeView === 'imports'
-            ? 'bg-[#1F3A33] text-white shadow-xs'
+            ? 'bg-[#4F3F7A] text-white shadow-xs'
             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
         ]"
       >
@@ -92,7 +92,7 @@
         <span
           :class="[
             'text-xs px-2 py-0.5 rounded-full font-bold',
-            activeView === 'imports' ? 'bg-[#1F3A33] text-white' : 'bg-gray-200 text-gray-700'
+            activeView === 'imports' ? 'bg-[#4F3F7A] text-white' : 'bg-gray-200 text-gray-700'
           ]"
         >
           {{ imports.length }}
@@ -104,7 +104,7 @@
         :class="[
           'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer',
           activeView === 'schools'
-            ? 'bg-[#1F3A33] text-white shadow-xs'
+            ? 'bg-[#4F3F7A] text-white shadow-xs'
             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
         ]"
       >
@@ -113,7 +113,7 @@
         <span
           :class="[
             'text-xs px-2 py-0.5 rounded-full font-bold',
-            activeView === 'schools' ? 'bg-[#1F3A33] text-white' : 'bg-gray-200 text-gray-700'
+            activeView === 'schools' ? 'bg-[#4F3F7A] text-white' : 'bg-gray-200 text-gray-700'
           ]"
         >
           {{ schools.length }}

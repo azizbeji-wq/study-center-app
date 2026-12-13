@@ -17,7 +17,7 @@
               :class="[
                 'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                 form.kind === k.value
-                  ? 'bg-[#1F3A33] text-white'
+                  ? 'bg-[#4F3F7A] text-white'
                   : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
               ]"
             >
@@ -33,7 +33,7 @@
                 v-model="form.studentId"
                 @change="onStudentChange"
                 required
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
               >
                 <option :value="null" disabled>Sélectionner un élève...</option>
                 <option v-for="s in students" :key="s.id" :value="s.id">
@@ -49,7 +49,7 @@
                 @change="onTeacherChange"
                 required
                 :disabled="!form.studentId"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none disabled:bg-gray-100"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none disabled:bg-gray-100"
               >
                 <option :value="null" disabled>Sélectionner un enseignant...</option>
                 <option v-for="t in teacherOptions" :key="t.id" :value="t.id">{{ t.name }}</option>
@@ -59,7 +59,7 @@
               </p>
             </div>
 
-            <div v-if="form.studentId && form.teacherId" class="text-xs p-2.5 bg-[#F4F1E8] rounded-lg border border-[#1F3A33]/25 text-[#1F3A33] space-y-0.5">
+            <div v-if="form.studentId && form.teacherId" class="text-xs p-2.5 bg-[#ECE8F5] rounded-lg border border-[#4F3F7A]/25 text-[#4F3F7A] space-y-0.5">
               <p>
                 Séances non payées :
                 <span class="font-bold">{{ currentStudentDue ? currentStudentDue.sessionsUnpaid : 0 }}</span>
@@ -83,7 +83,7 @@
                   min="1"
                   step="1"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
               <div>
@@ -94,7 +94,7 @@
                   step="0.01"
                   min="0"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base font-bold text-[#1F3A33] focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base font-bold text-[#4F3F7A] focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
             </div>
@@ -108,14 +108,14 @@
                 v-model="form.daycareChildId"
                 @change="onChildChange"
                 required
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
               >
                 <option :value="null" disabled>Sélectionner un enfant...</option>
                 <option v-for="c in children" :key="c.id" :value="c.id">{{ c.name }} (parent : {{ c.parentName }})</option>
               </select>
             </div>
 
-            <div v-if="form.daycareChildId" class="text-xs p-2.5 bg-[#F4F1E8] rounded-lg border border-[#1F3A33]/25 text-[#1F3A33] space-y-0.5">
+            <div v-if="form.daycareChildId" class="text-xs p-2.5 bg-[#ECE8F5] rounded-lg border border-[#4F3F7A]/25 text-[#4F3F7A] space-y-0.5">
               <p>
                 Mois non payés :
                 <span class="font-bold">{{ currentChildDue ? currentChildDue.monthsUnpaid : 0 }}</span>
@@ -138,7 +138,7 @@
                   min="1"
                   step="1"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
               <div>
@@ -149,7 +149,7 @@
                   step="0.01"
                   min="0"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base font-bold text-[#1F3A33] focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base font-bold text-[#4F3F7A] focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
             </div>
@@ -161,7 +161,7 @@
                 <input
                   v-model="form.date"
                   type="date"
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
               <div>
@@ -169,7 +169,7 @@
                 <select
                   v-model="form.paymentMethod"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 >
                   <option value="especes">Espèces</option>
                   <option value="cheque">Chèque</option>
@@ -193,7 +193,7 @@
                 type="number"
                 min="0"
                 step="1"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
               />
             </div>
 
@@ -204,7 +204,7 @@
                 type="number"
                 min="0"
                 step="1"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
               />
             </div>
 
@@ -215,14 +215,14 @@
                   v-model="form.month"
                   type="text"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Statut</label>
                 <select
                   v-model="form.status"
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 >
                   <option value="paid">Payé</option>
                   <option value="pending">En attente</option>
@@ -240,7 +240,7 @@
                   step="0.01"
                   min="0"
                   required
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base font-bold text-[#1F3A33] focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base font-bold text-[#4F3F7A] focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
               <div>
@@ -248,7 +248,7 @@
                 <input
                   v-model="form.date"
                   type="date"
-                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                  class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
                 />
               </div>
             </div>
@@ -258,7 +258,7 @@
               <select
                 v-model="form.paymentMethod"
                 required
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
               >
                 <option value="especes">Espèces</option>
                 <option value="cheque">Chèque</option>
@@ -292,7 +292,7 @@
           <button
             type="submit"
             :disabled="submitting"
-            class="min-h-[44px] px-4 py-2 bg-[#1F3A33] text-white text-sm font-medium rounded-lg hover:bg-[#1F3A33] disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-[#1F6F5C] focus:outline-none"
+            class="min-h-[44px] px-4 py-2 bg-[#4F3F7A] text-white text-sm font-medium rounded-lg hover:bg-[#4F3F7A] disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
           >
             {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
           </button>
