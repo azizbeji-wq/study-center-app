@@ -16,12 +16,18 @@ if [ -z "$APP_KEY" ]; then
     php artisan key:generate --force || true
 fi
 
-# Run migrations and seed test data
+# Run migrations
 echo "Running migrations..."
 php artisan migrate --force
 
-echo "Seeding default data (if needed)..."
-php artisan db:seed --force || true
+# Run seeders only when explicitly enabled (local / staging)
+RUN_SEEDERS=${RUN_SEEDERS:-false}
+if [ "$RUN_SEEDERS" = "true" ]; then
+    echo "RUN_SEEDERS=true: seeding database..."
+    php artisan db:seed --force
+else
+    echo "Skipping seeders (RUN_SEEDERS=$RUN_SEEDERS)."
+fi
 
 # Start server on Render port (defaults to 10000 or 8000)
 PORT=${PORT:-8000}
