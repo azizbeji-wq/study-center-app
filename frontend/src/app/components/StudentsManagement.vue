@@ -126,32 +126,41 @@
               <div class="flex items-center justify-end gap-1.5">
                 <button
                   v-if="isDirector"
+                  type="button"
                   @click="openExtractModal(student.id)"
-                  class="p-1.5 hover:bg-emerald-50 text-emerald-600 rounded-lg transition-colors"
-                  title="Générer l'extrait de compte de cet élève (PDF / Excel)"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#DDF1E6] text-[#14573C] rounded-lg transition-colors cursor-pointer"
+                  :title="`Générer l'extrait de ${student.name}`"
+                  :aria-label="`Générer l'extrait de ${student.name}`"
                 >
-                  <FileText class="w-4 h-4" />
+                  <FileText class="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   @click="selectedStudent = student"
-                  class="p-1.5 hover:bg-gray-100 text-gray-600 hover:text-[#1F3A33] rounded-lg transition-colors"
-                  title="Voir details"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F4F1E8] text-[#1B2A26] hover:text-[#1F3A33] rounded-lg transition-colors cursor-pointer"
+                  :title="`Voir la fiche de ${student.name}`"
+                  :aria-label="`Voir la fiche de ${student.name}`"
                 >
-                  <Eye class="w-4 h-4" />
+                  <Eye class="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   @click="openEditModal(student)"
-                  class="p-1.5 hover:bg-gray-100 text-gray-600 hover:text-blue-600 rounded-lg transition-colors"
-                  title="Modifier"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#DDE8F3] text-[#1B2A26] hover:text-[#1F4568] rounded-lg transition-colors cursor-pointer"
+                  :title="`Modifier ${student.name}`"
+                  :aria-label="`Modifier ${student.name}`"
                 >
-                  <Edit2 class="w-4 h-4" />
+                  <Edit2 class="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
+                  v-if="isDirector || hasPermission('can_delete')"
+                  type="button"
                   @click="deleteStudent(student.id)"
-                  class="p-1.5 hover:bg-red-50 text-gray-600 hover:text-red-600 rounded-lg transition-colors"
-                  title="Supprimer"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F9DDD7] text-[#1B2A26] hover:text-[#8A271B] rounded-lg transition-colors cursor-pointer"
+                  :title="`Supprimer ${student.name}`"
+                  :aria-label="`Supprimer ${student.name}`"
                 >
-                  <Trash2 class="w-4 h-4" />
+                  <Trash2 class="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </td>
@@ -636,6 +645,21 @@ try {
   const saved = localStorage.getItem('user');
   if (saved) currentUser.value = JSON.parse(saved);
 } catch {}
+
+import { hasUserPermission } from '../utils/permissions';
+
+const currentUser = computed(() => {
+  try {
+    const raw = localStorage.getItem('user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+});
+
+function hasPermission(key: string): boolean {
+  return hasUserPermission(currentUser.value, key);
+}
 
 const isDirector = computed(() => {
   return currentUser.value?.role === 'director' || localStorage.getItem('user')?.includes('director');
