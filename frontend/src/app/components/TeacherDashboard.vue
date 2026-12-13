@@ -548,6 +548,14 @@
       @group-created="handleGroupCreated"
     />
 
+    <!-- Feuille de compte rendu de séance -->
+    <SessionNoteSheet
+      :is-open="showSessionNoteSheet"
+      :groups="groupsList"
+      :initial-group-id="lastSessionGroupId"
+      @close="showSessionNoteSheet = false"
+    />
+
     <!-- Modale Gestion des Élèves du Groupe -->
     <GroupStudentsModal
       :is-open="showGroupStudentsModal"
@@ -601,11 +609,13 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import {
   LogOut, Calendar, Users, UserCheck, UserCog, Menu, RotateCw, Plus, UserPlus,
-  Pencil, Trash2, Sparkles, Clock, Search, BookOpen, Building2, ClipboardList, Coffee
+  Pencil, Trash2, Sparkles, Clock, Search, BookOpen, Building2, ClipboardList, Coffee,
+  NotebookPen
 } from 'lucide-vue-next';
 import TeacherSchedule from './TeacherSchedule.vue';
 import TeacherAttendance from './TeacherAttendance.vue';
 import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActions.vue';
+import SessionNoteSheet from './SessionNoteSheet.vue';
 import { findCurrentOrUpcomingSession, formatLocalDateISO } from '../utils/teacherQuickAttendance';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
@@ -642,6 +652,7 @@ const showEditGroupModal = ref(false);
 const selectedGroupToEdit = ref<any>(null);
 const showGroupStudentsModal = ref(false);
 const selectedGroupForStudents = ref<any>(null);
+const showSessionNoteSheet = ref(false);
 const isMobileMenuOpen = ref(false);
 const isSearchOpen = ref(false);
 const isGuideOpen = ref(false);
@@ -870,6 +881,17 @@ const userPermissions = computed<string[] | undefined>(() => {
 
 const hasNoGroups = computed(() => !loadingGroups.value && groupsList.value.length === 0);
 
+const lastSessionGroupId = computed<number | null>(() => {
+  const currentOrNext = findCurrentOrUpcomingSession(teacherSchedule.value, new Date(), 30);
+  const candidateName = currentOrNext?.group_name || todaySessions.value[todaySessions.value.length - 1]?.group_name;
+  if (candidateName) {
+    const matched = groupsList.value.find(g => (g.group_name || g.name) === candidateName);
+    if (matched && typeof matched.id === 'number') return matched.id;
+  }
+  const firstWithId = groupsList.value.find(g => typeof g.id === 'number');
+  return firstWithId ? firstWithId.id : null;
+});
+
 const quickActions = computed<TeacherQuickAction[]>(() => [
   {
     id: 'take-attendance',
@@ -879,6 +901,16 @@ const quickActions = computed<TeacherQuickAction[]>(() => [
     event: 'quick-attendance',
     permission: 'attendance',
     tone: 'primary',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
+    id: 'session-note',
+    title: 'Noter la séance',
+    description: 'Résumer ce qui a été fait et les devoirs.',
+    icon: NotebookPen,
+    event: 'open-session-note',
+    permission: 'teacher_portal',
     disabled: hasNoGroups.value,
     disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
   },
@@ -896,14 +928,6 @@ const quickActions = computed<TeacherQuickAction[]>(() => [
     description: 'Accéder à vos classes et effectifs.',
     icon: Users,
     event: 'open-groups',
-    permission: 'teacher_portal',
-  },
-  {
-    id: 'search-student',
-    title: 'Rechercher un élève',
-    description: 'Trouver rapidement un élève (touche /).',
-    icon: Search,
-    event: 'open-search',
     permission: 'teacher_portal',
   },
 ]);
@@ -933,6 +957,11 @@ function handleQuickAction(action: TeacherQuickAction) {
   switch (action.event) {
     case 'quick-attendance':
       handleQuickAttendance();
+      break;
+    case 'open-session-note':
+      if (!hasNoGroups.value) {
+        showSessionNoteSheet.value = true;
+      }
       break;
     case 'open-attendance':
       attendanceInitialNotice.value = '';

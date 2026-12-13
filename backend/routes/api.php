@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\GuideController;
+use App\Http\Controllers\Api\SessionNoteController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -50,6 +51,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/guide/progress', [GuideController::class, 'progress']);
     Route::post('/guide/progress/{key}', [GuideController::class, 'markDone']);
     Route::delete('/guide/progress/{key}', [GuideController::class, 'markUndone']);
+
+    // Comptes rendus de séance (lecture : directeur, secrétaire, enseignant du groupe ; écriture : enseignant du groupe uniquement)
+    Route::get('/session-notes', [SessionNoteController::class, 'show']);
+    Route::put('/session-notes', [SessionNoteController::class, 'upsert']);
 
     // Profil utilisateur & Changement de mot de passe (Directeur & Secrétaire)
     Route::get('/profile', [UserController::class, 'profile']);
