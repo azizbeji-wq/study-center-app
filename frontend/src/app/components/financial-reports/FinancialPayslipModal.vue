@@ -87,10 +87,10 @@ function handlePrint() {
                   Formule C : {{ payslip.teacher.ratePercentage || 70 }}% sur tarif brut
                 </template>
                 <template v-else-if="payslip.teacher.remunerationType === 'fixed_center'">
-                  Formule A : Part Idara {{ payslip.teacher.centerFixedPerStudent || 20 }} DT/élève
+                  Formule A : Part Idara {{ payslip.teacher.centerFixedPerStudent || 20 }} TND/élève
                 </template>
                 <template v-else>
-                  Formule B : {{ payslip.teacher.fixedStudentRate || 15 }} DT fixe par élève
+                  Formule B : {{ payslip.teacher.fixedStudentRate || 15 }} TND fixe par élève
                 </template>
               </p>
               <p class="text-gray-600 mt-1">Séances validées ce mois : <span class="font-bold text-gray-900">{{ payslip.summary.totalSessions }}</span></p>
@@ -115,8 +115,8 @@ function handlePrint() {
                   <td class="py-2 px-3 text-gray-600 font-mono">{{ item.date }}</td>
                   <td class="py-2 px-3 font-semibold text-gray-900">{{ item.studentName }}</td>
                   <td class="py-2 px-2 text-center font-bold">{{ item.sessions }}</td>
-                  <td class="py-2 px-3 text-right text-gray-700">{{ Number(item.amountPaid).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right font-black text-gray-900">{{ Number(item.teacherShare).toFixed(2) }} DT</td>
+                  <td class="py-2 px-3 text-right text-gray-700">{{ Number(item.amountPaid).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right font-black text-gray-900">{{ Number(item.teacherShare).toFixed(2) }} TND</td>
                 </tr>
                 <tr v-if="payslip.items.length === 0">
                   <td colspan="5" class="py-4 text-center text-gray-400">Aucune séance encaissée pour ce mois.</td>
@@ -129,15 +129,15 @@ function handlePrint() {
           <div class="avoid-break border-t-2 border-gray-900 pt-4 flex flex-col items-end text-xs space-y-1">
             <div class="w-64 flex justify-between py-1 border-b border-gray-200">
               <span class="text-gray-600">Total Brut Dû :</span>
-              <span class="font-bold text-gray-900">{{ Number(payslip.summary.grossDue || 0).toFixed(2) }} DT</span>
+              <span class="font-bold text-gray-900">{{ Number(payslip.summary.grossDue || 0).toFixed(2) }} TND</span>
             </div>
             <div class="w-64 flex justify-between py-1 border-b border-gray-200">
               <span class="text-gray-600">Acomptes Déjà Versés :</span>
-              <span class="font-bold text-emerald-700">− {{ Number(payslip.summary.advancesPaid || 0).toFixed(2) }} DT</span>
+              <span class="font-bold text-emerald-700">− {{ Number(payslip.summary.advancesPaid || 0).toFixed(2) }} TND</span>
             </div>
             <div class="w-64 flex justify-between py-2 text-sm font-black bg-gray-100 px-3 rounded-xl border border-gray-300">
               <span class="text-gray-900">NET À RÉGLER :</span>
-              <span class="text-indigo-950 font-black text-base">{{ Number(payslip.summary.netPayable || 0).toFixed(2) }} DT</span>
+              <span class="text-indigo-950 font-black text-base">{{ Number(payslip.summary.netPayable || 0).toFixed(2) }} TND</span>
             </div>
           </div>
 

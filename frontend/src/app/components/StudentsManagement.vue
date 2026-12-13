@@ -479,7 +479,7 @@
                           placeholder="0"
                           class="w-full pl-2 pr-6 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white focus:ring-2 focus:ring-indigo-500"
                         />
-                        <span class="absolute right-1.5 top-1 text-[10px] text-gray-400 font-bold">DT</span>
+                        <span class="absolute right-1.5 top-1 text-[10px] text-gray-400 font-bold">TND</span>
                       </div>
                     </div>
 

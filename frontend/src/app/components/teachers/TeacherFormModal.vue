@@ -102,7 +102,7 @@
                   required
                   class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-indigo-700 focus:ring-2 focus:ring-emerald-500 pr-14"
                 />
-                <span class="absolute right-3 top-2.5 text-xs text-gray-400 font-bold">DT / élève</span>
+                <span class="absolute right-3 top-2.5 text-xs text-gray-400 font-bold">TND / élève</span>
               </div>
               <p class="text-[11px] text-gray-500 mt-1">
                 Montant fixe prélevé par l'administration sur chaque élève inscrit.
@@ -123,7 +123,7 @@
                   required
                   class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-gray-900 focus:ring-2 focus:ring-emerald-500 pr-14"
                 />
-                <span class="absolute right-3 top-2.5 text-xs text-gray-400 font-bold">DT / séance</span>
+                <span class="absolute right-3 top-2.5 text-xs text-gray-400 font-bold">TND / séance</span>
               </div>
               <p class="text-[11px] text-gray-500 mt-1">
                 Appliqué lors de l'inscription de l'élève (Frais = séances × ce prix).
@@ -176,7 +176,7 @@
                     placeholder="Ex: 20 TND"
                     class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-indigo-700 focus:ring-2 focus:ring-emerald-500 pr-12"
                   />
-                  <span class="absolute right-3 top-2 text-xs text-gray-400 font-bold">DT / élève</span>
+                  <span class="absolute right-3 top-2 text-xs text-gray-400 font-bold">TND / élève</span>
                 </div>
               </template>
               <template v-else>
@@ -192,7 +192,7 @@
                     placeholder="Ex: 15 TND"
                     class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 pr-12"
                   />
-                  <span class="absolute right-3 top-2 text-xs text-gray-400 font-bold">DT / élève</span>
+                  <span class="absolute right-3 top-2 text-xs text-gray-400 font-bold">TND / élève</span>
                 </div>
               </template>
             </div>

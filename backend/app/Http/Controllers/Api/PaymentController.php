@@ -111,6 +111,12 @@ class PaymentController extends Controller
                 [$price, $priceSource] = Pricing::averageSessionPrice($enrollments);
                 $unit = round($price * $discountFactor, 2);
 
+                $amountDue = round($unpaid * $unit, 2);
+                // Un solde de 0 TND n'est jamais « en attente » ni « en retard »
+                if ($amountDue <= 0) {
+                    continue;
+                }
+
                 $studentRows[] = [
                     'key'              => "s{$student->id}-t{$teacherId}",
                     'studentId'        => $student->id,
@@ -127,7 +133,7 @@ class PaymentController extends Controller
                     'pricePerSession'  => $price,
                     'priceSource'      => $priceSource,
                     'unitAmount'       => $unit,
-                    'amountDue'        => round($unpaid * $unit, 2),
+                    'amountDue'        => $amountDue,
                     'status'           => $this->studentStatus($unpaid),
                 ];
             }
@@ -157,6 +163,30 @@ class PaymentController extends Controller
                 $feeSource = 'default';
             }
 
+            // Si le tarif n'est pas encore défini, marquer « fee_unset » et exclure des impayés
+            if ($fee <= 0) {
+                $daycareRows[] = [
+                    'key'            => "d{$child->id}",
+                    'daycareChildId' => $child->id,
+                    'name'           => $child->name,
+                    'parentName'     => $child->parent_name,
+                    'phone'          => $child->phone,
+                    'monthlyFee'     => 0,
+                    'feeSource'      => 'unset',
+                    'monthsDue'      => $monthsDue,
+                    'monthsPaid'     => $paid,
+                    'monthsUnpaid'   => $unpaid,
+                    'amountDue'      => 0,
+                    'status'         => 'fee_unset',
+                ];
+                continue;
+            }
+
+            $amountDue = round($unpaid * $fee, 2);
+            if ($amountDue <= 0) {
+                continue;
+            }
+
             $daycareRows[] = [
                 'key'            => "d{$child->id}",
                 'daycareChildId' => $child->id,
@@ -168,20 +198,22 @@ class PaymentController extends Controller
                 'monthsDue'      => $monthsDue,
                 'monthsPaid'     => $paid,
                 'monthsUnpaid'   => $unpaid,
-                'amountDue'      => round($unpaid * $fee, 2),
+                'amountDue'      => $amountDue,
                 'status'         => $this->daycareStatus($unpaid),
             ];
         }
 
         // ---------- Tri et totaux ----------
-        $order = ['overdue' => 0, 'pending' => 1, 'ok' => 2];
+        $order = ['overdue' => 0, 'pending' => 1, 'fee_unset' => 2, 'ok' => 3];
         $sorter = function ($a, $b) use ($order) {
-            return [$order[$a['status']], -$a['amountDue']] <=> [$order[$b['status']], -$b['amountDue']];
+            return [$order[$a['status']] ?? 9, -$a['amountDue']] <=> [$order[$b['status']] ?? 9, -$b['amountDue']];
         };
         usort($studentRows, $sorter);
         usort($daycareRows, $sorter);
 
         $all = collect(array_merge($studentRows, $daycareRows));
+        $actionablePending = $all->where('status', 'pending')->where('amountDue', '>', 0);
+        $actionableOverdue = $all->where('status', 'overdue')->where('amountDue', '>', 0);
 
         return response()->json([
             'thresholds' => [
@@ -198,10 +230,11 @@ class PaymentController extends Controller
             'students' => $studentRows,
             'daycare'  => $daycareRows,
             'totals'   => [
-                'pending'      => round($all->where('status', 'pending')->sum('amountDue'), 2),
-                'overdue'      => round($all->where('status', 'overdue')->sum('amountDue'), 2),
-                'pendingCount' => $all->where('status', 'pending')->count(),
-                'overdueCount' => $all->where('status', 'overdue')->count(),
+                'pending'       => round($actionablePending->sum('amountDue'), 2),
+                'overdue'       => round($actionableOverdue->sum('amountDue'), 2),
+                'pendingCount'  => $actionablePending->count(),
+                'overdueCount'  => $actionableOverdue->count(),
+                'unsetFeeCount' => $all->where('status', 'fee_unset')->count(),
             ],
         ]);
     }

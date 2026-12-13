@@ -24,7 +24,7 @@ defineProps<{
           <span class="text-xs font-semibold uppercase tracking-wider">Bénéfice Net</span>
           <TrendingUp class="w-4 h-4" />
         </div>
-        <p class="text-2xl font-black">{{ (kpis.netProfit || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal">DT</span></p>
+        <p class="text-2xl font-black">{{ (kpis.netProfit || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal">TND</span></p>
         <p class="text-[11px] text-emerald-100 mt-1">
           Encaissements − Dépenses − Parts Profs
         </p>
@@ -38,7 +38,7 @@ defineProps<{
             <DollarSign class="w-4 h-4" />
           </div>
         </div>
-        <p class="text-2xl font-black text-gray-900">{{ (kpis.totalRevenue || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">DT</span></p>
+        <p class="text-2xl font-black text-gray-900">{{ (kpis.totalRevenue || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">TND</span></p>
         <p class="text-[11px] text-gray-500 mt-1">
           Élèves & Garderie encaissés
         </p>
@@ -52,7 +52,7 @@ defineProps<{
             <TrendingDown class="w-4 h-4" />
           </div>
         </div>
-        <p class="text-2xl font-black text-red-600">{{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">DT</span></p>
+        <p class="text-2xl font-black text-red-600">{{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">TND</span></p>
         <p class="text-[11px] text-gray-500 mt-1">
           Loyer, STEG, Fournitures...
         </p>
@@ -66,7 +66,7 @@ defineProps<{
             <Users class="w-4 h-4" />
           </div>
         </div>
-        <p class="text-2xl font-black text-purple-700">{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">DT</span></p>
+        <p class="text-2xl font-black text-purple-700">{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">TND</span></p>
         <p class="text-[11px] text-gray-500 mt-1">
           Honoraires calculés sur séances
         </p>
@@ -82,7 +82,7 @@ defineProps<{
         </div>
         <p class="text-2xl font-black text-blue-700">{{ kpis.recoveryRate || 100 }}%</p>
         <p class="text-[11px] text-amber-600 font-medium mt-1">
-          Reste dû : {{ (kpis.totalUnpaid || 0).toLocaleString('fr-FR') }} DT
+          Reste dû : {{ (kpis.totalUnpaid || 0).toLocaleString('fr-FR') }} TND
         </p>
       </div>
 
@@ -94,9 +94,9 @@ defineProps<{
             <Calendar class="w-4 h-4" />
           </div>
         </div>
-        <p class="text-2xl font-black text-gray-900">{{ (kpis.projectedNextMonthRevenue || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">DT</span></p>
+        <p class="text-2xl font-black text-gray-900">{{ (kpis.projectedNextMonthRevenue || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">TND</span></p>
         <p class="text-[11px] text-gray-500 mt-1">
-          ARPU: {{ kpis.averageRevenuePerStudent || 0 }} DT / élève
+          ARPU: {{ kpis.averageRevenuePerStudent || 0 }} TND / élève
         </p>
       </div>
     </div>
@@ -148,7 +148,7 @@ defineProps<{
               fill="#4f46e5"
               class="transition-all duration-300 hover:opacity-80 cursor-pointer"
             >
-              <title>{{ p.label }}: {{ p.revenue }} DT Recettes (Élèves: {{ p.students }} DT, Garderie: {{ p.daycare }} DT)</title>
+              <title>{{ p.label }}: {{ p.revenue }} TND Recettes (Élèves: {{ p.students }} TND, Garderie: {{ p.daycare }} TND)</title>
             </rect>
 
             <!-- Barre Dépense (Rouge) -->
@@ -161,7 +161,7 @@ defineProps<{
               fill="#ef4444"
               class="transition-all duration-300 hover:opacity-80 cursor-pointer"
             >
-              <title>{{ p.label }}: {{ p.expenses }} DT Dépenses réelles</title>
+              <title>{{ p.label }}: {{ p.expenses }} TND Dépenses réelles</title>
             </rect>
 
             <!-- Label Mois -->
@@ -192,7 +192,7 @@ defineProps<{
               stroke-width="2"
               class="cursor-pointer"
             >
-              <title>{{ p.label }}: Bénéfice net = {{ p.netProfit }} DT</title>
+              <title>{{ p.label }}: Bénéfice net = {{ p.netProfit }} TND</title>
             </circle>
           </g>
         </svg>
@@ -210,7 +210,7 @@ defineProps<{
               <p class="text-xs text-gray-500 mt-0.5">Par poste de coût réel enregistré</p>
             </div>
             <span class="text-xs font-bold text-gray-900 bg-gray-100 px-2.5 py-1 rounded-lg">
-              Total: {{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }} DT
+              Total: {{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }} TND
             </span>
           </div>
 
@@ -240,7 +240,7 @@ defineProps<{
               <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
                 <span class="text-xs text-gray-400 font-medium uppercase">Dépenses</span>
                 <span class="text-base font-black text-gray-900 leading-tight">{{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }}</span>
-                <span class="text-[10px] text-gray-400">DT</span>
+                <span class="text-[10px] text-gray-400">TND</span>
               </div>
             </div>
 
@@ -256,7 +256,7 @@ defineProps<{
                   <span class="font-medium text-gray-700 capitalize truncate">{{ getCategoryLabel(cat.category) }}</span>
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="font-bold text-gray-900">{{ Number(cat.total || 0).toLocaleString('fr-FR') }} DT</span>
+                  <span class="font-bold text-gray-900">{{ Number(cat.total || 0).toLocaleString('fr-FR') }} TND</span>
                   <span class="text-[10px] text-gray-500 ml-1.5">({{ cat.percentage }}%)</span>
                 </div>
               </div>
@@ -288,9 +288,9 @@ defineProps<{
             <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-100">
               <div>
                 <p class="text-xs font-semibold text-gray-900">Chiffre d'Affaires Encaissé</p>
-                <p class="text-[11px] text-gray-500">Paiements élèves ({{ (kpis.studentsRevenue || 0).toLocaleString('fr-FR') }} DT) + Garderie ({{ (kpis.daycareRevenue || 0).toLocaleString('fr-FR') }} DT)</p>
+                <p class="text-[11px] text-gray-500">Paiements élèves ({{ (kpis.studentsRevenue || 0).toLocaleString('fr-FR') }} TND) + Garderie ({{ (kpis.daycareRevenue || 0).toLocaleString('fr-FR') }} TND)</p>
               </div>
-              <p class="text-sm font-black text-gray-900">+{{ (kpis.totalRevenue || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-sm font-black text-gray-900">+{{ (kpis.totalRevenue || 0).toLocaleString('fr-FR') }} TND</p>
             </div>
 
             <!-- Ligne 2: Moins Rémunération des Enseignants -->
@@ -299,13 +299,13 @@ defineProps<{
                 <p class="text-xs font-semibold text-purple-900">− Parts des Enseignants (Honoraires)</p>
                 <p class="text-[11px] text-purple-600">Calculées au prorata des séances ou forfaits</p>
               </div>
-              <p class="text-sm font-black text-purple-700">−{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-sm font-black text-purple-700">−{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
             </div>
 
             <!-- Ligne 3: Marge Brute Centre -->
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 font-bold text-indigo-950 text-xs">
               <span>= Marge Brute du Centre</span>
-              <span class="text-sm font-black text-indigo-700">{{ ((kpis.totalRevenue || 0) - (kpis.totalTeacherPayouts || 0)).toLocaleString('fr-FR') }} DT</span>
+              <span class="text-sm font-black text-indigo-700">{{ ((kpis.totalRevenue || 0) - (kpis.totalTeacherPayouts || 0)).toLocaleString('fr-FR') }} TND</span>
             </div>
 
             <!-- Ligne 4: Moins Dépenses Réelles d'Exploitation -->
@@ -314,7 +314,7 @@ defineProps<{
                 <p class="text-xs font-semibold text-red-900">− Dépenses d'Exploitation Réelles</p>
                 <p class="text-[11px] text-red-600">Loyer, électricité, fournitures, entretien, salaires annexes...</p>
               </div>
-              <p class="text-sm font-black text-red-600">−{{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-sm font-black text-red-600">−{{ (kpis.totalExpenses || 0).toLocaleString('fr-FR') }} TND</p>
             </div>
 
             <!-- Ligne 5: Résultat Net Final -->
@@ -323,14 +323,14 @@ defineProps<{
                 <p class="text-xs font-bold uppercase tracking-wider text-emerald-100">Résultat Net / Bénéfice Disponible</p>
                 <p class="text-[11px] text-emerald-200">Trésorerie nette générée sur la période</p>
               </div>
-              <p class="text-lg font-black">{{ (kpis.netProfit || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-lg font-black">{{ (kpis.netProfit || 0).toLocaleString('fr-FR') }} TND</p>
             </div>
           </div>
         </div>
 
         <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
           <span>Taux de marge brute : <strong>{{ kpis.grossMarginRate || 0 }}%</strong></span>
-          <span>Bénéfice / jour : <strong>{{ Math.round((kpis.netProfit || 0) / 30) }} DT</strong></span>
+          <span>Bénéfice / jour : <strong>{{ Math.round((kpis.netProfit || 0) / 30) }} TND</strong></span>
         </div>
       </div>
     </div>

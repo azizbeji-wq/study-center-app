@@ -70,15 +70,15 @@ const emit = defineEmits<{
         </div>
         <div class="p-3 bg-gray-50 rounded-xl">
           <span class="text-gray-500">Recettes figées :</span>
-          <p class="font-bold text-gray-900 mt-0.5">{{ (kpis?.totalRevenue || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="font-bold text-gray-900 mt-0.5">{{ (kpis?.totalRevenue || 0).toLocaleString('fr-FR') }} TND</p>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl">
           <span class="text-gray-500">Dépenses figées :</span>
-          <p class="font-bold text-red-600 mt-0.5">{{ (kpis?.totalExpenses || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="font-bold text-red-600 mt-0.5">{{ (kpis?.totalExpenses || 0).toLocaleString('fr-FR') }} TND</p>
         </div>
         <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
           <span class="text-emerald-800 font-semibold">Bénéfice Net Figé :</span>
-          <p class="font-black text-emerald-950 text-sm mt-0.5">{{ (kpis?.netProfit || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="font-black text-emerald-950 text-sm mt-0.5">{{ (kpis?.netProfit || 0).toLocaleString('fr-FR') }} TND</p>
         </div>
       </div>
     </div>

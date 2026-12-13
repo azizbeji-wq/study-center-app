@@ -20,19 +20,19 @@ const emit = defineEmits<{
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs">
         <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">C.A. Brut Enseignants</span>
-        <p class="text-2xl font-black text-gray-900 mt-1">{{ totalTeachersGross.toLocaleString('fr-FR') }} DT</p>
+        <p class="text-2xl font-black text-gray-900 mt-1">{{ totalTeachersGross.toLocaleString('fr-FR') }} TND</p>
         <p class="text-[11px] text-gray-500 mt-0.5">Revenus encaissés générés par les cours</p>
       </div>
 
       <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 shadow-xs">
         <span class="text-xs font-semibold text-indigo-800 uppercase tracking-wider">Total Parts Professeurs</span>
-        <p class="text-2xl font-black text-indigo-950 mt-1">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} DT</p>
+        <p class="text-2xl font-black text-indigo-950 mt-1">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
         <p class="text-[11px] text-indigo-700 mt-0.5">Calculé selon la formule exacte de chaque enseignant</p>
       </div>
 
       <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-xs">
         <span class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Marge Centre Nette</span>
-        <p class="text-2xl font-black text-emerald-950 mt-1">{{ totalCenterTeacherMargin.toLocaleString('fr-FR') }} DT</p>
+        <p class="text-2xl font-black text-emerald-950 mt-1">{{ totalCenterTeacherMargin.toLocaleString('fr-FR') }} TND</p>
         <p class="text-[11px] text-emerald-700 mt-0.5">Différence brute conservée par l'établissement</p>
       </div>
     </div>
@@ -88,24 +88,24 @@ const emit = defineEmits<{
                   {{ t.remunerationType === 'percentage'
                     ? `Formule C : ${t.ratePercentage || 70}% du C.A.`
                     : t.remunerationType === 'fixed_center'
-                      ? `Formule A : Idara ${t.centerFixedPerStudent || 20} DT/él`
-                      : `Formule B : ${t.fixedStudentRate || 15} DT/él` }}
+                      ? `Formule A : Idara ${t.centerFixedPerStudent || 20} TND/él`
+                      : `Formule B : ${t.fixedStudentRate || 15} TND/él` }}
                 </span>
               </td>
               <td class="py-3 px-3 text-center font-bold text-gray-800">
                 {{ t.sessionsCount }}
               </td>
               <td class="py-3 px-3 text-right font-medium text-gray-700">
-                {{ Number(t.revenueCollected || 0).toLocaleString('fr-FR') }} DT
+                {{ Number(t.revenueCollected || 0).toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-4 text-right font-black text-indigo-900 bg-indigo-50/50 text-sm">
-                {{ Number(t.teacherShare || 0).toLocaleString('fr-FR') }} DT
+                {{ Number(t.teacherShare || 0).toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-4 text-right font-bold text-emerald-700">
-                {{ Number(t.paidAmount || 0).toLocaleString('fr-FR') }} DT
+                {{ Number(t.paidAmount || 0).toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-4 text-right font-black" :class="t.remainingToPay > 0 ? 'text-red-600' : 'text-gray-400'">
-                {{ Number(t.remainingToPay || 0).toLocaleString('fr-FR') }} DT
+                {{ Number(t.remainingToPay || 0).toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-3 text-center">
                 <span

@@ -82,10 +82,10 @@
               C: {{ teacher.rate_percentage || 70 }}%
             </template>
             <template v-else-if="teacher.remuneration_type === 'fixed_center'">
-              A: Idara {{ teacher.center_fixed_per_student || 20 }} DT/él
+              A: Idara {{ teacher.center_fixed_per_student || 20 }} TND/él
             </template>
             <template v-else>
-              B: {{ teacher.fixed_student_rate || 15 }} DT/él
+              B: {{ teacher.fixed_student_rate || 15 }} TND/él
             </template>
           </p>
         </div>
@@ -112,7 +112,7 @@
               Formule C : {{ teacher.rate_percentage || 70 }}% du brut ({{ getGrossRevenue(teacher) }} TND)
             </template>
             <template v-else-if="teacher.remuneration_type === 'fixed_center'">
-              Formule A : Brut ({{ getGrossRevenue(teacher) }} DT) - Idara ({{ (teacher.center_fixed_per_student || 20) * (teacher.studentCount || 0) }} DT)
+              Formule A : Brut ({{ getGrossRevenue(teacher) }} TND) - Idara ({{ (teacher.center_fixed_per_student || 20) * (teacher.studentCount || 0) }} TND)
             </template>
             <template v-else>
               Formule B : {{ teacher.fixed_student_rate || 15 }} TND × {{ teacher.studentCount || 0 }} élève(s)

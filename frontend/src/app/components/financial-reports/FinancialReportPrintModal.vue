@@ -83,25 +83,25 @@ function handlePrint() {
           <div class="avoid-break grid grid-cols-4 gap-3 text-xs">
             <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
               <span class="text-gray-500 uppercase text-[10px] tracking-wider font-semibold">Recettes Totales</span>
-              <p class="text-lg font-black text-gray-900 mt-0.5">{{ (kpis?.totalRevenue || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-lg font-black text-gray-900 mt-0.5">{{ (kpis?.totalRevenue || 0).toLocaleString('fr-FR') }} TND</p>
               <p class="text-[10px] text-gray-500 mt-0.5">Élèves & Garderie</p>
             </div>
 
             <div class="p-3 bg-red-50/70 rounded-xl border border-red-200">
               <span class="text-red-700 uppercase text-[10px] tracking-wider font-semibold">Total Dépenses</span>
-              <p class="text-lg font-black text-red-600 mt-0.5">{{ (kpis?.totalExpenses || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-lg font-black text-red-600 mt-0.5">{{ (kpis?.totalExpenses || 0).toLocaleString('fr-FR') }} TND</p>
               <p class="text-[10px] text-red-600 mt-0.5">Charges d'exploitation</p>
             </div>
 
             <div class="p-3 bg-indigo-50/70 rounded-xl border border-indigo-200">
               <span class="text-indigo-700 uppercase text-[10px] tracking-wider font-semibold">Parts Enseignants</span>
-              <p class="text-lg font-black text-indigo-900 mt-0.5">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-lg font-black text-indigo-900 mt-0.5">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
               <p class="text-[10px] text-indigo-600 mt-0.5">Honoraires sur séances</p>
             </div>
 
             <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-300">
               <span class="text-emerald-800 uppercase text-[10px] tracking-wider font-semibold">Bénéfice Net</span>
-              <p class="text-lg font-black text-emerald-950 mt-0.5">{{ (kpis?.netProfit || 0).toLocaleString('fr-FR') }} DT</p>
+              <p class="text-lg font-black text-emerald-950 mt-0.5">{{ (kpis?.netProfit || 0).toLocaleString('fr-FR') }} TND</p>
               <p class="text-[10px] text-emerald-700 mt-0.5">Marge nette dégagée</p>
             </div>
           </div>
@@ -124,13 +124,13 @@ function handlePrint() {
               <tbody class="divide-y divide-gray-100">
                 <tr v-for="m in summaryData?.monthsTrend || []" :key="m.month" class="avoid-break">
                   <td class="py-2 px-3 font-semibold text-gray-900">{{ m.label }}</td>
-                  <td class="py-2 px-3 text-right text-gray-600">{{ Number(m.students).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right text-gray-600">{{ Number(m.daycare).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right font-bold text-gray-900">{{ Number(m.totalRevenue).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right text-red-600 font-medium">{{ Number(m.expenses).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right text-indigo-700 font-medium">{{ Number(m.teacherPayouts).toFixed(2) }} DT</td>
+                  <td class="py-2 px-3 text-right text-gray-600">{{ Number(m.students).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right text-gray-600">{{ Number(m.daycare).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right font-bold text-gray-900">{{ Number(m.totalRevenue).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right text-red-600 font-medium">{{ Number(m.expenses).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right text-indigo-700 font-medium">{{ Number(m.teacherPayouts).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right font-black" :class="m.netProfit >= 0 ? 'text-emerald-700' : 'text-red-600'">
-                    {{ Number(m.netProfit).toFixed(2) }} DT
+                    {{ Number(m.netProfit).toFixed(2) }} TND
                   </td>
                 </tr>
               </tbody>
@@ -147,7 +147,7 @@ function handlePrint() {
                 class="flex items-center justify-between p-2 bg-gray-50 rounded-lg border border-gray-100 avoid-break"
               >
                 <span class="text-gray-700 font-medium">{{ cat.label }} ({{ cat.count }})</span>
-                <span class="font-bold text-gray-900">{{ Number(cat.amount).toFixed(2) }} DT ({{ cat.percentage }}%)</span>
+                <span class="font-bold text-gray-900">{{ Number(cat.amount).toFixed(2) }} TND ({{ cat.percentage }}%)</span>
               </div>
             </div>
           </div>
@@ -172,11 +172,11 @@ function handlePrint() {
                   <td class="py-2 px-3 font-semibold text-gray-900">{{ t.name }}</td>
                   <td class="py-2 px-3 text-gray-600">{{ t.subject || 'Général' }}</td>
                   <td class="py-2 px-2 text-center font-bold">{{ t.sessionsCount }}</td>
-                  <td class="py-2 px-3 text-right text-gray-600">{{ Number(t.revenueCollected).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right font-bold text-indigo-900">{{ Number(t.teacherShare).toFixed(2) }} DT</td>
-                  <td class="py-2 px-3 text-right text-emerald-700">{{ Number(t.paidAmount).toFixed(2) }} DT</td>
+                  <td class="py-2 px-3 text-right text-gray-600">{{ Number(t.revenueCollected).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right font-bold text-indigo-900">{{ Number(t.teacherShare).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right text-emerald-700">{{ Number(t.paidAmount).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right font-black" :class="t.remainingToPay > 0 ? 'text-red-600' : 'text-gray-400'">
-                    {{ Number(t.remainingToPay).toFixed(2) }} DT
+                    {{ Number(t.remainingToPay).toFixed(2) }} TND
                   </td>
                 </tr>
               </tbody>

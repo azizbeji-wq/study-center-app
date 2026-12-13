@@ -137,7 +137,7 @@ export function useFinancialReports() {
     const isPaid = teacher.payoutStatus === 'paid' || teacher.payoutStatus === 'taken';
     const newStatus = isPaid ? 'pending' : 'paid';
     const label = newStatus === 'paid' ? 'marquer comme RÉGLÉ' : 'remettre en ATTENTE';
-    if (!confirm(`Souhaitez-vous ${label} la part de ${teacher.name} (${teacher.teacherShare} DT) ?`)) return;
+    if (!confirm(`Souhaitez-vous ${label} la part de ${teacher.name} (${teacher.teacherShare} TND) ?`)) return;
 
     try {
       await api.post(`/api/teachers/${teacher.id}/toggle-payout`, {
@@ -187,7 +187,7 @@ export function useFinancialReports() {
 
     if (type === 'expenses') {
       filename = `depenses-${selectedMonth.value}.csv`;
-      rows.push(['Date', 'Titre', 'Categorie', 'Mode Paiement', 'Reference', 'Recurrent', 'Montant (DT)', 'Notes']);
+      rows.push(['Date', 'Titre', 'Categorie', 'Mode Paiement', 'Reference', 'Recurrent', 'Montant (TND)', 'Notes']);
       expensesList.value.forEach(e => {
         rows.push([
           e.date || '',
@@ -202,7 +202,7 @@ export function useFinancialReports() {
       });
     } else if (type === 'teachers') {
       filename = `honoraires-enseignants-${selectedMonth.value}.csv`;
-      rows.push(['Enseignant', 'Matière', 'Formule', 'Séances', 'CA Encaissé (DT)', 'Part Dûe (DT)', 'Déjà Versé (DT)', 'Reste à Payer (DT)', 'Statut']);
+      rows.push(['Enseignant', 'Matière', 'Formule', 'Séances', 'CA Encaissé (TND)', 'Part Dûe (TND)', 'Déjà Versé (TND)', 'Reste à Payer (TND)', 'Statut']);
       (summaryData.value?.byTeacher || []).forEach((t: any) => {
         rows.push([
           `"${t.name}"`,
@@ -210,8 +210,8 @@ export function useFinancialReports() {
           t.remunerationType === 'percentage'
             ? `Formule C (${t.ratePercentage || 70}%)`
             : t.remunerationType === 'fixed_center'
-              ? `Formule A (Idara ${t.centerFixedPerStudent || 20} DT/él)`
-              : `Formule B (${t.fixedStudentRate || 15} DT/él)`,
+              ? `Formule A (Idara ${t.centerFixedPerStudent || 20} TND/él)`
+              : `Formule B (${t.fixedStudentRate || 15} TND/él)`,
           String(t.sessionsCount),
           String(t.revenueCollected),
           String(t.teacherShare),
@@ -221,7 +221,7 @@ export function useFinancialReports() {
         ]);
       });
     } else {
-      rows.push(['Mois', 'Recettes Élèves (DT)', 'Recettes Garderie (DT)', 'Recettes Totales (DT)', 'Dépenses (DT)', 'Parts Enseignants (DT)', 'Bénéfice Net (DT)']);
+      rows.push(['Mois', 'Recettes Élèves (TND)', 'Recettes Garderie (TND)', 'Recettes Totales (TND)', 'Dépenses (TND)', 'Parts Enseignants (TND)', 'Bénéfice Net (TND)']);
       (summaryData.value?.monthsTrend || []).forEach((m: any) => {
         rows.push([
           m.month,

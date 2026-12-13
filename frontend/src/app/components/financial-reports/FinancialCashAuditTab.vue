@@ -49,28 +49,28 @@ function onDateChange(e: Event) {
         <!-- Caisse Espèces Nette -->
         <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
           <span class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Solde Espèces du Jour</span>
-          <p class="text-2xl font-black text-emerald-950 mt-1">{{ (summaryData?.dailyCashJournal?.netCashOnly || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="text-2xl font-black text-emerald-950 mt-1">{{ (summaryData?.dailyCashJournal?.netCashOnly || 0).toLocaleString('fr-FR') }} TND</p>
           <p class="text-[11px] text-emerald-700 mt-0.5">Espèces reçues − Dépenses espèces</p>
         </div>
 
         <!-- Total Entrées -->
         <div class="bg-white border border-gray-200 rounded-xl p-4">
           <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Entrées (Tous modes)</span>
-          <p class="text-2xl font-black text-gray-900 mt-1">{{ (summaryData?.dailyCashJournal?.totalInflows || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="text-2xl font-black text-gray-900 mt-1">{{ (summaryData?.dailyCashJournal?.totalInflows || 0).toLocaleString('fr-FR') }} TND</p>
           <p class="text-[11px] text-gray-500 mt-0.5">{{ summaryData?.dailyCashJournal?.inflowsCount || 0 }} encaissement(s)</p>
         </div>
 
         <!-- Total Sorties -->
         <div class="bg-white border border-gray-200 rounded-xl p-4">
           <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Sorties (Dépenses)</span>
-          <p class="text-2xl font-black text-red-600 mt-1">{{ (summaryData?.dailyCashJournal?.totalOutflows || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="text-2xl font-black text-red-600 mt-1">{{ (summaryData?.dailyCashJournal?.totalOutflows || 0).toLocaleString('fr-FR') }} TND</p>
           <p class="text-[11px] text-gray-500 mt-0.5">{{ summaryData?.dailyCashJournal?.outflowsCount || 0 }} dépense(s)</p>
         </div>
 
         <!-- Solde Net Global -->
         <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
           <span class="text-xs font-semibold text-indigo-800 uppercase tracking-wider">Flux Net de la Journée</span>
-          <p class="text-2xl font-black text-indigo-950 mt-1">{{ (summaryData?.dailyCashJournal?.netTotal || 0).toLocaleString('fr-FR') }} DT</p>
+          <p class="text-2xl font-black text-indigo-950 mt-1">{{ (summaryData?.dailyCashJournal?.netTotal || 0).toLocaleString('fr-FR') }} TND</p>
           <p class="text-[11px] text-indigo-700 mt-0.5">Encaissements nets générés</p>
         </div>
       </div>
@@ -81,19 +81,19 @@ function onDateChange(e: Event) {
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
           <div class="p-2.5 rounded-xl border border-gray-200 bg-gray-50">
             <span class="text-gray-500">Espèces :</span>
-            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.especes || 0).toLocaleString('fr-FR') }} DT</span>
+            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.especes || 0).toLocaleString('fr-FR') }} TND</span>
           </div>
           <div class="p-2.5 rounded-xl border border-gray-200 bg-gray-50">
             <span class="text-gray-500">Chèque :</span>
-            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.cheque || 0).toLocaleString('fr-FR') }} DT</span>
+            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.cheque || 0).toLocaleString('fr-FR') }} TND</span>
           </div>
           <div class="p-2.5 rounded-xl border border-gray-200 bg-gray-50">
             <span class="text-gray-500">Virement :</span>
-            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.virement || 0).toLocaleString('fr-FR') }} DT</span>
+            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.virement || 0).toLocaleString('fr-FR') }} TND</span>
           </div>
           <div class="p-2.5 rounded-xl border border-gray-200 bg-gray-50">
             <span class="text-gray-500">Carte :</span>
-            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.carte || 0).toLocaleString('fr-FR') }} DT</span>
+            <span class="font-bold text-gray-900 ml-1">{{ (summaryData?.dailyCashJournal?.inflowsByMethod?.carte || 0).toLocaleString('fr-FR') }} TND</span>
           </div>
         </div>
       </div>
@@ -158,7 +158,7 @@ function onDateChange(e: Event) {
                 {{ log.payment_method || 'especes' }}
               </td>
               <td class="py-3 px-4 text-right font-black text-gray-900">
-                {{ log.amount ? `${Number(log.amount).toLocaleString('fr-FR')} DT` : '—' }}
+                {{ log.amount ? `${Number(log.amount).toLocaleString('fr-FR')} TND` : '—' }}
               </td>
               <td class="py-3 px-3 text-gray-400 font-mono text-[10px]">
                 {{ log.ip_address || '—' }}

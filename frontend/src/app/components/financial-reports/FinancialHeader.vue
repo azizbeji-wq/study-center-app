@@ -27,7 +27,7 @@ defineEmits<{
 
 const accountingTabs = computed(() => [
   { id: 'overview' as AccountingSubTab, label: "Vue d'Ensemble", icon: BarChart3 },
-  { id: 'expenses' as AccountingSubTab, label: "Dépenses Réelles", icon: TrendingDown, badge: props.summaryData?.kpis?.totalExpenses ? `${Math.round(props.summaryData.kpis.totalExpenses)} DT` : undefined },
+  { id: 'expenses' as AccountingSubTab, label: "Dépenses Réelles", icon: TrendingDown, badge: props.summaryData?.kpis?.totalExpenses ? `${Math.round(props.summaryData.kpis.totalExpenses)} TND` : undefined },
   { id: 'teachers' as AccountingSubTab, label: "Honoraires Enseignants", icon: Users, badge: props.summaryData?.byTeacher?.length ? `${props.summaryData.byTeacher.length}` : undefined },
   { id: 'dues' as AccountingSubTab, label: "Reste à Encaisser", icon: AlertCircle, badge: props.summaryData?.topDebtors?.length ? `${props.summaryData.topDebtors.length}` : undefined },
   { id: 'cash_audit' as AccountingSubTab, label: "Journal de Caisse & Audit", icon: ShieldAlert },

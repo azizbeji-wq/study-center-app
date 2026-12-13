@@ -13,19 +13,19 @@ defineProps<{
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="bg-red-50/80 border border-red-200 rounded-2xl p-4 shadow-xs">
         <span class="text-xs font-semibold text-red-800 uppercase tracking-wider">Total Reste à Encaisser</span>
-        <p class="text-2xl font-black text-red-950 mt-1">{{ (kpis?.totalUnpaid || 0).toLocaleString('fr-FR') }} DT</p>
+        <p class="text-2xl font-black text-red-950 mt-1">{{ (kpis?.totalUnpaid || 0).toLocaleString('fr-FR') }} TND</p>
         <p class="text-[11px] text-red-700 mt-0.5">Soldes non réglés cumulés</p>
       </div>
 
       <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs">
         <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Impayés Élèves (Cours)</span>
-        <p class="text-2xl font-black text-gray-900 mt-1">{{ (kpis?.unpaidStudents || 0).toLocaleString('fr-FR') }} DT</p>
+        <p class="text-2xl font-black text-gray-900 mt-1">{{ (kpis?.unpaidStudents || 0).toLocaleString('fr-FR') }} TND</p>
         <p class="text-[11px] text-gray-500 mt-0.5">Séances suivies non payées</p>
       </div>
 
       <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs">
         <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Impayés Garderie</span>
-        <p class="text-2xl font-black text-gray-900 mt-1">{{ (kpis?.unpaidDaycare || 0).toLocaleString('fr-FR') }} DT</p>
+        <p class="text-2xl font-black text-gray-900 mt-1">{{ (kpis?.unpaidDaycare || 0).toLocaleString('fr-FR') }} TND</p>
         <p class="text-[11px] text-gray-500 mt-0.5">Mois de garde en retard</p>
       </div>
     </div>
@@ -71,7 +71,7 @@ defineProps<{
                 {{ debtor.unpaidUnits }}
               </td>
               <td class="py-3 px-4 text-right font-black text-red-600 text-sm">
-                {{ debtor.amountDue.toLocaleString('fr-FR') }} DT
+                {{ debtor.amountDue.toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-3 text-center">
                 <span

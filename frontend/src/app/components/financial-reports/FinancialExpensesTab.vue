@@ -64,12 +64,12 @@ const totalFilteredExpenses = computed(() => {
               :stroke-dashoffset="slice.strokeOffset"
               class="transition-all duration-500 hover:opacity-85"
             >
-              <title>{{ slice.label }} : {{ slice.amount }} DT ({{ slice.percentage }}%)</title>
+              <title>{{ slice.label }} : {{ slice.amount }} TND ({{ slice.percentage }}%)</title>
             </circle>
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
             <span class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold">Total</span>
-            <span class="text-base font-black text-gray-900">{{ (kpis?.totalExpenses || 0).toLocaleString('fr-FR') }} DT</span>
+            <span class="text-base font-black text-gray-900">{{ (kpis?.totalExpenses || 0).toLocaleString('fr-FR') }} TND</span>
           </div>
         </div>
       </div>
@@ -103,7 +103,7 @@ const totalFilteredExpenses = computed(() => {
                 </div>
               </div>
               <div class="text-right">
-                <p class="font-bold text-gray-900">{{ item.amount.toLocaleString('fr-FR') }} DT</p>
+                <p class="font-bold text-gray-900">{{ item.amount.toLocaleString('fr-FR') }} TND</p>
                 <p class="text-[10px] text-gray-500">{{ item.percentage }}%</p>
               </div>
             </div>
@@ -212,7 +212,7 @@ const totalFilteredExpenses = computed(() => {
                 <span v-else class="text-gray-400">—</span>
               </td>
               <td class="py-3 px-4 text-right font-black text-gray-900 text-sm">
-                {{ Number(exp.amount).toLocaleString('fr-FR') }} DT
+                {{ Number(exp.amount).toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-4 text-center">
                 <div class="flex items-center justify-center gap-1">
@@ -243,7 +243,7 @@ const totalFilteredExpenses = computed(() => {
           <tfoot v-if="filteredExpenses.length > 0" class="bg-gray-50 font-bold border-t border-gray-200">
             <tr>
               <td colspan="7" class="py-3 px-4 text-right uppercase text-[11px] text-gray-600 tracking-wider">Total Dépenses Filtrées</td>
-              <td class="py-3 px-4 text-right text-red-600 text-sm font-black">{{ totalFilteredExpenses.toLocaleString('fr-FR') }} DT</td>
+              <td class="py-3 px-4 text-right text-red-600 text-sm font-black">{{ totalFilteredExpenses.toLocaleString('fr-FR') }} TND</td>
               <td></td>
             </tr>
           </tfoot>

@@ -13,11 +13,21 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+        // Même période par défaut que la comptabilité (12 derniers mois inclusifs)
+        $now = now();
+        $periodStart = $now->copy()->subMonths(11)->startOfMonth();
+        $periodEnd = $now->copy()->endOfMonth();
+
         $totalStudents = Student::count();
         $activeStudents = Student::where('status', 'active')->count();
         $totalTeachers = Teacher::count();
-        $totalRevenue = Payment::where('status', 'paid')->sum('amount');
-        $pendingPayments = Payment::where('status', 'pending')->count();
+        $totalRevenue = Payment::where('status', 'paid')
+            ->whereDate('date', '>=', $periodStart->toDateString())
+            ->whereDate('date', '<=', $periodEnd->toDateString())
+            ->sum('amount');
+        $pendingPayments = Payment::where('status', 'pending')
+            ->where('amount', '>', 0)
+            ->count();
         $weeklyLessons = Teacher::sum('weekly_lessons');
 
         // Top teachers list
@@ -79,7 +89,7 @@ class DashboardController extends Controller
                 'message'   => $l->message,
                 'user_name' => $l->user_name ?: 'Directeur',
                 'user_role' => $l->user_role ?: 'director',
-                'time'      => $l->created_at ? $l->created_at->diffForHumans() : 'Récemment',
+                'time'      => $l->created_at ? $l->created_at->locale('fr')->diffForHumans() : 'Récemment',
                 'timestamp' => $l->created_at ? $l->created_at->timestamp : 0,
             ];
         }
@@ -102,7 +112,7 @@ class DashboardController extends Controller
                     'message'   => "Paiement de {$p->amount} TND pour {$p->student_name} ({$statusLabel})",
                     'user_name' => $userName,
                     'user_role' => $userRole,
-                    'time'      => $p->created_at ? $p->created_at->diffForHumans() : 'Récemment',
+                    'time'      => $p->created_at ? $p->created_at->locale('fr')->diffForHumans() : 'Récemment',
                     'timestamp' => $p->created_at ? $p->created_at->timestamp : 0,
                 ];
             }
@@ -116,7 +126,7 @@ class DashboardController extends Controller
                     'message'   => "Nouvel élève inscrit : {$s->name} ({$s->level})",
                     'user_name' => $defaultDirectorName,
                     'user_role' => 'director',
-                    'time'      => $s->created_at ? $s->created_at->diffForHumans() : 'Récemment',
+                    'time'      => $s->created_at ? $s->created_at->locale('fr')->diffForHumans() : 'Récemment',
                     'timestamp' => $s->created_at ? $s->created_at->timestamp : 0,
                 ];
             }
@@ -149,6 +159,9 @@ class DashboardController extends Controller
                 'totalRevenue' => $totalRevenue,
                 'pendingPayments' => $pendingPayments,
                 'weeklyLessons' => $weeklyLessons,
+                'period' => '12months',
+                'periodStart' => $periodStart->toDateString(),
+                'periodEnd' => $periodEnd->toDateString(),
             ],
             'topTeachers' => $topTeachers,
             'recentActivity' => $recentActivity,

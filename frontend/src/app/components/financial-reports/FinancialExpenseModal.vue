@@ -112,7 +112,7 @@ function handleSubmit() {
 
           <!-- Montant -->
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">Montant (DT) *</label>
+            <label class="block font-semibold text-gray-700 mb-1">Montant (TND) *</label>
             <input
               v-model.number="form.amount"
               type="number"
