@@ -289,6 +289,7 @@
           </div>
 
           <TeacherQuickActions
+            :actions="quickActions"
             :permissions="userPermissions"
             :is-director="primaryRole === 'director'"
             @action="handleQuickAction"
@@ -523,6 +524,8 @@
           v-else-if="activeTab === 'attendance'"
           :initial-group="attendanceInitialGroup"
           :initial-subject="attendanceInitialSubject"
+          :initial-date="attendanceInitialDate"
+          :initial-notice="attendanceInitialNotice"
           :teacher-name="currentDisplayName"
         />
       </div>
@@ -603,6 +606,7 @@ import {
 import TeacherSchedule from './TeacherSchedule.vue';
 import TeacherAttendance from './TeacherAttendance.vue';
 import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActions.vue';
+import { findCurrentOrUpcomingSession, formatLocalDateISO } from '../utils/teacherQuickAttendance';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
 import EditGroupModal from './EditGroupModal.vue';
@@ -778,6 +782,8 @@ function handleGroupCreated() {
 
 const attendanceInitialGroup = ref('');
 const attendanceInitialSubject = ref('');
+const attendanceInitialDate = ref('');
+const attendanceInitialNotice = ref('');
 
 type Tab = 'today' | 'schedule' | 'groups' | 'attendance';
 
@@ -862,9 +868,75 @@ const userPermissions = computed<string[] | undefined>(() => {
   }
 });
 
+const hasNoGroups = computed(() => !loadingGroups.value && groupsList.value.length === 0);
+
+const quickActions = computed<TeacherQuickAction[]>(() => [
+  {
+    id: 'take-attendance',
+    title: "Faire l'appel maintenant",
+    description: 'Ouvrir la feuille de présence de votre séance.',
+    icon: UserCheck,
+    event: 'quick-attendance',
+    permission: 'attendance',
+    tone: 'primary',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
+    id: 'view-schedule',
+    title: 'Consulter le planning',
+    description: 'Voir et organiser vos créneaux de la semaine.',
+    icon: Calendar,
+    event: 'open-schedule',
+    permission: 'schedule',
+  },
+  {
+    id: 'manage-groups',
+    title: 'Gérer mes groupes',
+    description: 'Accéder à vos classes et effectifs.',
+    icon: Users,
+    event: 'open-groups',
+    permission: 'teacher_portal',
+  },
+  {
+    id: 'search-student',
+    title: 'Rechercher un élève',
+    description: 'Trouver rapidement un élève (touche /).',
+    icon: Search,
+    event: 'open-search',
+    permission: 'teacher_portal',
+  },
+]);
+
+function handleQuickAttendance() {
+  if (hasNoGroups.value) return;
+
+  const today = formatLocalDateISO();
+  const slot = findCurrentOrUpcomingSession(teacherSchedule.value, new Date(), 30);
+
+  attendanceInitialDate.value = today;
+
+  if (slot && slot.group_name) {
+    attendanceInitialGroup.value = slot.group_name;
+    attendanceInitialSubject.value = slot.subject || '';
+    attendanceInitialNotice.value = '';
+  } else {
+    attendanceInitialGroup.value = '';
+    attendanceInitialSubject.value = '';
+    attendanceInitialNotice.value = 'Aucune séance en ce moment. Choisissez un groupe.';
+  }
+
+  selectTab('attendance');
+}
+
 function handleQuickAction(action: TeacherQuickAction) {
   switch (action.event) {
+    case 'quick-attendance':
+      handleQuickAttendance();
+      break;
     case 'open-attendance':
+      attendanceInitialNotice.value = '';
+      attendanceInitialDate.value = formatLocalDateISO();
       selectTab('attendance');
       break;
     case 'open-schedule':
@@ -888,12 +960,16 @@ function handleUserUpdated(newName: string) {
 function handleTakeAttendanceFromSchedule(data: { group_name?: string; subject_name?: string }) {
   attendanceInitialGroup.value = data.group_name || '';
   attendanceInitialSubject.value = data.subject_name || '';
+  attendanceInitialDate.value = formatLocalDateISO();
+  attendanceInitialNotice.value = '';
   selectTab('attendance');
 }
 
 function openAttendanceForGroup(groupName: string, subjectName?: string) {
   attendanceInitialGroup.value = groupName;
   attendanceInitialSubject.value = subjectName || '';
+  attendanceInitialDate.value = formatLocalDateISO();
+  attendanceInitialNotice.value = '';
   selectTab('attendance');
 }
 
