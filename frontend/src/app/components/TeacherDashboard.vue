@@ -607,6 +607,14 @@
       @close="showParentContactSheet = false"
     />
 
+    <!-- Feuille d'assistant pour préparer la prochaine séance -->
+    <SessionPrepAssistantSheet
+      :is-open="showSessionPrepSheet"
+      :session="nextTeacherSession"
+      :fallback-group="groupsList[0] || null"
+      @close="showSessionPrepSheet = false"
+    />
+
     <!-- Modale Gestion des Élèves du Groupe -->
     <GroupStudentsModal
       :is-open="showGroupStudentsModal"
@@ -669,7 +677,9 @@ import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActi
 import SessionNoteSheet from './SessionNoteSheet.vue';
 import ScheduleRequestModal from './ScheduleRequestModal.vue';
 import ParentContactSheet from './ParentContactSheet.vue';
+import SessionPrepAssistantSheet from './SessionPrepAssistantSheet.vue';
 import { findCurrentOrUpcomingSession, formatLocalDateISO } from '../utils/teacherQuickAttendance';
+import { findNextTeacherSession } from '../utils/sessionPrepPrompt';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
 import EditGroupModal from './EditGroupModal.vue';
@@ -708,6 +718,7 @@ const selectedGroupForStudents = ref<any>(null);
 const showSessionNoteSheet = ref(false);
 const showScheduleRequestModal = ref(false);
 const showParentContactSheet = ref(false);
+const showSessionPrepSheet = ref(false);
 const scheduleRequests = ref<any[]>([]);
 const isMobileMenuOpen = ref(false);
 const isSearchOpen = ref(false);
@@ -937,6 +948,10 @@ const userPermissions = computed<string[] | undefined>(() => {
 
 const hasNoGroups = computed(() => !loadingGroups.value && groupsList.value.length === 0);
 
+const nextTeacherSession = computed(() =>
+  findNextTeacherSession(teacherSchedule.value, new Date())
+);
+
 const lastSessionGroupId = computed<number | null>(() => {
   const currentOrNext = findCurrentOrUpcomingSession(teacherSchedule.value, new Date(), 30);
   const candidateName = currentOrNext?.group_name || todaySessions.value[todaySessions.value.length - 1]?.group_name;
@@ -990,6 +1005,14 @@ const quickActions = computed<TeacherQuickAction[]>(() => [
     disabled: hasNoGroups.value,
     disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
   },
+  {
+    id: 'prep-session',
+    title: 'Préparer ma prochaine séance',
+    description: "Générer un déroulé et des exercices avec l'assistant.",
+    icon: Sparkles,
+    event: 'open-session-prep',
+    permission: 'teacher_portal',
+  },
 ]);
 
 function handleQuickAttendance() {
@@ -1032,6 +1055,9 @@ function handleQuickAction(action: TeacherQuickAction) {
       if (!hasNoGroups.value) {
         showParentContactSheet.value = true;
       }
+      break;
+    case 'open-session-prep':
+      showSessionPrepSheet.value = true;
       break;
     case 'open-attendance':
       attendanceInitialNotice.value = '';
