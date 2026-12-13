@@ -648,15 +648,6 @@ try {
 
 import { hasUserPermission } from '../utils/permissions';
 
-const currentUser = computed(() => {
-  try {
-    const raw = localStorage.getItem('user');
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-});
-
 function hasPermission(key: string): boolean {
   return hasUserPermission(currentUser.value, key);
 }
