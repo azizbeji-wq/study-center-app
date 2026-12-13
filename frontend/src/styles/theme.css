@@ -163,6 +163,12 @@
     outline-offset: 2px;
   }
 
+  /* Chiffres tabulaires à zéros non barrés pour montants, téléphones et compteurs */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
+  }
+
   /* Lisibilité minimale 14px et contraste renforcé */
   .text-gray-400 {
     color: #566660;

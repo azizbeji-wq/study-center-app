@@ -229,7 +229,7 @@
           <div class="flex items-center gap-3 text-xs">
             <div class="bg-gray-50 px-3 py-2 rounded-xl border border-gray-100">
               <span class="text-gray-400 block text-[10px] font-bold uppercase">Cours/semaine</span>
-              <span class="font-extrabold text-gray-900">{{ teacherProfile.weekly_lessons }} séances</span>
+              <span class="font-extrabold text-gray-900 tabular-nums">{{ teacherSchedule.length || teacherProfile.weekly_lessons || 0 }} séances</span>
             </div>
 
             <div class="bg-gray-50 px-3 py-2 rounded-xl border border-gray-100">
@@ -287,6 +287,24 @@
             >
               <RotateCw :class="['w-3.5 h-3.5', loadingSchedule ? 'animate-spin text-[#1F3A33]' : '']" />
               <span>Actualiser mes séances</span>
+            </button>
+          </div>
+
+          <!-- Alerte si des cours existent mais aucun groupe n'est créé -->
+          <div
+            v-if="!loadingSchedule && !loadingGroups && teacherSchedule.length > 0 && groupsList.length === 0"
+            role="status"
+            class="rounded-2xl bg-[#F4F1E8] border border-[#F2C94C] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <p class="text-sm font-semibold text-[#1B2A26]">
+              Vos cours ne sont liés à aucun groupe. Créez un groupe pour faire l'appel.
+            </p>
+            <button
+              type="button"
+              @click="showCreateGroupModal = true"
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-[#1F3A33] hover:bg-[#2B4D44] text-[#F4F1E8] text-sm font-bold shrink-0 cursor-pointer"
+            >
+              Créer un groupe
             </button>
           </div>
 

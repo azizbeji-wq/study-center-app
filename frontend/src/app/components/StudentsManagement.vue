@@ -41,8 +41,9 @@
     </div>
 
     <!-- Loading State -->
-    <div v-if="loading" class="flex justify-center py-12">
-      <div class="w-8 h-8 border-4 border-[#1F3A33]/25 border-t-transparent rounded-full animate-spin"></div>
+    <div v-if="loading" role="status" aria-live="polite" class="flex items-center justify-center gap-3 py-12 text-sm font-semibold text-[#1F3A33]">
+      <div class="w-6 h-6 border-2 border-[#1F3A33] border-t-transparent rounded-full animate-spin" aria-hidden="true"></div>
+      <span>Chargement des élèves…</span>
     </div>
 
     <!-- Students Table -->

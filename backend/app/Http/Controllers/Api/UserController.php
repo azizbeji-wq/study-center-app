@@ -74,7 +74,7 @@ class UserController extends Controller
 
         $request->validate([
             'current_password' => 'required|string',
-            'new_password' => 'required|string|min:6|confirmed',
+            'new_password' => 'required|string|min:10|confirmed',
         ], [
             'current_password.required' => 'L\'ancien mot de passe est obligatoire.',
             'new_password.required' => 'Le nouveau mot de passe est obligatoire.',
@@ -139,7 +139,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'phone' => 'nullable|string|max:40',
-            'password' => 'required|string|min:6',
+            'password' => 'required|string|min:10',
             'role' => 'required|in:secretary,director,teacher',
             'permissions' => 'nullable|array',
             'permissions.*' => 'string',
@@ -271,7 +271,7 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         $validated = $request->validate([
-            'password' => 'required|string|min:6',
+            'password' => 'required|string|min:10',
         ], [
             'password.required' => 'Le nouveau mot de passe est obligatoire.',
             'password.min' => 'Le mot de passe doit contenir au moins 6 caractères.',

@@ -296,8 +296,16 @@
               </div>
             </div>
           </div>
-          <div v-if="recentActivity.length === 0" class="text-center py-6 text-sm text-gray-400">
-            Aucune activité récente
+          <div v-if="displayedActivities.length === 0" class="text-center py-6 space-y-2">
+            <p class="text-sm font-medium text-[#566660]">Aucune activité récente.</p>
+            <button
+              v-if="loginActivityCount > 0 && !showLoginActivities"
+              type="button"
+              @click="showLoginActivities = true"
+              class="min-h-[44px] px-3 py-1.5 text-sm font-semibold text-[#1F3A33] underline underline-offset-2 hover:bg-[#F4F1E8] rounded-lg cursor-pointer"
+            >
+              Afficher les connexions ({{ loginActivityCount }})
+            </button>
           </div>
         </div>
       </div>
