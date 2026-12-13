@@ -315,6 +315,10 @@ function handleSearchTeacherView(teacher: any) {
 }
 
 function onGlobalKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false;
+    return;
+  }
   if (e.key === '/' && !isSearchOpen.value) {
     const target = e.target as HTMLElement;
     if (

@@ -128,6 +128,8 @@
         <div class="flex items-center gap-3">
           <button
             @click="isMobileMenuOpen = true"
+            aria-label="Menu"
+            :aria-expanded="isMobileMenuOpen"
             class="p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             <Menu class="w-6 h-6" />
@@ -663,6 +665,10 @@ function handleSearchStudentView(student: any) {
 }
 
 function onGlobalKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false;
+    return;
+  }
   if (e.key === '/' && !isSearchOpen.value) {
     const target = e.target as HTMLElement;
     if (
