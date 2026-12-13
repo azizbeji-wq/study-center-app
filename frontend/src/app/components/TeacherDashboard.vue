@@ -288,6 +288,12 @@
             </button>
           </div>
 
+          <TeacherQuickActions
+            :permissions="userPermissions"
+            :is-director="primaryRole === 'director'"
+            @action="handleQuickAction"
+          />
+
           <!-- Liste des cartes de séances du jour -->
           <div v-if="todaySessions.length > 0" data-tour="teacher-today-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <div
@@ -596,6 +602,7 @@ import {
 } from 'lucide-vue-next';
 import TeacherSchedule from './TeacherSchedule.vue';
 import TeacherAttendance from './TeacherAttendance.vue';
+import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActions.vue';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
 import EditGroupModal from './EditGroupModal.vue';
@@ -843,6 +850,36 @@ const selectTab = (tabId: string) => {
   activeTab.value = tabId as Tab;
   isMobileMenuOpen.value = false;
 };
+
+const userPermissions = computed<string[] | undefined>(() => {
+  try {
+    const raw = localStorage.getItem('user');
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed?.permissions) ? parsed.permissions : undefined;
+  } catch {
+    return undefined;
+  }
+});
+
+function handleQuickAction(action: TeacherQuickAction) {
+  switch (action.event) {
+    case 'open-attendance':
+      selectTab('attendance');
+      break;
+    case 'open-schedule':
+      selectTab('schedule');
+      break;
+    case 'open-groups':
+      selectTab('groups');
+      break;
+    case 'open-search':
+      isSearchOpen.value = true;
+      break;
+    default:
+      break;
+  }
+}
 
 function handleUserUpdated(newName: string) {
   currentDisplayName.value = newName;
