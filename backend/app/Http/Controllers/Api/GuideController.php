@@ -86,10 +86,10 @@ class GuideController extends Controller
      */
     private function computeStartingChecks(): array
     {
-        // Tarifs : on vérifie la table pricing (ou students avec monthly_fee non nul)
+        // Tarifs : on vérifie les élèves avec base_fee non nul
         $hasPricing = DB::table('students')
-            ->whereNotNull('monthly_fee')
-            ->where('monthly_fee', '>', 0)
+            ->whereNotNull('base_fee')
+            ->where('base_fee', '>', 0)
             ->exists();
 
         return [

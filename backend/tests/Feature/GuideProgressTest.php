@@ -188,4 +188,22 @@ class GuideProgressTest extends TestCase
 
         $this->assertEquals(1, $count);
     }
+
+    // ── 10. Vérifie has_pricing via students.base_fee ───────
+    public function test_has_pricing_check_uses_students_base_fee(): void
+    {
+        Student::create([
+            'name'     => 'Élève Tarif',
+            'level'    => '1ère Année',
+            'phone'    => '20111222',
+            'status'   => 'active',
+            'base_fee' => 120,
+        ]);
+
+        $response = $this->actingAs($this->director)
+            ->getJson('/api/guide/progress')
+            ->assertStatus(200);
+
+        $this->assertTrue($response->json('starting_checks.has_pricing'));
+    }
 }
