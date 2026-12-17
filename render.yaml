@@ -5,6 +5,7 @@ services:
   - type: web
     name: study-center-api
     runtime: docker
+    branch: deploy
     rootDir: backend
     plan: free
     region: frankfurt
@@ -50,6 +51,7 @@ services:
   - type: web
     name: study-center-client
     runtime: static
+    branch: deploy
     rootDir: frontend
     buildCommand: npm install && npx vite build
     staticPublishPath: dist
