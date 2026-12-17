@@ -86,6 +86,26 @@
 
     <!-- ONGLET 1 : SAISIE DE LA SÉANCE -->
     <div v-if="activeTab === 'take'" class="space-y-6">
+      <!-- Message contextuel (ex. appel rapide sans séance proche) -->
+      <div
+        v-if="noticeMessage"
+        role="status"
+        class="rounded-2xl bg-[#F4F1E8] border border-[#F2C94C] px-4 py-3 text-xs font-semibold text-[#1F3A33] flex items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <AlertCircle class="w-4 h-4 shrink-0 text-[#1F3A33]" aria-hidden="true" />
+          <span>{{ noticeMessage }}</span>
+        </div>
+        <button
+          type="button"
+          @click="noticeMessage = ''"
+          class="min-h-[44px] min-w-[44px] -my-2 -mr-2 flex items-center justify-center rounded-xl text-[#1F3A33]/70 hover:text-[#1F3A33] hover:bg-[#1F3A33]/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3A33]"
+          aria-label="Fermer le message"
+        >
+          <X class="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
+
       <!-- Sélecteurs de Séance (Groupe, Matière, Date) -->
       <div class="bg-white rounded-2xl p-5 border border-gray-200/90 shadow-xs">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -653,17 +673,21 @@ import {
 } from 'lucide-vue-next';
 import api from '../utils/api';
 import { printIsolatedElement } from '../utils/printHelper';
+import { formatLocalDateISO } from '../utils/teacherQuickAttendance';
 
 const props = defineProps<{
   initialGroup?: string;
   initialSubject?: string;
+  initialDate?: string;
+  initialNotice?: string;
   teacherName?: string;
 }>();
 
 const activeTab = ref<'take' | 'history'>('take');
 const selectedGroup = ref(props.initialGroup || '');
 const selectedSubject = ref(props.initialSubject || '');
-const sessionDate = ref(new Date().toISOString().split('T')[0]);
+const sessionDate = ref(props.initialDate || formatLocalDateISO());
+const noticeMessage = ref(props.initialNotice || '');
 
 const groupsList = ref<any[]>([]);
 const dbSubjects = ref<string[]>([]);
@@ -854,7 +878,8 @@ async function fetchGroups() {
     const schedules = schedRes.data || [];
 
     // Préselection intelligente selon l'emploi du temps du jour et l'heure actuelle
-    if (!selectedGroup.value && schedules.length > 0) {
+    // (ignorée lorsqu'un message invite explicitement à choisir un groupe)
+    if (!selectedGroup.value && !noticeMessage.value && schedules.length > 0) {
       const bestSlot = findBestScheduleSlot(schedules);
       if (bestSlot && bestSlot.group_name) {
         selectedGroup.value = bestSlot.group_name;
@@ -865,7 +890,7 @@ async function fetchGroups() {
     }
 
     // Si toujours aucun groupe sélectionné mais des groupes disponibles
-    if (!selectedGroup.value && groupsList.value.length > 0) {
+    if (!selectedGroup.value && !noticeMessage.value && groupsList.value.length > 0) {
       selectedGroup.value = groupsList.value[0].group_name;
       if (!selectedSubject.value && groupsList.value[0].subjects?.length > 0) {
         selectedSubject.value = groupsList.value[0].subjects[0];
@@ -886,6 +911,7 @@ async function fetchGroups() {
 }
 
 function onGroupChange() {
+  noticeMessage.value = '';
   const match = groupsList.value.find(g => g.group_name === selectedGroup.value);
   if (match && match.subjects?.length > 0) {
     selectedSubject.value = match.subjects[0];

@@ -317,6 +317,49 @@
             </button>
           </div>
 
+          <TeacherQuickActions
+            :actions="quickActions"
+            :permissions="userPermissions"
+            :is-director="primaryRole === 'director'"
+            @action="handleQuickAction"
+          />
+
+          <!-- Suivi des demandes d'empêchement -->
+          <section
+            v-if="scheduleRequests.length > 0"
+            aria-labelledby="teacher-requests-heading"
+            class="rounded-2xl bg-[#F6F4FA] border border-[#E3DDF0] p-4 space-y-2.5"
+          >
+            <h3 id="teacher-requests-heading" class="text-sm font-bold text-[#1E1A2B]">
+              Mes demandes d'empêchement
+            </h3>
+            <ul class="space-y-2">
+              <li
+                v-for="req in scheduleRequests"
+                :key="req.id"
+                class="rounded-xl bg-white border border-[#E3DDF0] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-sm"
+              >
+                <div class="min-w-0">
+                  <span class="font-bold text-[#1E1A2B]">{{ req.group_name }}</span>
+                  <span class="text-[#5A5470]"> • {{ req.session_date }} • {{ req.type }}</span>
+                  <p class="text-[#5A5470] mt-0.5">{{ req.reason }}</p>
+                </div>
+                <span
+                  :class="[
+                    'px-2.5 py-1 rounded-full font-bold shrink-0 text-sm',
+                    req.status === 'acceptée'
+                      ? 'bg-[#DDF1E6] text-[#14573C]'
+                      : req.status === 'refusée'
+                        ? 'bg-[#F9DDD7] text-[#8A271B]'
+                        : 'bg-[#FBEBB5] text-[#6B4700]'
+                  ]"
+                >
+                  {{ formatRequestStatus(req.status) }}
+                </span>
+              </li>
+            </ul>
+          </section>
+
           <!-- Liste des cartes de séances du jour -->
           <div v-if="todaySessions.length > 0" data-tour="teacher-today-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <div
@@ -546,6 +589,8 @@
           v-else-if="activeTab === 'attendance'"
           :initial-group="attendanceInitialGroup"
           :initial-subject="attendanceInitialSubject"
+          :initial-date="attendanceInitialDate"
+          :initial-notice="attendanceInitialNotice"
           :teacher-name="currentDisplayName"
         />
       </div>
@@ -566,6 +611,37 @@
       :subjects="teacherSubjects"
       @close="showCreateGroupModal = false"
       @group-created="handleGroupCreated"
+    />
+
+    <!-- Feuille de compte rendu de séance -->
+    <SessionNoteSheet
+      :is-open="showSessionNoteSheet"
+      :groups="groupsList"
+      :initial-group-id="lastSessionGroupId"
+      @close="showSessionNoteSheet = false"
+    />
+
+    <!-- Feuille de demande d'empêchement -->
+    <ScheduleRequestModal
+      :is-open="showScheduleRequestModal"
+      :groups="groupsList"
+      :schedule="teacherSchedule"
+      @close="showScheduleRequestModal = false"
+      @created="fetchScheduleRequests"
+    />
+
+    <!-- Feuille pour prévenir un parent -->
+    <ParentContactSheet
+      :is-open="showParentContactSheet"
+      @close="showParentContactSheet = false"
+    />
+
+    <!-- Feuille d'assistant pour préparer la prochaine séance -->
+    <SessionPrepAssistantSheet
+      :is-open="showSessionPrepSheet"
+      :session="nextTeacherSession"
+      :fallback-group="groupsList[0] || null"
+      @close="showSessionPrepSheet = false"
     />
 
     <!-- Modale Gestion des Élèves du Groupe -->
@@ -621,10 +697,18 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import {
   LogOut, Calendar, Users, UserCheck, UserCog, Menu, RotateCw, Plus, UserPlus,
-  Pencil, Trash2, Sparkles, Clock, Search, BookOpen, Building2, ClipboardList, Coffee
+  Pencil, Trash2, Sparkles, Clock, Search, BookOpen, Building2, ClipboardList, Coffee,
+  NotebookPen, CalendarOff, MessageCircle
 } from 'lucide-vue-next';
 import TeacherSchedule from './TeacherSchedule.vue';
 import TeacherAttendance from './TeacherAttendance.vue';
+import TeacherQuickActions, { type TeacherQuickAction } from './TeacherQuickActions.vue';
+import SessionNoteSheet from './SessionNoteSheet.vue';
+import ScheduleRequestModal from './ScheduleRequestModal.vue';
+import ParentContactSheet from './ParentContactSheet.vue';
+import SessionPrepAssistantSheet from './SessionPrepAssistantSheet.vue';
+import { findCurrentOrUpcomingSession, formatLocalDateISO } from '../utils/teacherQuickAttendance';
+import { findNextTeacherSession } from '../utils/sessionPrepPrompt';
 import AccountManagementModal from './AccountManagementModal.vue';
 import CreateGroupModal from './CreateGroupModal.vue';
 import EditGroupModal from './EditGroupModal.vue';
@@ -666,6 +750,11 @@ const showEditGroupModal = ref(false);
 const selectedGroupToEdit = ref<any>(null);
 const showGroupStudentsModal = ref(false);
 const selectedGroupForStudents = ref<any>(null);
+const showSessionNoteSheet = ref(false);
+const showScheduleRequestModal = ref(false);
+const showParentContactSheet = ref(false);
+const showSessionPrepSheet = ref(false);
+const scheduleRequests = ref<any[]>([]);
 const isMobileMenuOpen = ref(false);
 const isSearchOpen = ref(false);
 const isGuideOpen = ref(false);
@@ -810,6 +899,8 @@ function handleGroupCreated() {
 
 const attendanceInitialGroup = ref('');
 const attendanceInitialSubject = ref('');
+const attendanceInitialDate = ref('');
+const attendanceInitialNotice = ref('');
 
 type Tab = 'today' | 'schedule' | 'groups' | 'attendance';
 
@@ -883,6 +974,149 @@ const selectTab = (tabId: string) => {
   isMobileMenuOpen.value = false;
 };
 
+const userPermissions = computed<string[] | undefined>(() => {
+  try {
+    const raw = localStorage.getItem('user');
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed?.permissions) ? parsed.permissions : undefined;
+  } catch {
+    return undefined;
+  }
+});
+
+const hasNoGroups = computed(() => !loadingGroups.value && groupsList.value.length === 0);
+
+const nextTeacherSession = computed(() =>
+  findNextTeacherSession(teacherSchedule.value, new Date())
+);
+
+const lastSessionGroupId = computed<number | null>(() => {
+  const currentOrNext = findCurrentOrUpcomingSession(teacherSchedule.value, new Date(), 30);
+  const candidateName = currentOrNext?.group_name || todaySessions.value[todaySessions.value.length - 1]?.group_name;
+  if (candidateName) {
+    const matched = groupsList.value.find(g => (g.group_name || g.name) === candidateName);
+    if (matched && typeof matched.id === 'number') return matched.id;
+  }
+  const firstWithId = groupsList.value.find(g => typeof g.id === 'number');
+  return firstWithId ? firstWithId.id : null;
+});
+
+const quickActions = computed<TeacherQuickAction[]>(() => [
+  {
+    id: 'take-attendance',
+    title: "Faire l'appel maintenant",
+    description: 'Ouvrir la feuille de présence de votre séance.',
+    icon: UserCheck,
+    event: 'quick-attendance',
+    permission: 'attendance',
+    tone: 'primary',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
+    id: 'session-note',
+    title: 'Noter la séance',
+    description: 'Résumer ce qui a été fait et les devoirs.',
+    icon: NotebookPen,
+    event: 'open-session-note',
+    permission: 'teacher_portal',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
+    id: 'schedule-request',
+    title: 'Signaler un empêchement',
+    description: 'Demander une annulation, un report ou un remplacement.',
+    icon: CalendarOff,
+    event: 'open-schedule-request',
+    permission: 'schedule',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
+    id: 'contact-parent',
+    title: 'Prévenir un parent',
+    description: 'Contacter les parents des absents ou retardataires.',
+    icon: MessageCircle,
+    event: 'open-parent-contact',
+    permission: 'attendance',
+    disabled: hasNoGroups.value,
+    disabledReason: hasNoGroups.value ? 'Aucun groupe assigné pour le moment.' : undefined,
+  },
+  {
+    id: 'prep-session',
+    title: 'Préparer ma prochaine séance',
+    description: "Générer un déroulé et des exercices avec l'assistant.",
+    icon: Sparkles,
+    event: 'open-session-prep',
+    permission: 'teacher_portal',
+  },
+]);
+
+function handleQuickAttendance() {
+  if (hasNoGroups.value) return;
+
+  const today = formatLocalDateISO();
+  const slot = findCurrentOrUpcomingSession(teacherSchedule.value, new Date(), 30);
+
+  attendanceInitialDate.value = today;
+
+  if (slot && slot.group_name) {
+    attendanceInitialGroup.value = slot.group_name;
+    attendanceInitialSubject.value = slot.subject || '';
+    attendanceInitialNotice.value = '';
+  } else {
+    attendanceInitialGroup.value = '';
+    attendanceInitialSubject.value = '';
+    attendanceInitialNotice.value = 'Aucune séance en ce moment. Choisissez un groupe.';
+  }
+
+  selectTab('attendance');
+}
+
+function handleQuickAction(action: TeacherQuickAction) {
+  switch (action.event) {
+    case 'quick-attendance':
+      handleQuickAttendance();
+      break;
+    case 'open-session-note':
+      if (!hasNoGroups.value) {
+        showSessionNoteSheet.value = true;
+      }
+      break;
+    case 'open-schedule-request':
+      if (!hasNoGroups.value) {
+        showScheduleRequestModal.value = true;
+      }
+      break;
+    case 'open-parent-contact':
+      if (!hasNoGroups.value) {
+        showParentContactSheet.value = true;
+      }
+      break;
+    case 'open-session-prep':
+      showSessionPrepSheet.value = true;
+      break;
+    case 'open-attendance':
+      attendanceInitialNotice.value = '';
+      attendanceInitialDate.value = formatLocalDateISO();
+      selectTab('attendance');
+      break;
+    case 'open-schedule':
+      selectTab('schedule');
+      break;
+    case 'open-groups':
+      selectTab('groups');
+      break;
+    case 'open-search':
+      isSearchOpen.value = true;
+      break;
+    default:
+      break;
+  }
+}
+
 function handleUserUpdated(newName: string) {
   currentDisplayName.value = newName;
 }
@@ -890,12 +1124,16 @@ function handleUserUpdated(newName: string) {
 function handleTakeAttendanceFromSchedule(data: { group_name?: string; subject_name?: string }) {
   attendanceInitialGroup.value = data.group_name || '';
   attendanceInitialSubject.value = data.subject_name || '';
+  attendanceInitialDate.value = formatLocalDateISO();
+  attendanceInitialNotice.value = '';
   selectTab('attendance');
 }
 
 function openAttendanceForGroup(groupName: string, subjectName?: string) {
   attendanceInitialGroup.value = groupName;
   attendanceInitialSubject.value = subjectName || '';
+  attendanceInitialDate.value = formatLocalDateISO();
+  attendanceInitialNotice.value = '';
   selectTab('attendance');
 }
 
@@ -907,6 +1145,21 @@ async function fetchProfile() {
     }
   } catch (err) {
     console.error('Erreur profil enseignant:', err);
+  }
+}
+
+function formatRequestStatus(status: string): string {
+  if (status === 'acceptée') return 'Acceptée';
+  if (status === 'refusée') return 'Refusée';
+  return 'En attente';
+}
+
+async function fetchScheduleRequests() {
+  try {
+    const res = await api.get('/api/schedule-requests');
+    scheduleRequests.value = res.data?.requests || [];
+  } catch (err) {
+    console.error('Erreur chargement demandes empêchement:', err);
   }
 }
 
@@ -941,6 +1194,7 @@ onMounted(() => {
   fetchProfile();
   fetchGroups();
   fetchScheduleData();
+  fetchScheduleRequests();
   loadProgress();
 });
 
