@@ -17,11 +17,11 @@
             <div class="flex items-center gap-2">
               <h2 class="text-base font-black tracking-tight text-white">Nouveau Groupe Pédagogique</h2>
               <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
-                Espace Enseignant
+                {{ allowTeacherSelect ? 'Administration' : 'Espace Enseignant' }}
               </span>
             </div>
             <p class="text-xs text-violet-100/90 mt-0.5">
-              Créez une nouvelle classe pour organiser vos séances et vos élèves
+              {{ allowTeacherSelect ? 'Créez un groupe avec sa matière et son enseignant pour inscrire les élèves en un clic' : 'Créez une nouvelle classe pour organiser vos séances et vos élèves' }}
             </p>
           </div>
         </div>
@@ -154,7 +154,9 @@
         <div class="space-y-1.5">
           <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
             <span>Matière enseignée <span class="text-red-500">*</span></span>
-            <span class="text-[11px] font-normal text-[#4F3F7A]">Vos matières affiliées</span>
+            <span class="text-[11px] font-normal text-[#4F3F7A]">
+              Tarif par défaut : <strong>{{ selectedSubjectDefaultPrice }} TND / séance</strong> ({{ selectedSubjectDefaultPrice * 4 }} TND / mois)
+            </span>
           </label>
           <div class="relative">
             <select
@@ -168,7 +170,27 @@
               </option>
             </select>
           </div>
-          <p class="text-[11px] text-gray-400">Cette matière déterminera les feuilles de présence et le décompte de vos cours.</p>
+          <p class="text-[11px] text-gray-400">
+            Ce tarif par défaut sera utilisé automatiquement lors de l'ajout d'élèves à ce groupe.
+          </p>
+        </div>
+
+        <!-- Champ 3b : Enseignant responsable (Administration / Secrétaire) -->
+        <div v-if="allowTeacherSelect" class="space-y-1.5">
+          <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
+            <span>Enseignant responsable <span class="text-red-500">*</span></span>
+            <span class="text-[11px] font-normal text-gray-500">Utilisé pour l'inscription automatique</span>
+          </label>
+          <select
+            v-model="form.teacher_id"
+            required
+            class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all cursor-pointer font-medium"
+          >
+            <option :value="undefined" disabled>Sélectionnez un enseignant</option>
+            <option v-for="t in orderedTeachers" :key="t.id" :value="t.id">
+              {{ t.name }} ({{ t.subject }})
+            </option>
+          </select>
         </div>
 
         <!-- Champ 4 : Capacité max (optionnel) -->
@@ -231,10 +253,12 @@ import { ref, reactive, computed, watch } from 'vue';
 import { Users, X, Plus, AlertCircle, CheckCircle2, Loader2, Sparkles } from 'lucide-vue-next';
 import api from '../utils/api';
 import { TUNISIAN_LEVELS, getSubjectsForLevel, getSuggestedGroups } from '../utils/tunisianEducation';
+import { filterTeachersBySubject } from '../utils/teacherSubjects';
 
 const props = defineProps<{
   isOpen: boolean;
   subjects?: string[];
+  allowTeacherSelect?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -245,7 +269,9 @@ const emit = defineEmits<{
 const loading = ref(false);
 const errorMessage = ref('');
 const successMessage = ref('');
-const dbSubjects = ref<string[]>([]);
+const dbSubjectRecords = ref<any[]>([]);
+const dbSubjects = computed(() => dbSubjectRecords.value.map((s: any) => s.name || s.subject).filter(Boolean));
+const teachersList = ref<any[]>([]);
 
 // Groupement structuré des niveaux scolaires tunisiens
 const collegeLevels = computed(() => TUNISIAN_LEVELS.filter(l => l.cycle === 'college'));
@@ -289,13 +315,47 @@ const normalizedSubjects = computed(() => {
   return Array.from(set);
 });
 
+const selectedSubjectRecord = computed(() => {
+  const target = (form.subject || '').trim().toLowerCase();
+  if (!target) return null;
+  return dbSubjectRecords.value.find(
+    (s: any) => (s.name || '').trim().toLowerCase() === target
+  ) || null;
+});
+
+const selectedSubjectDefaultPrice = computed(() => {
+  const rec = selectedSubjectRecord.value;
+  if (!rec) return 15;
+  const custom = Number(rec.default_price_per_session ?? 0);
+  if (custom > 0) return custom;
+  return Number(rec.effective_default_price_per_session ?? 15);
+});
+
+const orderedTeachers = computed(() => {
+  if (!form.subject) return teachersList.value;
+  const { list, matched } = filterTeachersBySubject(teachersList.value, form.subject);
+  if (!matched || list.length === teachersList.value.length) return teachersList.value;
+  const matchedIds = new Set(list.map((t: any) => t.id));
+  const others = teachersList.value.filter((t: any) => !matchedIds.has(t.id));
+  return [...list, ...others];
+});
+
 async function loadSubjects() {
   try {
     const res = await api.get('/api/subjects');
-    const list = res.data || [];
-    dbSubjects.value = list.map((s: any) => s.name || s.subject).filter(Boolean);
+    dbSubjectRecords.value = res.data || [];
   } catch (err) {
     console.error('Erreur chargement matières:', err);
+  }
+}
+
+async function loadTeachers() {
+  if (!props.allowTeacherSelect) return;
+  try {
+    const res = await api.get('/api/teachers');
+    teachersList.value = res.data || [];
+  } catch (err) {
+    console.error('Erreur chargement enseignants:', err);
   }
 }
 
@@ -303,6 +363,7 @@ const form = reactive({
   name: '',
   level: defaultLevel.value,
   subject: '',
+  teacher_id: undefined as number | undefined,
   max_capacity: 15,
   notes: '',
 });
@@ -320,18 +381,33 @@ watch(
   }
 );
 
+watch(
+  () => form.subject,
+  (newSub) => {
+    if (!props.allowTeacherSelect || !newSub || teachersList.value.length === 0) return;
+    const { list, matched } = filterTeachersBySubject(teachersList.value, newSub);
+    if (matched && list.length === 1) {
+      form.teacher_id = list[0].id;
+    } else if (form.teacher_id && matched && !list.some((t: any) => t.id === form.teacher_id)) {
+      form.teacher_id = list[0]?.id;
+    }
+  }
+);
+
 // Initialiser les valeurs par défaut à l'ouverture du modal
 watch(
   () => props.isOpen,
   (open) => {
     if (open) {
       loadSubjects();
+      loadTeachers();
       errorMessage.value = '';
       successMessage.value = '';
       form.name = '';
       form.level = defaultLevel.value;
       form.max_capacity = 15;
       form.notes = '';
+      form.teacher_id = undefined;
       form.subject = normalizedSubjects.value[0] || 'Mathématiques';
     }
   },
@@ -359,18 +435,27 @@ async function handleSubmit() {
     return;
   }
 
+  if (props.allowTeacherSelect && !form.teacher_id) {
+    errorMessage.value = 'Veuillez sélectionner un enseignant responsable.';
+    return;
+  }
+
   loading.value = true;
   errorMessage.value = '';
   successMessage.value = '';
 
   try {
-    const payload = {
+    const payload: Record<string, any> = {
       name: form.name.trim(),
       level: form.level,
       subject: form.subject,
+      subject_id: selectedSubjectRecord.value?.id || null,
       max_capacity: form.max_capacity || 15,
       notes: form.notes?.trim() || null,
     };
+    if (props.allowTeacherSelect && form.teacher_id) {
+      payload.teacher_id = form.teacher_id;
+    }
 
     const res = await api.post('/api/groups', payload);
 

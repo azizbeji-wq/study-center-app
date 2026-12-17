@@ -320,6 +320,7 @@
               </label>
               <select
                 v-model="formData.group_name"
+                @change="onGroupChange"
                 class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none uppercase font-semibold"
               >
                 <option value="">-- Aucun groupe (Non assigné) --</option>
@@ -327,6 +328,9 @@
                   {{ grp }}
                 </option>
               </select>
+              <p v-if="selectedGroupMeta" class="text-[11px] text-[#4F3F7A] font-medium mt-1">
+                Inscription auto : {{ selectedGroupMeta.subjectName }} • {{ selectedGroupMeta.teacherName }} ({{ selectedGroupMeta.pricePerSession }} TND/séance)
+              </p>
             </div>
           </div>
 
@@ -721,6 +725,54 @@ const availableLevelSubjects = computed(() => {
   return getSubjectsForLevel(formData.value.level);
 });
 
+function resolveGroupMetadata(groupName: string) {
+  if (!groupName) return null;
+  const g = groups.value.find(item => (item.name || item.group_name) === groupName);
+  if (!g) return null;
+  const subjectName = g.subject_name
+    || (typeof g.subject === 'string' ? g.subject : g.subject?.name)
+    || '';
+  const teacherId = g.teacher_id || g.teacher?.id;
+  if (!subjectName || !teacherId) return null;
+  const teacherObj = teachers.value.find(t => t.id === teacherId);
+  const teacherName = g.teacher_name || g.teacher?.name || teacherObj?.name || '';
+  const subRecord = allSubjects.value.find(
+    (s: any) => (s.name || '').trim().toLowerCase() === subjectName.trim().toLowerCase()
+  );
+  const pricePerSession = Number(
+    subRecord?.default_price_per_session
+    || g.default_price_per_session
+    || subRecord?.effective_default_price_per_session
+    || 15
+  );
+  return {
+    subjectName,
+    teacherId,
+    teacherName,
+    pricePerSession: pricePerSession > 0 ? pricePerSession : 15,
+  };
+}
+
+const selectedGroupMeta = computed(() => resolveGroupMetadata(formData.value.group_name));
+
+function onGroupChange() {
+  const meta = resolveGroupMetadata(formData.value.group_name);
+  if (!meta) return;
+  const alreadyPresent = formData.value.subjects.some(
+    s => s.teacher_id === meta.teacherId && s.subject_name === meta.subjectName
+  );
+  if (!alreadyPresent) {
+    formData.value.subjects.push({
+      subject_name: meta.subjectName,
+      teacher_id: meta.teacherId,
+      group_name: formData.value.group_name,
+      sessions_per_month: 4,
+      price_per_session: meta.pricePerSession,
+      price_per_month: meta.pricePerSession * 4,
+    });
+  }
+}
+
 function onLevelChange() {
   const groups = getSuggestedGroups(formData.value.level);
   if (groups.length > 0 && (!formData.value.group_name || !groups.includes(formData.value.group_name))) {
@@ -835,14 +887,16 @@ onUnmounted(() => {
   window.removeEventListener('student-group-changed', handleStudentGroupChanged as EventListener);
 });
 
-// Mise à jour locale instantanée quand un professeur attache/détache un élève
+// Mise à jour locale instantanée quand un professeur/secrétaire attache/détache un élève
 function handleStudentGroupChanged(event: CustomEvent) {
-  const { studentId, groupName, action } = event.detail;
+  const { studentId, groupName, action, enrollment } = event.detail;
   const student = students.value.find(s => s.id === studentId);
   if (!student) return;
-  if (action === 'attach' && !student.group_name) {
-    // Seulement si pas encore assigné (le backend fait la même logique)
+  if (action === 'attach') {
     student.group_name = groupName;
+    if (enrollment) {
+      loadData();
+    }
   } else if (action === 'detach' && student.group_name === groupName) {
     student.group_name = undefined;
   }

@@ -9,14 +9,75 @@
         </p>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          @click="activeSubTab = activeSubTab === 'groups' ? 'attendance' : 'groups'"
+          class="flex items-center gap-2 px-3.5 py-2.5 bg-[#ECE8F5] text-[#4F3F7A] font-bold rounded-lg hover:bg-[#E1DAF0] transition-colors border border-[#4F3F7A]/25 text-sm cursor-pointer"
+        >
+          <Users class="w-4 h-4" />
+          <span>{{ activeSubTab === 'groups' ? 'Voir les présences' : `Groupes (${groupsList.length})` }}</span>
+        </button>
+
         <button
           @click="openBatchModal"
           data-tour="attendance-take-btn"
-          class="flex items-center gap-2 px-4 py-2.5 bg-[#4F3F7A] text-white font-medium rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2.5 bg-[#4F3F7A] text-white font-medium rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-sm cursor-pointer"
         >
           <UserCheck class="w-4 h-4" />
           Faire l'appel de groupe
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation sous-onglets : Présences / Groupes & Inscriptions -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-2">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="activeSubTab = 'attendance'"
+          :class="[
+            'px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
+            activeSubTab === 'attendance'
+              ? 'bg-[#4F3F7A] text-white shadow-xs'
+              : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
+          ]"
+        >
+          <UserCheck class="w-3.5 h-3.5" />
+          <span>Feuilles de Présence ({{ attendances.length }})</span>
+        </button>
+        <button
+          type="button"
+          @click="activeSubTab = 'groups'"
+          :class="[
+            'px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
+            activeSubTab === 'groups'
+              ? 'bg-[#4F3F7A] text-white shadow-xs'
+              : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
+          ]"
+        >
+          <Users class="w-3.5 h-3.5" />
+          <span>Groupes & Inscriptions ({{ groupsList.length }})</span>
+        </button>
+      </div>
+
+      <div v-if="activeSubTab === 'groups'" class="flex items-center gap-2">
+        <button
+          v-if="isDirector"
+          type="button"
+          @click="showSubjectsPricingModal = true"
+          class="px-3.5 py-2 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <BookOpen class="w-3.5 h-3.5 text-[#4F3F7A]" />
+          <span>Tarifs par matière</span>
+        </button>
+        <button
+          type="button"
+          @click="showCreateGroupModal = true"
+          class="px-3.5 py-2 bg-[#4F3F7A] hover:bg-[#6A5A96] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+        >
+          <Plus class="w-3.5 h-3.5" />
+          <span>Créer un groupe</span>
         </button>
       </div>
     </div>
@@ -52,6 +113,129 @@
       </div>
     </div>
 
+    <!-- Sous-onglet : GROUPES & INSCRIPTIONS -->
+    <div v-if="activeSubTab === 'groups'" class="space-y-4">
+      <div class="bg-[#ECE8F5]/60 border border-[#4F3F7A]/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-[#4F3F7A]">
+          <p class="font-bold">Inscription simplifiée par groupe</p>
+          <p class="text-[#4F3F7A]/90 text-[11px] mt-0.5">
+            Lorsque vous ajoutez un élève dans un groupe, son inscription (matière, enseignant et tarif par défaut de la matière) est créée automatiquement.
+          </p>
+        </div>
+        <button
+          type="button"
+          @click="loadData"
+          :disabled="loading"
+          class="px-3 py-1.5 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
+        >
+          <RotateCw :class="['w-3.5 h-3.5', loading ? 'animate-spin text-[#4F3F7A]' : '']" />
+          <span>Actualiser</span>
+        </button>
+      </div>
+
+      <div v-if="loading" class="py-12 text-center text-xs text-gray-500">
+        Chargement des groupes...
+      </div>
+
+      <div
+        v-else-if="groupsList.length === 0"
+        class="bg-white rounded-2xl border border-gray-200 p-10 text-center space-y-3"
+      >
+        <div class="w-12 h-12 rounded-xl bg-[#ECE8F5] text-[#4F3F7A] flex items-center justify-center mx-auto">
+          <Users class="w-6 h-6" />
+        </div>
+        <p class="text-sm font-bold text-gray-900">Aucun groupe créé pour le moment</p>
+        <p class="text-xs text-gray-500">
+          Créez un groupe avec sa matière et son enseignant pour pouvoir y inscrire des élèves en un clic.
+        </p>
+        <button
+          type="button"
+          @click="showCreateGroupModal = true"
+          class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4F3F7A] text-white text-xs font-bold rounded-xl cursor-pointer"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Créer un groupe</span>
+        </button>
+      </div>
+
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div
+          v-for="grp in groupsList"
+          :key="grp.id || grp.name"
+          class="bg-white rounded-2xl p-5 border border-gray-200 shadow-xs hover:border-[#4F3F7A]/30 hover:shadow-md transition-all flex flex-col justify-between gap-4"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-[#ECE8F5] text-[#4F3F7A] flex items-center justify-center font-bold shrink-0">
+                <Users class="w-5 h-5" />
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-xs font-extrabold text-[#4F3F7A] bg-[#ECE8F5] px-2.5 py-1 rounded-full border border-[#4F3F7A]/20">
+                  {{ grp.students_count ?? 0 }} / {{ grp.max_capacity || 15 }} élève(s)
+                </span>
+                <button
+                  type="button"
+                  @click="openEditGroup(grp)"
+                  class="p-1.5 text-gray-400 hover:text-[#4F3F7A] hover:bg-[#ECE8F5] rounded-lg transition-colors cursor-pointer"
+                  title="Modifier le groupe"
+                >
+                  <Pencil class="w-3.5 h-3.5" />
+                </button>
+                <button
+                  v-if="isDirector"
+                  type="button"
+                  @click="deleteGroup(grp)"
+                  class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                  title="Supprimer le groupe"
+                >
+                  <Trash2 class="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <h3 class="text-base font-black text-gray-900">{{ grp.name }}</h3>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Niveau : <span class="font-semibold text-gray-700">{{ grp.level || 'Non spécifié' }}</span>
+            </p>
+
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="text-[11px] font-bold bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-md border border-gray-200">
+                {{ grp.subject_name || (typeof grp.subject === 'string' ? grp.subject : grp.subject?.name) || 'Matière non définie' }}
+              </span>
+              <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                {{ grp.default_price_per_session ?? 15 }} TND / séance
+              </span>
+            </div>
+
+            <p class="text-xs mt-2.5" :class="grp.teacher_name || grp.teacher?.name ? 'text-gray-700 font-medium' : 'text-amber-700 font-semibold'">
+              {{ grp.teacher_name || grp.teacher?.name ? `Enseignant : ${grp.teacher_name || grp.teacher?.name}` : '⚠ Aucun enseignant assigné' }}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              @click="openGroupStudents(grp)"
+              class="px-3 py-2 bg-[#ECE8F5] hover:bg-[#E1DAF0] text-[#4F3F7A] rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <UserPlus class="w-3.5 h-3.5" />
+              <span>Élèves / Inscrire</span>
+            </button>
+            <button
+              type="button"
+              @click="openBatchModalForGroup(grp)"
+              class="px-3 py-2 bg-[#4F3F7A] hover:bg-[#6A5A96] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <UserCheck class="w-3.5 h-3.5" />
+              <span>Faire l'appel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sous-onglet : PRÉSENCES (Vue existante) -->
+    <template v-else>
     <!-- Overview Stats -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
@@ -269,6 +453,38 @@
         <p class="text-gray-400 text-xs mt-1">Cliquez sur "Faire l'appel de groupe" pour enregistrer les séances.</p>
       </div>
     </div>
+    </template>
+
+    <!-- Modales de gestion des groupes -->
+    <CreateGroupModal
+      :is-open="showCreateGroupModal"
+      :allow-teacher-select="true"
+      @close="showCreateGroupModal = false"
+      @group-created="handleGroupSaved"
+    />
+
+    <EditGroupModal
+      :is-open="showEditGroupModal"
+      :group="selectedGroupToEdit"
+      :allow-teacher-select="true"
+      @close="showEditGroupModal = false"
+      @group-updated="handleGroupSaved"
+    />
+
+    <GroupStudentsModal
+      :is-open="showGroupStudentsModal"
+      :group="selectedGroupForStudents"
+      @close="showGroupStudentsModal = false"
+      @students-updated="loadData"
+      @open-attendance="(groupName, subjectName) => { showGroupStudentsModal = false; openBatchModalForGroup({ name: groupName, subject_name: subjectName }); }"
+    />
+
+    <SubjectsPricingModal
+      :is-open="showSubjectsPricingModal"
+      :is-director="isDirector"
+      @close="showSubjectsPricingModal = false"
+      @updated="loadData"
+    />
 
     <!-- Batch Attendance Modal -->
     <div v-if="showBatchModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4" @click="closeBatchModal">
@@ -513,11 +729,20 @@ import {
   Trash2,
   FileText,
   RotateCcw,
+  RotateCw,
   Check,
   X,
-  ShieldAlert
+  ShieldAlert,
+  Plus,
+  Pencil,
+  UserPlus,
+  BookOpen
 } from 'lucide-vue-next';
 import api from '../utils/api';
+import CreateGroupModal from './CreateGroupModal.vue';
+import EditGroupModal from './EditGroupModal.vue';
+import GroupStudentsModal from './GroupStudentsModal.vue';
+import SubjectsPricingModal from './SubjectsPricingModal.vue';
 import { TUNISIAN_LEVELS, COMMON_TUNISIAN_GROUPS, getSubjectsForLevel } from '../utils/tunisianEducation';
 import { filterTeachersBySubject } from '../utils/teacherSubjects';
 
@@ -581,6 +806,25 @@ const attendances = ref<AttendanceRecord[]>([]);
 const students = ref<Student[]>([]);
 const teachers = ref<Teacher[]>([]);
 const schedules = ref<any[]>([]);
+const groupsList = ref<any[]>([]);
+
+const activeSubTab = ref<'attendance' | 'groups'>('attendance');
+const showCreateGroupModal = ref(false);
+const showEditGroupModal = ref(false);
+const selectedGroupToEdit = ref<any>(null);
+const showGroupStudentsModal = ref(false);
+const selectedGroupForStudents = ref<any>(null);
+const showSubjectsPricingModal = ref(false);
+
+const isDirector = computed(() => {
+  try {
+    const raw = localStorage.getItem('user');
+    if (!raw) return false;
+    return JSON.parse(raw)?.role === 'director';
+  } catch {
+    return false;
+  }
+});
 
 const toastMessage = ref('');
 const toastType = ref<'success' | 'error'>('success');
@@ -711,7 +955,8 @@ const batchRecords = ref<Record<number, 'present' | 'absent' | 'excused' | 'late
 
 const allAvailableGroups = computed(() => {
   const fromStudents = students.value.map(s => s.group_name).filter(Boolean) as string[];
-  const combined = Array.from(new Set([...COMMON_TUNISIAN_GROUPS, ...fromStudents]));
+  const fromGroups = groupsList.value.map(g => g.name).filter(Boolean) as string[];
+  const combined = Array.from(new Set([...COMMON_TUNISIAN_GROUPS, ...fromStudents, ...fromGroups]));
   return combined.sort();
 });
 
@@ -724,27 +969,37 @@ const presentCount = computed(() => attendances.value.filter(a => a.status === '
 const absentCount = computed(() => attendances.value.filter(a => a.status === 'absent').length);
 
 const activeGroupSubjects = computed(() => {
-  // Find sample student or matching curriculum
+  const set = new Set<string>();
+  const matchedGroup = groupsList.value.find(g => g.name === batchForm.value.group_name);
+  const groupSubj = matchedGroup?.subject_name || (typeof matchedGroup?.subject === 'string' ? matchedGroup.subject : matchedGroup?.subject?.name);
+  if (groupSubj) set.add(groupSubj);
+  if (batchForm.value.subject_name) set.add(batchForm.value.subject_name);
+
   const firstStudent = students.value.find(s => s.group_name === batchForm.value.group_name);
-  if (firstStudent && firstStudent.level) {
-    return getSubjectsForLevel(firstStudent.level);
-  }
-  return [
-    'Mathématiques',
-    'Sciences Physiques',
-    'SVT',
-    'Informatique',
-    'Français',
-    'Anglais',
-    'Arabe',
-    'Économie',
-    'Gestion'
-  ];
+  const list = firstStudent && firstStudent.level
+    ? getSubjectsForLevel(firstStudent.level)
+    : [
+        'Mathématiques',
+        'Sciences Physiques',
+        'SVT',
+        'Informatique',
+        'Français',
+        'Anglais',
+        'Arabe',
+        'Économie',
+        'Gestion'
+      ];
+  list.forEach(s => set.add(s));
+  return Array.from(set);
 });
 
 const studentsInSelectedGroup = computed(() => {
   if (!batchForm.value.group_name) return [];
-  return students.value.filter(s => s.group_name === batchForm.value.group_name);
+  const target = batchForm.value.group_name;
+  return students.value.filter(s =>
+    s.group_name === target ||
+    (s.subjects || []).some(sub => sub.group_name === target)
+  );
 });
 
 // Enseignants de la matière choisie (un enseignant peut donner plusieurs matières)
@@ -776,21 +1031,61 @@ const filteredAttendances = computed(() => {
 async function loadData() {
   loading.value = true;
   try {
-    const [attRes, stRes, teaRes, schedRes] = await Promise.all([
+    const [attRes, stRes, teaRes, schedRes, grpRes] = await Promise.all([
       api.get('/api/attendances').catch(() => ({ data: [] })),
       api.get('/api/students').catch(() => ({ data: [] })),
       api.get('/api/teachers').catch(() => ({ data: [] })),
       api.get('/api/schedules').catch(() => ({ data: [] })),
+      api.get('/api/groups').catch(() => ({ data: [] })),
     ]);
     attendances.value = attRes.data || [];
     students.value = stRes.data || [];
     teachers.value = teaRes.data || [];
     schedules.value = schedRes.data || [];
+    groupsList.value = grpRes.data || [];
   } catch (err) {
     console.error('Error fetching data', err);
   } finally {
     loading.value = false;
   }
+}
+
+function openGroupStudents(grp: any) {
+  selectedGroupForStudents.value = grp;
+  showGroupStudentsModal.value = true;
+}
+
+function openEditGroup(grp: any) {
+  selectedGroupToEdit.value = grp;
+  showEditGroupModal.value = true;
+}
+
+async function deleteGroup(grp: any) {
+  if (!confirm(`Voulez-vous vraiment supprimer le groupe « ${grp.name} » ?`)) return;
+  try {
+    await api.delete(`/api/groups/${grp.id}`);
+    await loadData();
+    showToast(`Groupe « ${grp.name} » supprimé.`, 'success');
+  } catch (err: any) {
+    showToast(err.response?.data?.message || 'Erreur lors de la suppression du groupe.', 'error');
+  }
+}
+
+function handleGroupSaved() {
+  loadData();
+}
+
+function openBatchModalForGroup(grp: any) {
+  showBatchModal.value = true;
+  batchForm.value.group_name = grp.name || grp.group_name || batchForm.value.group_name;
+  const subj = grp.subject_name || (typeof grp.subject === 'string' ? grp.subject : grp.subject?.name);
+  if (subj) {
+    batchForm.value.subject_name = subj;
+  }
+  if (grp.teacher_id) {
+    batchForm.value.teacher_id = grp.teacher_id;
+  }
+  onBatchGroupChange();
 }
 
 onMounted(async () => {

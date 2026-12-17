@@ -21,7 +21,9 @@
               </span>
             </div>
             <p class="text-xs text-violet-100/90 mt-0.5">
-              {{ group?.level || 'Niveau scolaire' }} • {{ group?.subjects?.[0] || group?.subject || 'Matière' }}
+              {{ group?.level || 'Niveau scolaire' }} • {{ groupSubjectName }}
+              <span v-if="groupTeacherName"> • {{ groupTeacherName }}</span>
+              <span v-if="groupDefaultPrice"> • {{ groupDefaultPrice }} TND/séance</span>
             </p>
           </div>
         </div>
@@ -201,7 +203,13 @@
             <div class="text-xs text-[#4F3F7A]">
               <p class="font-bold">Ajout d'élèves existants au groupe « {{ group?.group_name || group?.name }} »</p>
               <p class="text-[#4F3F7A]/90 text-[11px] mt-0.5">
-                Recherchez parmi tous les élèves enregistrés dans le centre d'études pour les assigner instantanément à votre classe.
+                L'ajout crée automatiquement l'inscription de l'élève
+                <template v-if="groupTeacherName">
+                  ({{ groupSubjectName }} • {{ groupTeacherName }} • {{ groupDefaultPrice }} TND/séance)
+                </template>
+                <template v-else>
+                  (matière, enseignant et tarif par défaut si configurés)
+                </template>.
               </p>
             </div>
           </div>
@@ -327,7 +335,7 @@
         <div class="flex items-center gap-2">
           <button
             type="button"
-            @click="emit('openAttendance', group?.group_name || group?.name, group?.subjects?.[0] || group?.subject)"
+            @click="emit('openAttendance', group?.group_name || group?.name, groupSubjectName)"
             class="px-3 py-2 bg-[#ECE8F5] hover:bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25/70 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
             title="Ouvrir la feuille de présence et exporter en PDF"
           >
@@ -423,6 +431,29 @@ const groupIdOrName = computed(() => {
   return props.group?.id || props.group?.group_name || props.group?.name;
 });
 
+const groupSubjectName = computed(() => {
+  const g = props.group;
+  if (!g) return 'Matière';
+  if (g.subject_name) return g.subject_name;
+  if (Array.isArray(g.subjects) && g.subjects.length > 0) return g.subjects[0];
+  if (typeof g.subject === 'string' && g.subject) return g.subject;
+  if (g.subject && typeof g.subject === 'object' && g.subject.name) return g.subject.name;
+  return 'Matière';
+});
+
+const groupTeacherName = computed(() => {
+  const g = props.group;
+  if (!g) return '';
+  return g.teacher_name || g.teacher?.name || '';
+});
+
+const groupDefaultPrice = computed(() => {
+  const g = props.group;
+  if (!g) return 15;
+  const p = Number(g.default_price_per_session ?? g.subject?.default_price_per_session ?? 0);
+  return p > 0 ? p : 15;
+});
+
 watch(
   () => props.isOpen,
   (open) => {
@@ -509,7 +540,13 @@ async function addStudentToGroup(student: any) {
     emit('studentAttached', student.id, attachedGroupName);
     // Notifier globalement (StudentsManagement, etc.) sans rechargement
     window.dispatchEvent(new CustomEvent('student-group-changed', {
-      detail: { studentId: student.id, groupName: attachedGroupName, action: 'attach' }
+      detail: {
+        studentId: student.id,
+        groupName: attachedGroupName,
+        action: 'attach',
+        enrollment: res.data?.enrollment || null,
+        enrollmentCreated: !!res.data?.enrollment_created,
+      }
     }));
   } catch (err: any) {
     console.error('Erreur attachement élève:', err);

@@ -18,6 +18,20 @@ class Pricing
     public const DEFAULT_DAYCARE_MONTHLY_FEE = 0.0;
 
     /**
+     * Tarif par seance par defaut d'une matiere :
+     *  1) default_price_per_session de la matiere si > 0
+     *  2) sinon DEFAULT_SESSION_PRICE
+     */
+    public static function subjectDefaultSessionPrice(?Subject $subject = null): float
+    {
+        if ($subject && (float) ($subject->default_price_per_session ?? 0) > 0) {
+            return round((float) $subject->default_price_per_session, 2);
+        }
+
+        return self::DEFAULT_SESSION_PRICE;
+    }
+
+    /**
      * Prix d'une seance pour une inscription :
      *  1) price_per_session s'il est renseigne
      *  2) sinon price_per_month / 4

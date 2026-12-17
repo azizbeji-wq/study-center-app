@@ -15,11 +15,13 @@ class Subject extends Model
         'name',
         'slug',
         'color',
+        'default_price_per_session',
         'is_active',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'default_price_per_session' => 'float',
     ];
 
     // ─── Relations ───────────────────────────────────────────────────────────────

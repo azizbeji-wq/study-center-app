@@ -7,12 +7,19 @@ use App\Models\ActivityLog;
 use App\Models\Group;
 use App\Models\Student;
 use App\Models\Subject;
+use App\Models\Teacher;
+use App\Services\GroupEnrollmentService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class GroupController extends Controller
 {
+    public function __construct(private readonly GroupEnrollmentService $enrollmentService)
+    {
+    }
+
     /**
      * Lister les groupes avec effectifs et détails.
      */
@@ -33,7 +40,7 @@ class GroupController extends Controller
             });
         }
 
-        $groups = $query->get();
+        $groups = $query->get()->map(fn (Group $g) => $this->formatGroup($g));
 
         return response()->json($groups);
     }
@@ -64,13 +71,9 @@ class GroupController extends Controller
 
         // Déterminer le teacher_id réel
         if (!empty($validated['teacher_id'])) {
-            $teacherExists = \App\Models\Teacher::where('id', $validated['teacher_id'])->exists();
-            if (!$teacherExists) {
-                $linkedTeacher = \App\Models\Teacher::where('user_id', $validated['teacher_id'])->first();
-                $validated['teacher_id'] = $linkedTeacher ? $linkedTeacher->id : $validated['teacher_id'];
-            }
+            $validated['teacher_id'] = $this->resolveTeacherIdInput($validated['teacher_id']);
         } elseif ($user && $user->role === 'teacher') {
-            $linkedTeacher = $user->teacher ?? \App\Models\Teacher::where('user_id', $user->id)->orWhere('email', $user->email)->first();
+            $linkedTeacher = $user->teacher ?? Teacher::where('user_id', $user->id)->orWhere('email', $user->email)->first();
             $validated['teacher_id'] = $linkedTeacher ? $linkedTeacher->id : $user->id;
         } else {
             $validated['teacher_id'] = null;
@@ -79,7 +82,9 @@ class GroupController extends Controller
         // Associer la matière correspondante
         $subjectText = $validated['subject'] ?? null;
         if (!empty($validated['subject']) && empty($validated['subject_id'])) {
-            $subjectModel = Subject::where('name', $validated['subject'])->first();
+            $subjectModel = Subject::where('name', $validated['subject'])
+                ->orWhere('slug', Subject::normalizeSlug($validated['subject']))
+                ->first();
             if ($subjectModel) {
                 $validated['subject_id'] = $subjectModel->id;
             }
@@ -109,16 +114,19 @@ class GroupController extends Controller
             );
         }
 
-        $groupData = $group->load(['subject', 'teacher']);
+        $groupData = $group->load(['subject', 'teacher'])->loadCount('students');
+        $formatted = $this->formatGroup($groupData);
 
         return response()->json([
             'message' => "Le groupe {$group->name} a été créé avec succès.",
-            'group' => $groupData,
+            'group' => $formatted,
             'id' => $group->id,
             'name' => $group->name,
             'level' => $group->level,
-            'subject' => $subjectText ?: ($groupData->subject?->name ?? ($groupData->attributes['subject'] ?? null)),
+            'subject' => $subjectText ?: $formatted['subject_name'],
+            'subject_name' => $formatted['subject_name'],
             'teacher_id' => $group->teacher_id,
+            'default_price_per_session' => $formatted['default_price_per_session'],
         ], 201);
     }
 
@@ -131,7 +139,7 @@ class GroupController extends Controller
             ->withCount('students')
             ->findOrFail($id);
 
-        return response()->json($group);
+        return response()->json($this->formatGroup($group));
     }
 
     /**
@@ -147,14 +155,28 @@ class GroupController extends Controller
             'level' => 'sometimes|required|string|max:100',
             'subject' => 'nullable|string|max:100',
             'subject_id' => 'nullable|exists:subjects,id',
+            'teacher_id' => 'nullable|integer',
             'max_capacity' => 'nullable|integer|min:1|max:100',
             'notes' => 'nullable|string|max:500',
         ]);
 
+        if (array_key_exists('teacher_id', $validated)) {
+            $validated['teacher_id'] = !empty($validated['teacher_id'])
+                ? $this->resolveTeacherIdInput($validated['teacher_id'])
+                : null;
+        }
+
         if (!empty($validated['subject']) && empty($validated['subject_id'])) {
-            $subjectModel = Subject::where('name', $validated['subject'])->first();
+            $subjectModel = Subject::where('name', $validated['subject'])
+                ->orWhere('slug', Subject::normalizeSlug($validated['subject']))
+                ->first();
             if ($subjectModel) {
                 $validated['subject_id'] = $subjectModel->id;
+            }
+        } elseif (!empty($validated['subject_id']) && empty($validated['subject'])) {
+            $subjectModel = Subject::find($validated['subject_id']);
+            if ($subjectModel) {
+                $validated['subject'] = $subjectModel->name;
             }
         }
 
@@ -182,9 +204,11 @@ class GroupController extends Controller
             );
         }
 
+        $groupData = $group->load(['subject', 'teacher', 'students'])->loadCount('students');
+
         return response()->json([
             'message' => "Le groupe {$group->name} a été mis à jour avec succès.",
-            'group' => $group->load(['subject', 'teacher', 'students']),
+            'group' => $this->formatGroup($groupData),
         ]);
     }
 
@@ -282,27 +306,45 @@ class GroupController extends Controller
             ], 409);
         }
 
-        // 2. Attacher l'élève au groupe (remplit automatiquement la table pivot group_student avec timestamps)
-        $group->students()->attach($studentId);
+        // 2. Attacher l'élève au groupe et créer automatiquement l'inscription correspondante
+        $enrollmentResult = DB::transaction(function () use ($group, $student, $studentId) {
+            $group->students()->attach($studentId);
+            $student->update(['group_name' => $group->name]);
 
-        // 3. Mettre à jour le nom de groupe principal
-        $student->update(['group_name' => $group->name]);
+            return $this->enrollmentService->ensureEnrollment($group, $student);
+        });
 
-        // 4. Journal d'activité (si utilisateur authentifié)
+        $enrollment = $enrollmentResult['enrollment'];
+        $enrollmentCreated = $enrollmentResult['created'];
+
+        // 3. Journal d'activité (si utilisateur authentifié)
         if ($request->user()) {
+            $logMessage = $enrollmentCreated && $enrollment
+                ? "Élève {$student->name} rattaché au groupe {$group->name} et inscrit en {$enrollment->subject_name}"
+                : "Élève {$student->name} rattaché au groupe {$group->name}";
+
             ActivityLog::record(
                 $request->user(),
                 'group',
                 'student_attached',
-                "Élève {$student->name} rattaché au groupe {$group->name}",
-                ['group_id' => $group->id, 'student_id' => $student->id],
+                $logMessage,
+                [
+                    'group_id' => $group->id,
+                    'student_id' => $student->id,
+                    'enrollment_created' => $enrollmentCreated,
+                    'enrollment_id' => $enrollment?->id,
+                ],
                 $request->ip()
             );
         }
 
+        $message = $enrollmentCreated && $enrollment
+            ? "L'élève {$student->name} a été ajouté au groupe {$group->name} et inscrit en {$enrollment->subject_name} ({$enrollment->price_per_session} TND/séance)."
+            : "L'élève {$student->name} a été rattaché avec succès au groupe {$group->name}.";
+
         return response()->json([
             'status' => 'success',
-            'message' => "L'élève {$student->name} a été rattaché avec succès au groupe {$group->name}.",
+            'message' => $message,
             'group' => [
                 'id' => $group->id,
                 'name' => $group->name,
@@ -314,6 +356,17 @@ class GroupController extends Controller
                 'level' => $student->level,
                 'phone' => $student->phone,
             ],
+            'enrollment_created' => $enrollmentCreated,
+            'enrollment' => $enrollment ? [
+                'id' => $enrollment->id,
+                'subject_name' => $enrollment->subject_name,
+                'subject_id' => $enrollment->subject_id,
+                'teacher_id' => $enrollment->teacher_id,
+                'group_name' => $enrollment->group_name,
+                'sessions_per_month' => (int) $enrollment->sessions_per_month,
+                'price_per_session' => (float) $enrollment->price_per_session,
+                'price_per_month' => (float) $enrollment->price_per_month,
+            ] : null,
         ], 200);
     }
 
@@ -349,5 +402,32 @@ class GroupController extends Controller
         return response()->json([
             'message' => "L'élève {$student->name} a été retiré du groupe {$group->name}.",
         ]);
+    }
+
+    protected function resolveTeacherIdInput($teacherId): ?int
+    {
+        if (empty($teacherId)) {
+            return null;
+        }
+        $id = (int) $teacherId;
+        if (Teacher::where('id', $id)->exists()) {
+            return $id;
+        }
+        $linked = Teacher::where('user_id', $id)->first();
+
+        return $linked ? $linked->id : $id;
+    }
+
+    protected function formatGroup(Group $group): array
+    {
+        $data = $group->toArray();
+        $subjectName = $this->enrollmentService->resolveSubjectName($group);
+        $teacher = $this->enrollmentService->resolveTeacher($group);
+
+        $data['subject_name'] = $subjectName !== '' ? $subjectName : null;
+        $data['teacher_name'] = $teacher?->name;
+        $data['default_price_per_session'] = $this->enrollmentService->defaultSessionPrice($group);
+
+        return $data;
     }
 }

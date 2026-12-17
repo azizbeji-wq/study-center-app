@@ -95,8 +95,11 @@
 
         <!-- Champ 3 : Matière enseignée -->
         <div class="space-y-1.5">
-          <label class="block text-xs font-bold text-gray-700">
-            Matière enseignée <span class="text-red-500">*</span>
+          <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
+            <span>Matière enseignée <span class="text-red-500">*</span></span>
+            <span class="text-[11px] font-normal text-[#4F3F7A]">
+              Tarif par défaut : <strong>{{ selectedSubjectDefaultPrice }} TND / séance</strong>
+            </span>
           </label>
           <div class="relative">
             <select
@@ -110,6 +113,22 @@
               </option>
             </select>
           </div>
+        </div>
+
+        <!-- Champ 3b : Enseignant responsable (Administration / Secrétaire) -->
+        <div v-if="allowTeacherSelect" class="space-y-1.5">
+          <label class="block text-xs font-bold text-gray-700">
+            Enseignant responsable
+          </label>
+          <select
+            v-model="form.teacher_id"
+            class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/20 focus:border-[#4F3F7A]/25 focus:bg-white transition-all cursor-pointer font-medium"
+          >
+            <option :value="undefined">-- Non assigné --</option>
+            <option v-for="t in teachersList" :key="t.id" :value="t.id">
+              {{ t.name }} ({{ t.subject }})
+            </option>
+          </select>
         </div>
 
         <!-- Champ 4 : Capacité & Notes -->
@@ -171,6 +190,7 @@ import { TUNISIAN_LEVELS, getSubjectsForLevel } from '../utils/tunisianEducation
 const props = defineProps<{
   isOpen: boolean;
   group: any;
+  allowTeacherSelect?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -180,7 +200,9 @@ const emit = defineEmits<{
 
 const loading = ref(false);
 const errorMessage = ref('');
-const dbSubjects = ref<string[]>([]);
+const dbSubjectRecords = ref<any[]>([]);
+const dbSubjects = computed(() => dbSubjectRecords.value.map((s: any) => s.name || s.subject).filter(Boolean));
+const teachersList = ref<any[]>([]);
 
 const collegeLevels = computed(() => TUNISIAN_LEVELS.filter(l => l.cycle === 'college'));
 const lyceeCommonLevels = computed(() => TUNISIAN_LEVELS.filter(l => l.id.startsWith('1_')));
@@ -208,22 +230,49 @@ const form = reactive({
   name: '',
   level: '',
   subject: '',
+  teacher_id: undefined as number | undefined,
   max_capacity: 15,
   notes: '',
+});
+
+const selectedSubjectRecord = computed(() => {
+  const target = (form.subject || '').trim().toLowerCase();
+  if (!target) return null;
+  return dbSubjectRecords.value.find(
+    (s: any) => (s.name || '').trim().toLowerCase() === target
+  ) || null;
+});
+
+const selectedSubjectDefaultPrice = computed(() => {
+  const rec = selectedSubjectRecord.value;
+  if (!rec) return 15;
+  const custom = Number(rec.default_price_per_session ?? 0);
+  if (custom > 0) return custom;
+  return Number(rec.effective_default_price_per_session ?? 15);
 });
 
 async function loadSubjects() {
   try {
     const res = await api.get('/api/subjects');
-    const list = res.data || [];
-    dbSubjects.value = list.map((s: any) => s.name || s.subject).filter(Boolean);
+    dbSubjectRecords.value = res.data || [];
   } catch (err) {
     console.error('Erreur chargement matières:', err);
   }
 }
 
+async function loadTeachers() {
+  if (!props.allowTeacherSelect) return;
+  try {
+    const res = await api.get('/api/teachers');
+    teachersList.value = res.data || [];
+  } catch (err) {
+    console.error('Erreur chargement enseignants:', err);
+  }
+}
+
 onMounted(() => {
   loadSubjects();
+  loadTeachers();
 });
 
 watch(
@@ -231,11 +280,17 @@ watch(
   (open) => {
     if (open) {
       loadSubjects();
+      loadTeachers();
       if (props.group) {
         errorMessage.value = '';
         form.name = props.group.group_name || props.group.name || '';
         form.level = props.group.level || '4ème Année Bac Mathématiques';
-        form.subject = props.group.subjects?.[0] || props.group.subject || 'Mathématiques';
+        const subj = props.group.subject_name
+          || props.group.subjects?.[0]
+          || (typeof props.group.subject === 'string' ? props.group.subject : props.group.subject?.name)
+          || 'Mathématiques';
+        form.subject = subj;
+        form.teacher_id = props.group.teacher_id ?? props.group.teacher?.id ?? undefined;
         form.max_capacity = props.group.max_capacity || 15;
         form.notes = props.group.notes || '';
       }
@@ -261,13 +316,19 @@ async function handleSubmit() {
   const identifier = props.group?.id || props.group?.group_name || props.group?.name;
 
   try {
-    await api.put(`/api/groups/${identifier}`, {
+    const payload: Record<string, any> = {
       name: form.name.trim(),
       level: form.level,
       subject: form.subject.trim(),
+      subject_id: selectedSubjectRecord.value?.id || null,
       max_capacity: form.max_capacity || null,
       notes: form.notes || null,
-    });
+    };
+    if (props.allowTeacherSelect) {
+      payload.teacher_id = form.teacher_id || null;
+    }
+
+    await api.put(`/api/groups/${identifier}`, payload);
 
     emit('groupUpdated');
     emit('close');
