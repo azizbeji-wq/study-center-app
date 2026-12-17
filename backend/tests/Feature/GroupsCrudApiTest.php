@@ -197,4 +197,38 @@ class GroupsCrudApiTest extends TestCase
         $response = $this->getJson('/api/groups');
         $response->assertStatus(401);
     }
+
+    /**
+     * La secrétaire peut assigner ou modifier l'enseignant d'un groupe.
+     */
+    public function test_secretary_can_assign_and_update_group_teacher(): void
+    {
+        Sanctum::actingAs($this->secretary);
+
+        $createRes = $this->postJson('/api/groups', [
+            'name' => 'Groupe Secrétariat',
+            'level' => 'Baccalauréat',
+            'subject' => 'Mathématiques',
+            'teacher_id' => $this->teacherA->id,
+        ]);
+
+        $createRes->assertStatus(201)
+            ->assertJson([
+                'teacher_id' => $this->teacherA->id,
+            ]);
+
+        $groupId = $createRes->json('id');
+
+        $updateRes = $this->putJson("/api/groups/{$groupId}", [
+            'teacher_id' => $this->teacherB->id,
+        ]);
+
+        $updateRes->assertStatus(200)
+            ->assertJsonPath('group.teacher_id', $this->teacherB->id);
+
+        $this->assertDatabaseHas('groups', [
+            'id' => $groupId,
+            'teacher_id' => $this->teacherB->id,
+        ]);
+    }
 }

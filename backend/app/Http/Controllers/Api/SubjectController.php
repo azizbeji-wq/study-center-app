@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pricing;
 use App\Models\Subject;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -27,9 +28,10 @@ class SubjectController extends Controller
         $this->ensureDirector($request);
 
         $data = $request->validate([
-            'name'      => 'required|string|max:100',
-            'color'     => 'nullable|string|regex:/^#[0-9A-Fa-f]{6}$/',
-            'is_active' => 'nullable|boolean',
+            'name'                      => 'required|string|max:100',
+            'color'                     => 'nullable|string|regex:/^#[0-9A-Fa-f]{6}$/',
+            'default_price_per_session' => 'nullable|numeric|min:0',
+            'is_active'                 => 'nullable|boolean',
         ]);
 
         $slug = Str::slug($data['name'], '-');
@@ -41,10 +43,11 @@ class SubjectController extends Controller
         }
 
         $subject = Subject::create([
-            'name'      => $data['name'],
-            'slug'      => $slug,
-            'color'     => $data['color'] ?? '#6366f1',
-            'is_active' => $data['is_active'] ?? true,
+            'name'                      => $data['name'],
+            'slug'                      => $slug,
+            'color'                     => $data['color'] ?? '#6366f1',
+            'default_price_per_session' => $data['default_price_per_session'] ?? null,
+            'is_active'                 => $data['is_active'] ?? true,
         ]);
 
         return response()->json($this->format($subject->loadCount(['teachers', 'enrollments'])), 201);
@@ -68,9 +71,10 @@ class SubjectController extends Controller
         $subject = Subject::findOrFail($id);
 
         $data = $request->validate([
-            'name'      => 'sometimes|required|string|max:100',
-            'color'     => 'nullable|string|regex:/^#[0-9A-Fa-f]{6}$/',
-            'is_active' => 'nullable|boolean',
+            'name'                      => 'sometimes|required|string|max:100',
+            'color'                     => 'nullable|string|regex:/^#[0-9A-Fa-f]{6}$/',
+            'default_price_per_session' => 'nullable|numeric|min:0',
+            'is_active'                 => 'nullable|boolean',
         ]);
 
         if (isset($data['name'])) {
@@ -117,13 +121,15 @@ class SubjectController extends Controller
     private function format(Subject $s): array
     {
         return [
-            'id'               => $s->id,
-            'name'             => $s->name,
-            'slug'             => $s->slug,
-            'color'            => $s->color,
-            'is_active'        => (bool) $s->is_active,
-            'teachers_count'   => $s->teachers_count ?? 0,
-            'enrollments_count'=> $s->enrollments_count ?? 0,
+            'id'                                => $s->id,
+            'name'                              => $s->name,
+            'slug'                              => $s->slug,
+            'color'                             => $s->color,
+            'default_price_per_session'         => $s->default_price_per_session !== null ? (float) $s->default_price_per_session : null,
+            'effective_default_price_per_session' => Pricing::subjectDefaultSessionPrice($s),
+            'is_active'                         => (bool) $s->is_active,
+            'teachers_count'                    => $s->teachers_count ?? 0,
+            'enrollments_count'                 => $s->enrollments_count ?? 0,
         ];
     }
 }

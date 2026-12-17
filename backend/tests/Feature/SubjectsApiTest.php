@@ -160,4 +160,42 @@ class SubjectsApiTest extends TestCase
 
         $this->assertDatabaseHas('subjects', ['id' => $subject->id]);
     }
+
+    /**
+     * Le directeur peut définir et mettre à jour le tarif par défaut par séance d'une matière.
+     */
+    public function test_director_can_set_and_update_subject_default_price(): void
+    {
+        Sanctum::actingAs($this->director);
+
+        $createRes = $this->postJson('/api/subjects', [
+            'name' => 'Espagnol',
+            'color' => '#EC4899',
+            'default_price_per_session' => 25.0,
+        ]);
+
+        $createRes->assertStatus(201)
+            ->assertJson([
+                'name' => 'Espagnol',
+                'default_price_per_session' => 25.0,
+                'effective_default_price_per_session' => 25.0,
+            ]);
+
+        $subjectId = $createRes->json('id');
+
+        $updateRes = $this->putJson("/api/subjects/{$subjectId}", [
+            'default_price_per_session' => 27.5,
+        ]);
+
+        $updateRes->assertStatus(200)
+            ->assertJson([
+                'default_price_per_session' => 27.5,
+                'effective_default_price_per_session' => 27.5,
+            ]);
+
+        $this->assertDatabaseHas('subjects', [
+            'id' => $subjectId,
+            'default_price_per_session' => 27.50,
+        ]);
+    }
 }

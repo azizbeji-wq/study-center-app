@@ -3,7 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Group;
+use App\Models\Pricing;
 use App\Models\Student;
+use App\Models\StudentSubjectEnrollment;
+use App\Models\Subject;
+use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -214,6 +218,207 @@ class GroupStudentRelationshipTest extends TestCase
         $groups = $response->json();
         $this->assertNotEmpty($groups);
         $this->assertEquals('Groupe Pilote', $groups[0]['group_name']);
+    }
+
+    /**
+     * Quand la secrétaire ajoute un élève à un groupe, l'application crée automatiquement
+     * l'inscription avec la matière du groupe, l'enseignant du groupe et le tarif par défaut de la matière.
+     */
+    public function test_attach_student_creates_enrollment_with_subject_teacher_and_default_price(): void
+    {
+        $subject = Subject::create([
+            'name' => 'Mathématiques',
+            'slug' => 'mathematiques',
+            'color' => '#4F3F7A',
+            'default_price_per_session' => 22.50,
+            'is_active' => true,
+        ]);
+
+        $teacher = Teacher::factory()->create(['name' => 'Prof. Karim']);
+
+        $group = Group::create([
+            'name' => 'Bac Math G1',
+            'level' => 'Baccalauréat',
+            'subject' => 'Mathématiques',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+            'max_capacity' => 15,
+        ]);
+
+        $response = $this->actingAs($this->user)
+            ->postJson("/api/groups/{$group->id}/students", [
+                'student_id' => $this->student->id,
+            ]);
+
+        $response->assertStatus(200)
+            ->assertJson([
+                'status' => 'success',
+                'enrollment_created' => true,
+                'enrollment' => [
+                    'subject_name' => 'Mathématiques',
+                    'subject_id' => $subject->id,
+                    'teacher_id' => $teacher->id,
+                    'group_name' => 'Bac Math G1',
+                    'sessions_per_month' => Pricing::SESSIONS_PER_MONTH,
+                    'price_per_session' => 22.5,
+                    'price_per_month' => 90.0,
+                ],
+            ]);
+
+        $this->assertDatabaseHas('student_subject_enrollments', [
+            'student_id' => $this->student->id,
+            'subject_name' => 'Mathématiques',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+            'group_name' => 'Bac Math G1',
+            'sessions_per_month' => 4,
+            'price_per_session' => 22.50,
+            'price_per_month' => 90.00,
+        ]);
+    }
+
+    /**
+     * Si la matière n'a pas de tarif spécifique défini, le tarif global par défaut (Pricing::DEFAULT_SESSION_PRICE) est utilisé.
+     */
+    public function test_attach_student_falls_back_to_global_default_session_price(): void
+    {
+        $subject = Subject::create([
+            'name' => 'Physique',
+            'slug' => 'physique',
+            'color' => '#3B82F6',
+            'default_price_per_session' => null,
+            'is_active' => true,
+        ]);
+
+        $teacher = Teacher::factory()->create(['salary_per_lesson' => 40.00]);
+
+        $group = Group::create([
+            'name' => 'Bac Sc P1',
+            'level' => 'Baccalauréat',
+            'subject' => 'Physique',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+        ]);
+
+        $response = $this->actingAs($this->user)
+            ->postJson("/api/groups/{$group->id}/students", [
+                'student_id' => $this->student->id,
+            ]);
+
+        $response->assertStatus(200)
+            ->assertJson([
+                'enrollment_created' => true,
+                'enrollment' => [
+                    'subject_name' => 'Physique',
+                    'teacher_id' => $teacher->id,
+                    'price_per_session' => Pricing::DEFAULT_SESSION_PRICE,
+                    'price_per_month' => Pricing::DEFAULT_SESSION_PRICE * Pricing::SESSIONS_PER_MONTH,
+                ],
+            ]);
+    }
+
+    /**
+     * Ne pas écraser un tarif personnalisé si l'élève est déjà inscrit chez le même enseignant pour la même matière.
+     */
+    public function test_attach_student_preserves_existing_custom_enrollment(): void
+    {
+        $subject = Subject::create([
+            'name' => 'SVT',
+            'slug' => 'svt',
+            'color' => '#10B981',
+            'default_price_per_session' => 18.00,
+            'is_active' => true,
+        ]);
+
+        $teacher = Teacher::factory()->create();
+
+        StudentSubjectEnrollment::create([
+            'student_id' => $this->student->id,
+            'subject_name' => 'SVT',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+            'sessions_per_month' => 4,
+            'price_per_session' => 30.00,
+            'price_per_month' => 120.00,
+        ]);
+
+        $group = Group::create([
+            'name' => 'Groupe SVT 1',
+            'level' => 'Baccalauréat',
+            'subject' => 'SVT',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+        ]);
+
+        $response = $this->actingAs($this->user)
+            ->postJson("/api/groups/{$group->id}/students", [
+                'student_id' => $this->student->id,
+            ]);
+
+        $response->assertStatus(200)
+            ->assertJson([
+                'status' => 'success',
+                'enrollment_created' => false,
+            ]);
+
+        $this->assertDatabaseCount('student_subject_enrollments', 1);
+        $this->assertDatabaseHas('student_subject_enrollments', [
+            'student_id' => $this->student->id,
+            'teacher_id' => $teacher->id,
+            'subject_name' => 'SVT',
+            'group_name' => 'Groupe SVT 1',
+            'price_per_session' => 30.00,
+            'price_per_month' => 120.00,
+        ]);
+    }
+
+    /**
+     * Création d'élève avec affectation directe à un groupe existant : crée aussi l'inscription automatiquement.
+     */
+    public function test_creating_student_with_group_name_auto_creates_enrollment(): void
+    {
+        $subject = Subject::create([
+            'name' => 'Anglais',
+            'slug' => 'anglais',
+            'color' => '#F59E0B',
+            'default_price_per_session' => 20.00,
+            'is_active' => true,
+        ]);
+        $teacher = Teacher::factory()->create();
+
+        $group = Group::create([
+            'name' => 'Bac Anglais A',
+            'level' => 'Baccalauréat',
+            'subject' => 'Anglais',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+        ]);
+
+        $response = $this->actingAs($this->user)
+            ->postJson('/api/students', [
+                'name' => 'Amine Gharbi',
+                'level' => 'Baccalauréat',
+                'group_name' => $group->name,
+                'phone' => '+216 22 111 333',
+            ]);
+
+        $response->assertStatus(201);
+        $studentId = $response->json('id');
+
+        $this->assertDatabaseHas('group_student', [
+            'group_id' => $group->id,
+            'student_id' => $studentId,
+        ]);
+
+        $this->assertDatabaseHas('student_subject_enrollments', [
+            'student_id' => $studentId,
+            'subject_name' => 'Anglais',
+            'subject_id' => $subject->id,
+            'teacher_id' => $teacher->id,
+            'group_name' => 'Bac Anglais A',
+            'price_per_session' => 20.00,
+            'price_per_month' => 80.00,
+        ]);
     }
 }
 

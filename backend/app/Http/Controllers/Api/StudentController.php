@@ -7,6 +7,7 @@ use App\Models\Student;
 use App\Models\StudentSubjectEnrollment;
 use App\Models\Teacher;
 use App\Models\Pricing;
+use App\Services\GroupEnrollmentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -97,6 +98,7 @@ class StudentController extends Controller
                     ['level' => $student->level, 'max_capacity' => 25]
                 );
                 $mainGrp->students()->syncWithoutDetaching([$student->id]);
+                app(GroupEnrollmentService::class)->ensureEnrollment($mainGrp, $student);
             }
 
             return $student;
@@ -199,6 +201,9 @@ class StudentController extends Controller
                     ['level' => $student->level, 'max_capacity' => 25]
                 );
                 $mainGrp->students()->syncWithoutDetaching([$student->id]);
+                if (!isset($data['subjects']) || count($data['subjects']) === 0) {
+                    app(GroupEnrollmentService::class)->ensureEnrollment($mainGrp, $student);
+                }
             }
         });
 

@@ -9,6 +9,7 @@ use App\Models\ScheduleItem;
 use App\Models\Student;
 use App\Models\StudentSubjectEnrollment;
 use App\Models\Teacher;
+use App\Services\GroupEnrollmentService;
 use App\Services\TeacherPayoutService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -320,6 +321,11 @@ class TeacherPortalController extends Controller
                 'id' => $matchedDirectGroup?->id,
                 'group_name' => $gName,
                 'student_count' => $studentCount,
+                'teacher_id' => $matchedDirectGroup?->teacher_id ?? $teacher?->id,
+                'teacher_name' => $teacher?->name,
+                'default_price_per_session' => $matchedDirectGroup
+                    ? app(GroupEnrollmentService::class)->defaultSessionPrice($matchedDirectGroup)
+                    : \App\Models\Pricing::DEFAULT_SESSION_PRICE,
                 'subjects' => !empty($subjects) ? array_values($subjects) : [explode(',', $teacher->subject)[0] ?? 'Cours'],
                 'levels' => array_values($levels),
                 'level' => implode(', ', $levels) ?: 'Non spécifié',
