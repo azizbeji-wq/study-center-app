@@ -37,17 +37,9 @@ Backend RESTful sécurisé propulsé par **Laravel 12** pour la gestion administ
 
 ---
 
-## Comptes de Démonstration (Seeder)
+## Initialisation Locale (Seeder)
 
-Initialisés de façon idempotente via `DatabaseSeeder`.
-
-> **Sécurité production (`RUN_SEEDERS`)** : dans le conteneur Docker (`entrypoint.sh`), les seeders ne sont **pas** exécutés par défaut (`RUN_SEEDERS=false`). Activez `RUN_SEEDERS=true` uniquement en environnement **local** ou **staging** pour injecter les données de démonstration. Les migrations (`php artisan migrate --force`) restent exécutées à chaque démarrage.
-
-| Rôle | Email | Mot de passe | Description |
-|---|---|---|---|
-| Directeur | `director@studycenter.com` | `director123` | Accès superviseur complet |
-| Secrétaire | `secretary@studycenter.com` | `secretary123` | Accueil & encaissements |
-| Enseignant | `teacher@studycenter.com` | `teacher123` | Professeur Mohamed (Maths / Physique) |
+> **Sécurité production (`RUN_SEEDERS`)** : dans le conteneur Docker (`entrypoint.sh`), les seeders ne sont **pas** exécutés par défaut (`RUN_SEEDERS=false`), et `DatabaseSeeder` bloque toute exécution en production sauf si `ALLOW_DEMO_SEED=true`. Utilisez les comptes créés uniquement en environnement **local** pour vos tests manuels. Les migrations (`php artisan migrate --force`) restent exécutées à chaque démarrage.
 
 ---
 

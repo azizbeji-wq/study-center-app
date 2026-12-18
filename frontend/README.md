@@ -79,10 +79,6 @@ L'API est accessible sur `http://127.0.0.1:8000`.
 
 ---
 
-## 🔑 Identifiants Démonstration
+## 🔐 Accès en Production
 
-L'écran de connexion propose des raccourcis en un clic pour tester chaque profil :
-
-- **Directeur** : `director@studycenter.com` / `director123`
-- **Secrétaire** : `secretary@studycenter.com` / `secretary123`
-- **Enseignant** : `teacher@studycenter.com` / `teacher123`
+Les comptes utilisateurs sont créés et gérés par la direction depuis l'interface d'administration. En production, aucun compte ou mot de passe par défaut n'est exposé.

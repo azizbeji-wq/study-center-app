@@ -15,6 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (app()->environment('production') && !filter_var(env('ALLOW_DEMO_SEED', false), FILTER_VALIDATE_BOOLEAN)) {
+            $this->command?->warn('DatabaseSeeder bloqué en production (définissez ALLOW_DEMO_SEED=true pour autoriser explicitement).');
+            return;
+        }
+
         // Compte Directeur
         User::updateOrCreate(
             ['email' => 'director@studycenter.com'],
