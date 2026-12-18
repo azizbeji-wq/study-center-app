@@ -10,35 +10,7 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
-        // 1. Support role-based quick login (uniquement en environnement local)
-        $role = $request->input('role');
-        if (app()->environment('local') && in_array($role, ['director', 'secretary', 'teacher'], true)) {
-            $email = match ($role) {
-                'director' => 'director@studycenter.com',
-                'teacher' => 'teacher@studycenter.com',
-                default => 'secretary@studycenter.com',
-            };
-            if (Auth::attempt(['email' => $email, 'password' => $role . '123'])) {
-                $user = Auth::user();
-                $token = $user->createToken('auth_token', ['*'], now()->addMinutes(120))->plainTextToken;
-                return response()->json([
-                    'status' => 'success',
-                    'user' => [
-                        'id' => $user->id,
-                        'name' => $user->name,
-                        'role' => $user->role,
-                        'email' => $user->email,
-                        'permissions' => $user->getEffectivePermissions(),
-                        'teacher_id' => $user->teacher?->id,
-                    ],
-                    'token' => $token,
-                    'expires_in' => 7200,
-                    'login_time' => now()->toISOString(),
-                ]);
-            }
-        }
-
-        // 2. Support standard email + password credentials
+        // Support standard email + password credentials
         if ($request->filled('email') && $request->filled('password')) {
             $credentials = [
                 'email' => $request->input('email'),

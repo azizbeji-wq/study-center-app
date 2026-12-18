@@ -127,7 +127,7 @@
                   v-model="profileForm.email"
                   type="email"
                   required
-                  placeholder="nom@studycenter.com"
+                  placeholder="nom@exemple.com"
                   class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                 />
               </div>
@@ -451,7 +451,7 @@
               v-model="userForm.email"
               type="email"
               required
-              placeholder="personnel@studycenter.com"
+              placeholder="personnel@exemple.com"
               class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs"
             />
           </div>

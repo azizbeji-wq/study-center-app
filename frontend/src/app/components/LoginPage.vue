@@ -89,61 +89,6 @@
         </button>
       </form>
 
-      <!-- Séparateur Comptes Démo -->
-      <div class="relative flex py-1 items-center">
-        <div class="flex-grow border-t border-gray-200"></div>
-        <span class="flex-shrink mx-3 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-          Connexion Démo Rapide (1 clic)
-        </span>
-        <div class="flex-grow border-t border-gray-200"></div>
-      </div>
-
-      <!-- Boutons 1-clic Démo -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <button
-          type="button"
-          @click="fillAndLogin('director@studycenter.com', 'director123')"
-          :disabled="loading"
-          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-[#4F3F7A]/25 bg-[#ECE8F5]/80 hover:bg-[#ECE8F5] text-[#4F3F7A] transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
-          title="Se connecter avec le compte Directeur (director@studycenter.com)"
-        >
-          <Crown class="w-4 h-4 text-[#4F3F7A] shrink-0" />
-          <div class="text-left">
-            <span class="block leading-tight">Directeur</span>
-            <span class="text-[10px] font-normal text-[#4F3F7A]/80">Gestion totale</span>
-          </div>
-        </button>
-
-        <button
-          type="button"
-          @click="fillAndLogin('secretary@studycenter.com', 'secretary123')"
-          :disabled="loading"
-          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-[#4F3F7A]/25 bg-[#ECE8F5]/80 hover:bg-[#ECE8F5] text-[#4F3F7A] transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
-          title="Se connecter avec le compte Secrétaire (secretary@studycenter.com)"
-        >
-          <ClipboardList class="w-4 h-4 text-[#4F3F7A] shrink-0" />
-          <div class="text-left">
-            <span class="block leading-tight">Secrétaire</span>
-            <span class="text-[10px] font-normal text-[#4F3F7A]/80">Accueil & Frais</span>
-          </div>
-        </button>
-
-        <button
-          type="button"
-          @click="fillAndLogin('teacher@studycenter.com', 'teacher123')"
-          :disabled="loading"
-          class="min-h-[44px] px-3 py-2 flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 transition-all text-xs font-bold cursor-pointer disabled:opacity-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-          title="Se connecter avec le compte Enseignant (teacher@studycenter.com)"
-        >
-          <GraduationCap class="w-4 h-4 text-emerald-700 shrink-0" />
-          <div class="text-left">
-            <span class="block leading-tight">Enseignant</span>
-            <span class="text-[10px] font-normal text-emerald-700/80">Appel & Cours</span>
-          </div>
-        </button>
-      </div>
-
-
       <!-- Badge de Sécurité & Lien Guide d'Utilisation -->
       <div class="space-y-2 pt-1 text-center">
         <div>
@@ -167,7 +112,7 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue';
-import { Mail, Lock, Eye, EyeOff, LogIn, AlertCircle, ShieldCheck, Clock, Crown, ClipboardList, GraduationCap, BookOpen } from 'lucide-vue-next';
+import { Mail, Lock, Eye, EyeOff, LogIn, AlertCircle, ShieldCheck, Clock, BookOpen } from 'lucide-vue-next';
 import api from '../utils/api';
 import { setSession, consumeNotice } from '../utils/session';
 
@@ -195,12 +140,6 @@ watch(() => props.sessionNotice, (newVal) => {
     activeNotice.value = newVal;
   }
 });
-
-function fillAndLogin(demoEmail: string, demoPass: string) {
-  email.value = demoEmail;
-  password.value = demoPass;
-  handleLoginSubmit();
-}
 
 async function handleLoginSubmit() {
   loading.value = true;
