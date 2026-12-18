@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Teacher;
+use App\Rules\RealEmail;
 use App\Services\TeacherPayoutService;
 use Illuminate\Http\Request;
 
@@ -32,7 +33,7 @@ class TeacherController extends Controller
             'subjects' => 'nullable|array|min:1',
             'subjects.*' => 'string|max:100',
             'phone' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => ['required', 'email', 'max:255', new RealEmail()],
             'weeklyLessons' => 'nullable|integer',
             'remuneration_type' => 'nullable|string|in:percentage,fixed,fixed_center',
             'rate_percentage' => 'nullable|numeric|min:0|max:100',
@@ -110,7 +111,7 @@ class TeacherController extends Controller
             'subjects' => 'nullable|array|min:1',
             'subjects.*' => 'string|max:100',
             'phone' => 'sometimes|required|string|max:255',
-            'email' => 'sometimes|required|email|max:255',
+            'email' => ['sometimes', 'required', 'email', 'max:255', new RealEmail()],
             'weeklyLessons' => 'nullable|integer',
             'remuneration_type' => 'nullable|string|in:percentage,fixed,fixed_center',
             'rate_percentage' => 'nullable|numeric|min:0|max:100',

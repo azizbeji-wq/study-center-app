@@ -67,7 +67,7 @@ class UsersApiTest extends TestCase
 
         $response = $this->putJson('/api/profile', [
             'name' => 'Secrétaire Responsable',
-            'email' => 'secretaire.new@studycenter.com',
+            'email' => 'secretaire.new@gmail.com',
             'phone' => '+216 20 999 888',
         ]);
 
@@ -76,13 +76,13 @@ class UsersApiTest extends TestCase
                 'message' => 'Profil mis à jour avec succès.',
                 'user' => [
                     'name' => 'Secrétaire Responsable',
-                    'email' => 'secretaire.new@studycenter.com',
+                    'email' => 'secretaire.new@gmail.com',
                 ]
             ]);
 
         $this->assertDatabaseHas('users', [
             'id' => $this->secretary->id,
-            'email' => 'secretaire.new@studycenter.com',
+            'email' => 'secretaire.new@gmail.com',
         ]);
     }
 
@@ -161,7 +161,7 @@ class UsersApiTest extends TestCase
 
         $payload = [
             'name' => 'Nouvelle Secrétaire',
-            'email' => 'secretaire2@studycenter.com',
+            'email' => 'secretaire2@gmail.com',
             'phone' => '+216 20 111 333',
             'password' => 'motdepasse123',
             'role' => 'secretary',
@@ -175,14 +175,36 @@ class UsersApiTest extends TestCase
                 'message' => 'Compte personnel créé avec succès.',
                 'user' => [
                     'name' => 'Nouvelle Secrétaire',
-                    'email' => 'secretaire2@studycenter.com',
+                    'email' => 'secretaire2@gmail.com',
                     'role' => 'secretary',
                 ]
             ]);
 
         $this->assertDatabaseHas('users', [
-            'email' => 'secretaire2@studycenter.com',
+            'email' => 'secretaire2@gmail.com',
             'role' => 'secretary',
+        ]);
+    }
+
+    /**
+     * Validation (422) : Impossible de créer un compte avec une adresse fictive ou jetable.
+     */
+    public function test_director_cannot_create_user_with_fake_or_disposable_email(): void
+    {
+        Sanctum::actingAs($this->director);
+
+        $response = $this->postJson('/api/users', [
+            'name' => 'Compte Test',
+            'email' => 'faux@yopmail.com',
+            'password' => 'motdepasse123',
+            'role' => 'secretary',
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['email']);
+
+        $this->assertDatabaseMissing('users', [
+            'email' => 'faux@yopmail.com',
         ]);
     }
 

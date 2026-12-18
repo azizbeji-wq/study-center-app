@@ -75,7 +75,7 @@ class TeachersApiTest extends TestCase
             'name' => 'Prof. Anis Mahmoud',
             'subject' => 'Mathématiques',
             'phone' => '+216 98 765 432',
-            'email' => 'anis.mahmoud@studycenter.com',
+            'email' => 'anis.mahmoud@gmail.com',
             'weeklyLessons' => 4,
             'remuneration_type' => 'percentage',
             'rate_percentage' => 75.0,
@@ -89,12 +89,12 @@ class TeachersApiTest extends TestCase
             ->assertJson([
                 'name' => 'Prof. Anis Mahmoud',
                 'subject' => 'Mathématiques',
-                'email' => 'anis.mahmoud@studycenter.com',
+                'email' => 'anis.mahmoud@gmail.com',
             ]);
 
         $this->assertDatabaseHas('teachers', [
             'name' => 'Prof. Anis Mahmoud',
-            'email' => 'anis.mahmoud@studycenter.com',
+            'email' => 'anis.mahmoud@gmail.com',
             'remuneration_type' => 'percentage',
             'rate_percentage' => 75.0,
             'weekly_lessons' => 4,
@@ -112,7 +112,7 @@ class TeachersApiTest extends TestCase
             'name' => 'Prof. Samia Triki',
             'subject' => 'Physique',
             'phone' => '+216 22 123 456',
-            'email' => 'samia.triki@studycenter.com',
+            'email' => 'samia.triki@gmail.com',
             'remuneration_type' => 'percentage',
             'rate_percentage' => 85.0, // Tentative de définir une rémunération
         ];
