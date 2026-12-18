@@ -32,10 +32,12 @@ Route::get('/health', function () {
 
 /*
 |--------------------------------------------------------------------------
-| Route publique : connexion (10 essais par minute maximum)
+| Routes publiques : connexion + vérification code e-mail (limitée)
 |--------------------------------------------------------------------------
 */
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/login/verify', [AuthController::class, 'verifyCode'])->middleware('throttle:10,1');
+Route::post('/login/resend', [AuthController::class, 'resendCode'])->middleware('throttle:5,1');
 
 /*
 |--------------------------------------------------------------------------

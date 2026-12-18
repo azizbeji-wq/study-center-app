@@ -19,6 +19,15 @@
         <span class="leading-relaxed">{{ activeNotice }}</span>
       </div>
 
+      <!-- Message d'information (envoi / renvoi code) -->
+      <div
+        v-if="infoMessage"
+        class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center gap-2 animate-in fade-in"
+      >
+        <MailCheck class="w-4 h-4 shrink-0 text-emerald-600" />
+        <span>{{ infoMessage }}</span>
+      </div>
+
       <!-- Message d'erreur -->
       <div
         v-if="errorMessage"
@@ -28,8 +37,8 @@
         <span>{{ errorMessage }}</span>
       </div>
 
-      <!-- Formulaire de Connexion -->
-      <form @submit.prevent="handleLoginSubmit" class="space-y-4">
+      <!-- Étape 1 : Formulaire de Connexion (Email + Mot de passe) -->
+      <form v-if="step === 'credentials'" @submit.prevent="handleLoginSubmit" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1.5">
             Adresse Email
@@ -89,6 +98,70 @@
         </button>
       </form>
 
+      <!-- Étape 2 : Code de vérification à 6 chiffres envoyé par e-mail -->
+      <form v-else @submit.prevent="handleVerifySubmit" class="space-y-4">
+        <div class="p-3.5 bg-[#ECE8F5]/70 border border-[#4F3F7A]/20 rounded-xl text-xs text-[#4F3F7A] space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <MailCheck class="w-4 h-4 shrink-0" />
+            <span>Vérification par e-mail</span>
+          </p>
+          <p class="text-[#4F3F7A]/90">
+            Saisissez le code à 6 chiffres envoyé à <strong>{{ maskedEmail }}</strong> (valable 10 minutes).
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">
+            Code de vérification (6 chiffres)
+          </label>
+          <input
+            v-model="verificationCode"
+            @input="onCodeInput"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+            placeholder="000000"
+            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-2xl tracking-[0.5em] font-mono font-bold text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 transition-all"
+          />
+        </div>
+
+        <button
+          type="submit"
+          :disabled="loading || verificationCode.length !== 6"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#4F3F7A] hover:bg-[#4F3F7A] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#4F3F7A]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
+        >
+          <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          <ShieldCheck v-else class="w-4 h-4" />
+          <span>{{ loading ? 'Vérification du code...' : 'Vérifier et se connecter' }}</span>
+        </button>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            @click="resetToCredentials"
+            :disabled="loading || resending"
+            class="min-h-[40px] px-3 py-1.5 text-xs font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          >
+            <ArrowLeft class="w-3.5 h-3.5" />
+            <span>Retour</span>
+          </button>
+
+          <button
+            type="button"
+            @click="handleResendCode"
+            :disabled="loading || resending || resendCooldown > 0"
+            class="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#4F3F7A] hover:bg-[#ECE8F5] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+          >
+            <RotateCw :class="['w-3.5 h-3.5', resending ? 'animate-spin' : '']" />
+            <span>
+              {{ resendCooldown > 0 ? `Renvoyer (${resendCooldown}s)` : 'Renvoyer le code' }}
+            </span>
+          </button>
+        </div>
+      </form>
+
       <!-- Badge de Sécurité & Lien Guide d'Utilisation -->
       <div class="space-y-2 pt-1 text-center">
         <div>
@@ -103,7 +176,7 @@
         </div>
         <div class="text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
           <ShieldCheck class="w-3.5 h-3.5 text-emerald-600" />
-          <span>Authentification chiffrée Laravel Sanctum</span>
+          <span>Authentification 2FA par e-mail & Laravel Sanctum</span>
         </div>
       </div>
     </div>
@@ -111,8 +184,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue';
-import { Mail, Lock, Eye, EyeOff, LogIn, AlertCircle, ShieldCheck, Clock, BookOpen } from 'lucide-vue-next';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
+import {
+  Mail, Lock, Eye, EyeOff, LogIn, AlertCircle, ShieldCheck,
+  Clock, BookOpen, MailCheck, ArrowLeft, RotateCw
+} from 'lucide-vue-next';
 import api from '../utils/api';
 import { setSession, consumeNotice } from '../utils/session';
 
@@ -121,18 +197,32 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'login', role: 'director' | 'secretary' | 'teacher', name: string, permissions?: string[]): void
+  (e: 'login', role: 'director' | 'secretary' | 'teacher', name: string, permissions?: string[]): void;
 }>();
 
+const step = ref<'credentials' | 'verify'>('credentials');
 const email = ref('');
 const password = ref('');
 const showPassword = ref(false);
+
+const challengeToken = ref('');
+const maskedEmail = ref('');
+const verificationCode = ref('');
+const resendCooldown = ref(0);
+let cooldownTimer: ReturnType<typeof setInterval> | null = null;
+
 const loading = ref(false);
+const resending = ref(false);
 const errorMessage = ref('');
+const infoMessage = ref('');
 const activeNotice = ref('');
 
 onMounted(() => {
   activeNotice.value = props.sessionNotice || consumeNotice() || '';
+});
+
+onUnmounted(() => {
+  clearCooldownTimer();
 });
 
 watch(() => props.sessionNotice, (newVal) => {
@@ -141,9 +231,49 @@ watch(() => props.sessionNotice, (newVal) => {
   }
 });
 
+function clearCooldownTimer() {
+  if (cooldownTimer) {
+    clearInterval(cooldownTimer);
+    cooldownTimer = null;
+  }
+}
+
+function startResendCooldown(seconds = 30) {
+  clearCooldownTimer();
+  resendCooldown.value = seconds;
+  cooldownTimer = setInterval(() => {
+    resendCooldown.value--;
+    if (resendCooldown.value <= 0) {
+      resendCooldown.value = 0;
+      clearCooldownTimer();
+    }
+  }, 1000);
+}
+
+function onCodeInput() {
+  verificationCode.value = verificationCode.value.replace(/\D+/g, '').slice(0, 6);
+}
+
+function resetToCredentials() {
+  clearCooldownTimer();
+  step.value = 'credentials';
+  challengeToken.value = '';
+  verificationCode.value = '';
+  errorMessage.value = '';
+  infoMessage.value = '';
+  resendCooldown.value = 0;
+}
+
+function completeAuthentication(data: any) {
+  const loginTime = data.login_time ? new Date(data.login_time).getTime() : Date.now();
+  setSession(data.token, data.user, loginTime);
+  emit('login', data.user.role, data.user.name, data.user.permissions);
+}
+
 async function handleLoginSubmit() {
   loading.value = true;
   errorMessage.value = '';
+  infoMessage.value = '';
   activeNotice.value = '';
 
   try {
@@ -152,10 +282,16 @@ async function handleLoginSubmit() {
       password: password.value,
     });
 
-    if (res.data && res.data.token && res.data.user) {
-      const loginTime = res.data.login_time ? new Date(res.data.login_time).getTime() : Date.now();
-      setSession(res.data.token, res.data.user, loginTime);
-      emit('login', res.data.user.role, res.data.user.name, res.data.user.permissions);
+    if (res.data?.requires_verification && res.data?.challenge_token) {
+      challengeToken.value = res.data.challenge_token;
+      maskedEmail.value = res.data.masked_email || email.value.trim();
+      verificationCode.value = '';
+      password.value = '';
+      step.value = 'verify';
+      infoMessage.value = res.data.message || 'Un code de vérification à 6 chiffres a été envoyé à votre adresse e-mail.';
+      startResendCooldown(30);
+    } else if (res.data && res.data.token && res.data.user) {
+      completeAuthentication(res.data);
     } else {
       errorMessage.value = 'Réponse serveur inattendue.';
     }
@@ -172,6 +308,67 @@ async function handleLoginSubmit() {
     }
   } finally {
     loading.value = false;
+  }
+}
+
+async function handleVerifySubmit() {
+  if (!challengeToken.value || verificationCode.value.length !== 6) {
+    errorMessage.value = 'Veuillez saisir le code à 6 chiffres.';
+    return;
+  }
+
+  loading.value = true;
+  errorMessage.value = '';
+  infoMessage.value = '';
+
+  try {
+    const res = await api.post('/api/login/verify', {
+      challenge_token: challengeToken.value,
+      code: verificationCode.value.trim(),
+    });
+
+    if (res.data && res.data.token && res.data.user) {
+      clearCooldownTimer();
+      completeAuthentication(res.data);
+    } else {
+      errorMessage.value = 'Réponse serveur inattendue.';
+    }
+  } catch (err: any) {
+    console.error('Erreur vérification code:', err);
+    if (err.response?.status === 429) {
+      errorMessage.value = err.response.data?.message || 'Trop de tentatives. Veuillez vous reconnecter.';
+    } else {
+      errorMessage.value = err.response?.data?.message || 'Code de vérification invalide ou expiré.';
+    }
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function handleResendCode() {
+  if (!challengeToken.value || resendCooldown.value > 0) return;
+
+  resending.value = true;
+  errorMessage.value = '';
+  infoMessage.value = '';
+
+  try {
+    const res = await api.post('/api/login/resend', {
+      challenge_token: challengeToken.value,
+    });
+
+    if (res.data?.challenge_token) {
+      challengeToken.value = res.data.challenge_token;
+      maskedEmail.value = res.data.masked_email || maskedEmail.value;
+    }
+    verificationCode.value = '';
+    infoMessage.value = res.data?.message || 'Un nouveau code de vérification a été envoyé.';
+    startResendCooldown(30);
+  } catch (err: any) {
+    console.error('Erreur renvoi code:', err);
+    errorMessage.value = err.response?.data?.message || 'Impossible de renvoyer le code pour le moment.';
+  } finally {
+    resending.value = false;
   }
 }
 </script>

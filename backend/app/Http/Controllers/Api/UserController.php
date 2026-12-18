@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Rules\RealEmail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -41,6 +42,7 @@ class UserController extends Controller
                 'required',
                 'email',
                 'max:255',
+                new RealEmail(),
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
             'phone' => 'nullable|string|max:40',
@@ -50,6 +52,11 @@ class UserController extends Controller
             'email.email' => 'L\'adresse email doit être valide.',
             'email.unique' => 'Cette adresse email est déjà utilisée par un autre compte.',
         ]);
+
+        $validated['email'] = strtolower(trim($validated['email']));
+        if ($validated['email'] !== strtolower((string) $user->email)) {
+            $user->email_verified_at = null;
+        }
 
         $user->update($validated);
 
@@ -137,7 +144,7 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
+            'email' => ['required', 'email', 'max:255', new RealEmail(), 'unique:users,email'],
             'phone' => 'nullable|string|max:40',
             'password' => 'required|string|min:10',
             'role' => 'required|in:secretary,director,teacher',
@@ -160,7 +167,7 @@ class UserController extends Controller
 
         $user = User::create([
             'name' => $validated['name'],
-            'email' => $validated['email'],
+            'email' => strtolower(trim($validated['email'])),
             'phone' => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
@@ -206,6 +213,7 @@ class UserController extends Controller
                 'required',
                 'email',
                 'max:255',
+                new RealEmail(),
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
             'phone' => 'nullable|string|max:40',
@@ -235,6 +243,11 @@ class UserController extends Controller
 
         if (array_key_exists('permissions', $validated)) {
             $user->permissions = $validated['role'] === 'director' ? null : $validated['permissions'];
+        }
+
+        $validated['email'] = strtolower(trim($validated['email']));
+        if ($validated['email'] !== strtolower((string) $user->email)) {
+            $user->email_verified_at = null;
         }
 
         $user->update($validated);

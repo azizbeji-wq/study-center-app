@@ -127,9 +127,12 @@
                   v-model="profileForm.email"
                   type="email"
                   required
-                  placeholder="nom@exemple.com"
+                  placeholder="nom@gmail.com"
                   class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-base focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 bg-white"
                 />
+                <p class="mt-1 text-[11px] text-gray-500">
+                  Obligatoire : utilisez une véritable adresse email (ex. Gmail) pour recevoir le code de connexion.
+                </p>
               </div>
 
               <div>
@@ -451,9 +454,12 @@
               v-model="userForm.email"
               type="email"
               required
-              placeholder="personnel@exemple.com"
+              placeholder="personnel@gmail.com"
               class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#4F3F7A] text-xs"
             />
+            <p class="mt-1 text-[11px] text-gray-500">
+              Adresse email réelle obligatoire (un code de vérification y est envoyé à chaque connexion).
+            </p>
           </div>
 
           <div>
