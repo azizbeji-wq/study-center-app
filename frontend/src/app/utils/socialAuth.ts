@@ -1,0 +1,158 @@
+// frontend/src/app/utils/socialAuth.ts
+
+export interface SocialProvidersConfig {
+  google: {
+    enabled: boolean;
+    client_id: string | null;
+  };
+  facebook: {
+    enabled: boolean;
+    app_id: string | null;
+  };
+}
+
+export const DEFAULT_SOCIAL_PROVIDERS: SocialProvidersConfig = {
+  google: { enabled: false, client_id: null },
+  facebook: { enabled: false, app_id: null },
+};
+
+let googleScriptPromise: Promise<void> | null = null;
+let facebookScriptPromise: Promise<void> | null = null;
+
+function loadExternalScript(src: string, id: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (typeof document === 'undefined') {
+      reject(new Error('Navigateur indisponible.'));
+      return;
+    }
+
+    const existing = document.getElementById(id) as HTMLScriptElement | null;
+    if (existing) {
+      if (existing.dataset.loaded === 'true') {
+        resolve();
+        return;
+      }
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener('error', () => reject(new Error('Échec de chargement du SDK.')), { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = id;
+    script.src = src;
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', () => {
+      script.dataset.loaded = 'true';
+      resolve();
+    }, { once: true });
+    script.addEventListener('error', () => {
+      script.remove();
+      reject(new Error('Échec de chargement du SDK.'));
+    }, { once: true });
+
+    document.head.appendChild(script);
+  });
+}
+
+export function loadGoogleScript(): Promise<void> {
+  if (!googleScriptPromise) {
+    googleScriptPromise = loadExternalScript(
+      'https://accounts.google.com/gsi/client',
+      'google-gsi-sdk'
+    ).catch((err) => {
+      googleScriptPromise = null;
+      throw err;
+    });
+  }
+  return googleScriptPromise;
+}
+
+export function loadFacebookScript(appId: string): Promise<void> {
+  if (!facebookScriptPromise) {
+    facebookScriptPromise = loadExternalScript(
+      'https://connect.facebook.net/fr_FR/sdk.js',
+      'facebook-js-sdk'
+    )
+      .then(() => {
+        const fb = (window as any).FB;
+        if (!fb || typeof fb.init !== 'function') {
+          throw new Error('SDK Facebook indisponible.');
+        }
+        fb.init({
+          appId,
+          cookie: false,
+          xfbml: false,
+          version: 'v20.0',
+        });
+      })
+      .catch((err) => {
+        facebookScriptPromise = null;
+        throw err;
+      });
+  }
+  return facebookScriptPromise;
+}
+
+export async function requestGoogleCredential(clientId: string): Promise<string> {
+  await loadGoogleScript();
+  const google = (window as any).google;
+  if (!google?.accounts?.id) {
+    throw new Error('Service Google indisponible. Utilisez la connexion par e-mail.');
+  }
+
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timeout = window.setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        reject(new Error('Délai dépassé pour la connexion Google. Réessayez ou utilisez l\'e-mail.'));
+      }
+    }, 60_000);
+
+    google.accounts.id.initialize({
+      client_id: clientId,
+      callback: (response: { credential?: string }) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (response?.credential) {
+          resolve(response.credential);
+        } else {
+          reject(new Error('Aucun jeton Google reçu.'));
+        }
+      },
+    });
+
+    google.accounts.id.prompt((notification: any) => {
+      if (settled) return;
+      if (notification?.isNotDisplayed?.() || notification?.isSkippedMoment?.()) {
+        settled = true;
+        window.clearTimeout(timeout);
+        reject(new Error('La fenêtre Google n\'a pas pu s\'afficher. Autorisez les pop-ups ou utilisez la connexion par e-mail.'));
+      }
+    });
+  });
+}
+
+export async function requestFacebookAccessToken(appId: string): Promise<string> {
+  await loadFacebookScript(appId);
+  const fb = (window as any).FB;
+  if (!fb || typeof fb.login !== 'function') {
+    throw new Error('Service Facebook indisponible. Utilisez la connexion par e-mail.');
+  }
+
+  return new Promise((resolve, reject) => {
+    fb.login(
+      (response: { authResponse?: { accessToken?: string } }) => {
+        const token = response?.authResponse?.accessToken;
+        if (token) {
+          resolve(token);
+        } else {
+          reject(new Error('Connexion Facebook annulée.'));
+        }
+      },
+      { scope: 'email,public_profile' }
+    );
+  });
+}

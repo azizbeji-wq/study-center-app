@@ -255,6 +255,50 @@
               </div>
             </form>
           </div>
+          <!-- Bloc 3 : Connexions liées (Google / Facebook) -->
+          <div class="p-5 border border-gray-200 rounded-2xl bg-gray-50/50 space-y-4">
+            <div class="border-b border-gray-200/80 pb-3">
+              <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                <ShieldCheck class="w-4 h-4 text-[#4F3F7A]" />
+                <span>Connexions liées</span>
+              </h3>
+              <p class="text-xs text-gray-500 mt-0.5">Reliez votre compte Google ou Facebook pour vous connecter plus rapidement.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div
+                v-for="providerKey in (['google', 'facebook'] as const)"
+                :key="providerKey"
+                class="bg-white border border-gray-200 rounded-xl p-3.5 flex items-center justify-between gap-3"
+              >
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-gray-900 capitalize">{{ providerKey }}</p>
+                  <p class="text-[11px] text-gray-500 truncate">
+                    {{ socialLinks[providerKey].linked ? (socialLinks[providerKey].email || 'Compte lié') : 'Non lié' }}
+                  </p>
+                </div>
+
+                <button
+                  v-if="socialLinks[providerKey].linked"
+                  type="button"
+                  :disabled="socialLinkLoading !== null"
+                  @click="unlinkSocialProvider(providerKey)"
+                  class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold disabled:opacity-50 cursor-pointer shrink-0"
+                >
+                  Délier
+                </button>
+                <button
+                  v-else
+                  type="button"
+                  :disabled="socialLinkLoading !== null || !socialProvidersConfig[providerKey].enabled"
+                  @click="linkSocialProvider(providerKey)"
+                  class="px-3 py-1.5 rounded-lg border border-[#4F3F7A]/30 bg-[#ECE8F5] hover:bg-[#e1daf0] text-[#4F3F7A] text-[11px] font-bold disabled:opacity-50 cursor-pointer shrink-0"
+                >
+                  {{ socialProvidersConfig[providerKey].enabled ? 'Lier' : 'Désactivé' }}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- ============================================================== -->
@@ -737,6 +781,12 @@ import {
 } from 'lucide-vue-next';
 import api from '../utils/api';
 import { PERMISSION_CATEGORIES, PRESET_PROFILES } from '../utils/permissions';
+import {
+  DEFAULT_SOCIAL_PROVIDERS,
+  requestFacebookAccessToken,
+  requestGoogleCredential,
+  type SocialProvidersConfig,
+} from '../utils/socialAuth';
 
 const props = defineProps<{
   isOpen: boolean;
@@ -775,6 +825,78 @@ const showConfirmPass = ref(false);
 
 const loadingProfile = ref(false);
 const loadingPassword = ref(false);
+const socialLinkLoading = ref<'google' | 'facebook' | null>(null);
+const socialProvidersConfig = ref<SocialProvidersConfig>({ ...DEFAULT_SOCIAL_PROVIDERS });
+const socialLinks = ref<{
+  google: { linked: boolean; email: string | null };
+  facebook: { linked: boolean; email: string | null };
+}>({
+  google: { linked: false, email: null },
+  facebook: { linked: false, email: null },
+});
+
+async function loadSocialLinks() {
+  try {
+    const [provRes, linksRes] = await Promise.all([
+      api.get('/api/auth/providers'),
+      api.get('/api/auth/links'),
+    ]);
+    if (provRes.data?.google && provRes.data?.facebook) {
+      socialProvidersConfig.value = provRes.data;
+    }
+    if (linksRes.data?.google && linksRes.data?.facebook) {
+      socialLinks.value = {
+        google: { linked: Boolean(linksRes.data.google.linked), email: linksRes.data.google.email || null },
+        facebook: { linked: Boolean(linksRes.data.facebook.linked), email: linksRes.data.facebook.email || null },
+      };
+    }
+  } catch {
+    // Non-blocking
+  }
+}
+
+async function linkSocialProvider(provider: 'google' | 'facebook') {
+  socialLinkLoading.value = provider;
+  successMessage.value = '';
+  errorMessage.value = '';
+
+  try {
+    if (provider === 'google') {
+      const clientId = socialProvidersConfig.value.google.client_id;
+      if (!clientId) throw new Error('Google non configuré.');
+      const credential = await requestGoogleCredential(clientId);
+      const res = await api.post('/api/auth/link/google', { credential });
+      successMessage.value = res.data?.message || 'Compte Google lié.';
+    } else {
+      const appId = socialProvidersConfig.value.facebook.app_id;
+      if (!appId) throw new Error('Facebook non configuré.');
+      const access_token = await requestFacebookAccessToken(appId);
+      const res = await api.post('/api/auth/link/facebook', { access_token });
+      successMessage.value = res.data?.message || 'Compte Facebook lié.';
+    }
+    await loadSocialLinks();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || err.message || 'Impossible de lier ce compte.';
+  } finally {
+    socialLinkLoading.value = null;
+  }
+}
+
+async function unlinkSocialProvider(provider: 'google' | 'facebook') {
+  socialLinkLoading.value = provider;
+  successMessage.value = '';
+  errorMessage.value = '';
+
+  try {
+    const res = await api.delete(`/api/auth/link/${provider}`);
+    successMessage.value = res.data?.message || 'Compte délié.';
+    await loadSocialLinks();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de délier ce compte.';
+  } finally {
+    socialLinkLoading.value = null;
+  }
+}
 
 async function loadProfile() {
   try {
@@ -1036,6 +1158,7 @@ watch(
   (val) => {
     if (val) {
       loadProfile();
+      loadSocialLinks();
       if (props.currentRole === 'director') {
         loadUsers();
       }
@@ -1047,6 +1170,7 @@ watch(
 onMounted(() => {
   if (props.isOpen) {
     loadProfile();
+    loadSocialLinks();
     if (props.currentRole === 'director') {
       loadUsers();
     }
