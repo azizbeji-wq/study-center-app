@@ -130,6 +130,10 @@ class User extends Authenticatable
             return self::allPermissionKeys();
         }
 
+        if ($this->role === 'developer') {
+            return [];
+        }
+
         if ($this->role === 'teacher') {
             return is_null($this->permissions) ? self::defaultTeacherPermissions() : (array) $this->permissions;
         }
@@ -148,6 +152,10 @@ class User extends Authenticatable
     {
         if ($this->role === 'director') {
             return true;
+        }
+
+        if ($this->role === 'developer') {
+            return false;
         }
 
         $effective = $this->getEffectivePermissions();

@@ -48,6 +48,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
+    // Toutes les routes métier sont interdites au rôle 'developer' (aucun héritage de permissions)
+    Route::middleware('role:director,secretary,teacher')->group(function () {
+
     // Recherche globale sécurisée (Élèves, Enseignants)
     Route::get('/search', [SearchController::class, 'search']);
 
@@ -186,4 +189,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/attendance/batch', [TeacherPortalController::class, 'batchAttendance']);
         Route::get('/attendances', [TeacherPortalController::class, 'attendances']);
     });
+
+    }); // fin role:director,secretary,teacher
 });

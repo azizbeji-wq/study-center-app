@@ -117,7 +117,7 @@ class UserController extends Controller
     public function index(Request $request)
     {
         $users = User::select('id', 'name', 'email', 'phone', 'role', 'permissions', 'is_active', 'created_at')
-            ->orderByRaw("CASE WHEN role = 'director' THEN 0 ELSE 1 END")
+            ->orderByRaw("CASE WHEN role = 'director' THEN 0 WHEN role = 'developer' THEN 2 ELSE 1 END")
             ->orderBy('name')
             ->get()
             ->map(function ($u) {
@@ -130,6 +130,7 @@ class UserController extends Controller
                     'permissions' => $u->getEffectivePermissions(),
                     'is_active' => (bool) $u->is_active,
                     'is_founder' => $u->id === 1,
+                    'is_readonly' => $u->role === 'developer',
                     'created_at' => $u->created_at?->format('d/m/Y H:i'),
                 ];
             });
@@ -207,6 +208,12 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
+        if ($user->role === 'developer') {
+            return response()->json([
+                'message' => 'Sécurité : Un compte Support technique est en lecture seule et ne peut pas être modifié.'
+            ], 403);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => [
@@ -283,6 +290,12 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
+        if ($user->role === 'developer') {
+            return response()->json([
+                'message' => 'Sécurité : Le mot de passe d\'un compte Support technique ne peut pas être réinitialisé depuis cet espace.'
+            ], 403);
+        }
+
         $validated = $request->validate([
             'password' => 'required|string|min:10',
         ], [
@@ -330,6 +343,13 @@ class UserController extends Controller
         }
 
         $user = User::findOrFail($id);
+
+        if ($user->role === 'developer') {
+            return response()->json([
+                'message' => 'Sécurité : Un compte Support technique ne peut pas être supprimé depuis cet espace.'
+            ], 403);
+        }
+
         $name = $user->name;
         $user->delete();
 

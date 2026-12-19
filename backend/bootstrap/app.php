@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
             'permission' => \App\Http\Middleware\CheckPermission::class,
+            'dev.ip' => \App\Http\Middleware\CheckDevAllowedIps::class,
+            'dev.session' => \App\Http\Middleware\CheckDeveloperSessionTimeout::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
