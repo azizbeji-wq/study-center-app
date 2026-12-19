@@ -243,6 +243,12 @@ class DeveloperSupportApiTest extends TestCase
         $loginRes = $this->postJson('/api/login', ['email' => 'notreal@gmail.com', 'password' => 'wrong']);
         $this->assertNotSame(503, $loginRes->status());
 
+        // /api/logout is not blocked by 503
+        $logoutToken = $director->createToken('logout_test')->plainTextToken;
+        $this->withHeader('Authorization', 'Bearer ' . $logoutToken)
+            ->postJson('/api/logout')
+            ->assertOk();
+
         // Director receives 503 with message
         Sanctum::actingAs($director);
         $this->getJson('/api/students')
@@ -263,6 +269,19 @@ class DeveloperSupportApiTest extends TestCase
 
         // If app_settings table is missing, middleware fails open
         Schema::dropIfExists('app_settings');
+        $this->getJson('/api/students')->assertOk();
+    }
+
+    public function test_maintenance_fails_open_when_reading_app_settings_throws(): void
+    {
+        $director = $this->createUserWithRole('director', 'dir.maint.err@gmail.com');
+        Sanctum::actingAs($director);
+
+        Schema::shouldReceive('hasTable')
+            ->with('app_settings')
+            ->once()
+            ->andThrow(new \RuntimeException('Simulated DB failure'));
+
         $this->getJson('/api/students')->assertOk();
     }
 
@@ -347,6 +366,10 @@ class DeveloperSupportApiTest extends TestCase
         Sanctum::actingAs($dev);
 
         $this->getJson('/api/dev/health', ['REMOTE_ADDR' => '192.168.1.99'])->assertStatus(403);
+
+        // Empty list => no filtering
+        config(['dev.allowed_ips' => '']);
+        $this->getJson('/api/dev/health', ['REMOTE_ADDR' => '192.168.1.99'])->assertOk();
     }
 
     public function test_developer_session_expires_after_30_minutes_inactivity(): void
@@ -359,6 +382,19 @@ class DeveloperSupportApiTest extends TestCase
         $this->withHeader('Authorization', 'Bearer ' . $plainToken)
             ->getJson('/api/dev/health')
             ->assertStatus(401);
+    }
+
+    public function test_developer_session_timeout_does_not_apply_to_other_roles(): void
+    {
+        foreach (['director', 'secretary', 'teacher'] as $role) {
+            $user = $this->createUserWithRole($role, "{$role}.notimeout@gmail.com");
+            $plainToken = $user->createToken('auth_token', ['*'], now()->addMinutes(120))->plainTextToken;
+            $user->tokens()->first()->forceFill(['last_used_at' => now()->subMinutes(31)])->save();
+
+            $this->withHeader('Authorization', 'Bearer ' . $plainToken)
+                ->getJson('/api/profile')
+                ->assertOk();
+        }
     }
 
     public function test_create_developer_account_command_validation(): void
