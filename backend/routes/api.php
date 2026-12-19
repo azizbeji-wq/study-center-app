@@ -19,6 +19,8 @@ use App\Http\Controllers\Api\GuideController;
 use App\Http\Controllers\Api\SessionNoteController;
 use App\Http\Controllers\Api\ScheduleRequestController;
 use App\Http\Controllers\Api\ParentContactController;
+use App\Http\Controllers\Api\Dev\DevHealthController;
+use App\Http\Controllers\Api\Dev\DevIntegrityController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -192,3 +194,19 @@ Route::middleware('auth:sanctum')->group(function () {
 
     }); // fin role:director,secretary,teacher
 });
+
+/*
+|--------------------------------------------------------------------------
+| ESPACE SUPPORT TECHNIQUE (Rôle 'developer' strict, IP allowlist, 30 req/min)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('dev')
+    ->middleware(['dev.ip', 'auth:sanctum', 'role:developer', 'dev.session', 'throttle:30,1'])
+    ->group(function () {
+        Route::get('/health', [DevHealthController::class, 'health']);
+        Route::post('/health/gemini-test', [DevHealthController::class, 'testGemini']);
+        Route::get('/errors', [DevHealthController::class, 'errors']);
+
+        Route::get('/integrity', [DevIntegrityController::class, 'index']);
+        Route::get('/integrity/{checkId}', [DevIntegrityController::class, 'show']);
+    });
