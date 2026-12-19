@@ -37,8 +37,18 @@
         <span>{{ errorMessage }}</span>
       </div>
 
-      <!-- Étape 1 : Formulaire de Connexion (Email + Mot de passe) -->
-      <form v-if="step === 'credentials'" @submit.prevent="handleLoginSubmit" class="space-y-4">
+      <!-- Étape 1 : Boutons sociaux (si activés) + Formulaire de Connexion (Email + Mot de passe) -->
+      <div v-if="step === 'credentials'" class="space-y-4">
+        <SocialLoginButtons
+          :providers="socialProviders"
+          :loading-provider="socialLoading"
+          :error="socialError"
+          :disabled="loading"
+          @google="handleGoogleLogin"
+          @facebook="handleFacebookLogin"
+        />
+
+      <form @submit.prevent="handleLoginSubmit" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1.5">
             Adresse Email
@@ -97,6 +107,7 @@
           <span>{{ loading ? 'Vérification...' : 'Se connecter' }}</span>
         </button>
       </form>
+      </div>
 
       <!-- Étape 2 : Code de vérification à 6 chiffres envoyé par e-mail -->
       <form v-else @submit.prevent="handleVerifySubmit" class="space-y-4">
@@ -164,6 +175,9 @@
 
       <!-- Badge de Sécurité & Lien Guide d'Utilisation -->
       <div class="space-y-2 pt-1 text-center">
+        <p class="text-[11px] text-gray-500">
+          Pas de compte ? Demandez un accès à la direction du centre.
+        </p>
         <div>
           <a
             href="/guide_utilisation.html"
@@ -191,6 +205,13 @@ import {
 } from 'lucide-vue-next';
 import api from '../utils/api';
 import { setSession, consumeNotice } from '../utils/session';
+import SocialLoginButtons from './SocialLoginButtons.vue';
+import {
+  DEFAULT_SOCIAL_PROVIDERS,
+  requestFacebookAccessToken,
+  requestGoogleCredential,
+  type SocialProvidersConfig,
+} from '../utils/socialAuth';
 
 const props = defineProps<{
   sessionNotice?: string;
@@ -216,10 +237,80 @@ const resending = ref(false);
 const errorMessage = ref('');
 const infoMessage = ref('');
 const activeNotice = ref('');
+const socialProviders = ref<SocialProvidersConfig>({ ...DEFAULT_SOCIAL_PROVIDERS });
+const socialLoading = ref<'google' | 'facebook' | null>(null);
+const socialError = ref('');
 
 onMounted(() => {
   activeNotice.value = props.sessionNotice || consumeNotice() || '';
+  loadSocialProviders();
 });
+
+async function loadSocialProviders() {
+  try {
+    const res = await api.get('/api/auth/providers');
+    if (res.data?.google && res.data?.facebook) {
+      socialProviders.value = {
+        google: {
+          enabled: Boolean(res.data.google.enabled && res.data.google.client_id),
+          client_id: res.data.google.client_id || null,
+        },
+        facebook: {
+          enabled: Boolean(res.data.facebook.enabled && res.data.facebook.app_id),
+          app_id: res.data.facebook.app_id || null,
+        },
+      };
+    }
+  } catch {
+    // Silent: keep standard email/password form working
+  }
+}
+
+async function handleGoogleLogin() {
+  const clientId = socialProviders.value.google.client_id;
+  if (!clientId) return;
+
+  socialLoading.value = 'google';
+  socialError.value = '';
+  errorMessage.value = '';
+
+  try {
+    const credential = await requestGoogleCredential(clientId);
+    const res = await api.post('/api/auth/google', { credential });
+    if (res.data?.token && res.data?.user) {
+      completeAuthentication(res.data);
+    } else {
+      socialError.value = 'Réponse serveur inattendue.';
+    }
+  } catch (err: any) {
+    socialError.value = err.response?.data?.message || err.message || 'Impossible de vous connecter avec Google.';
+  } finally {
+    socialLoading.value = null;
+  }
+}
+
+async function handleFacebookLogin() {
+  const appId = socialProviders.value.facebook.app_id;
+  if (!appId) return;
+
+  socialLoading.value = 'facebook';
+  socialError.value = '';
+  errorMessage.value = '';
+
+  try {
+    const access_token = await requestFacebookAccessToken(appId);
+    const res = await api.post('/api/auth/facebook', { access_token });
+    if (res.data?.token && res.data?.user) {
+      completeAuthentication(res.data);
+    } else {
+      socialError.value = 'Réponse serveur inattendue.';
+    }
+  } catch (err: any) {
+    socialError.value = err.response?.data?.message || err.message || 'Impossible de vous connecter avec Facebook.';
+  } finally {
+    socialLoading.value = null;
+  }
+}
 
 onUnmounted(() => {
   clearCooldownTimer();

@@ -12,12 +12,21 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prependToGroup('api', \App\Http\Middleware\CheckDeveloperSessionTimeout::class);
+        $middleware->appendToGroup('api', \App\Http\Middleware\CheckMaintenance::class);
+
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
             'permission' => \App\Http\Middleware\CheckPermission::class,
+            'dev.ip' => \App\Http\Middleware\CheckDevAllowedIps::class,
+            'dev.session' => \App\Http\Middleware\CheckDeveloperSessionTimeout::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->report(function (\Throwable $e): void {
+            \App\Models\ErrorEvent::recordFromException($e);
+        });
+
         $exceptions->render(function (\Illuminate\Database\Eloquent\ModelNotFoundException $e, \Illuminate\Http\Request $request) {
             if ($request->is('api/*') || $request->wantsJson()) {
                 return response()->json([
