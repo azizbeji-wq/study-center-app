@@ -11,7 +11,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('social.verifier.google', \App\Services\SocialAuth\GoogleIdentityVerifier::class);
+        $this->app->bind('social.verifier.facebook', \App\Services\SocialAuth\FacebookIdentityVerifier::class);
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\TeacherController;
 use App\Http\Controllers\Api\StudentController;
@@ -19,6 +20,10 @@ use App\Http\Controllers\Api\GuideController;
 use App\Http\Controllers\Api\SessionNoteController;
 use App\Http\Controllers\Api\ScheduleRequestController;
 use App\Http\Controllers\Api\ParentContactController;
+use App\Http\Controllers\Api\Dev\DevAuditController;
+use App\Http\Controllers\Api\Dev\DevHealthController;
+use App\Http\Controllers\Api\Dev\DevIntegrityController;
+use App\Http\Controllers\Api\Dev\DevMaintenanceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -30,6 +35,9 @@ Route::get('/health', function () {
     return response()->json(['status' => 'ok', 'app' => 'Study Center API']);
 });
 
+// État public de maintenance (aucune autre information exposée)
+Route::get('/system/status', [DevMaintenanceController::class, 'publicStatus'])->middleware('throttle:60,1');
+
 /*
 |--------------------------------------------------------------------------
 | Routes publiques : connexion + vérification code e-mail (limitée)
@@ -39,6 +47,11 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::post('/login/verify', [AuthController::class, 'verifyCode'])->middleware('throttle:10,1');
 Route::post('/login/resend', [AuthController::class, 'resendCode'])->middleware('throttle:5,1');
 
+// Connexion sociale (Google & Facebook) — aucun compte créé automatiquement
+Route::get('/auth/providers', [SocialAuthController::class, 'providers'])->middleware('throttle:60,1');
+Route::post('/auth/google', [SocialAuthController::class, 'google'])->middleware('throttle:10,1');
+Route::post('/auth/facebook', [SocialAuthController::class, 'facebook'])->middleware('throttle:10,1');
+
 /*
 |--------------------------------------------------------------------------
 | DIRECTEUR + SECRETAIRE (connexion obligatoire)
@@ -47,6 +60,14 @@ Route::post('/login/resend', [AuthController::class, 'resendCode'])->middleware(
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    // Liaison / déliaison de comptes sociaux (Google / Facebook)
+    Route::get('/auth/links', [SocialAuthController::class, 'links']);
+    Route::post('/auth/link/{provider}', [SocialAuthController::class, 'link'])->middleware('throttle:10,1');
+    Route::delete('/auth/link/{provider}', [SocialAuthController::class, 'unlink']);
+
+    // Toutes les routes métier sont interdites au rôle 'developer' (aucun héritage de permissions)
+    Route::middleware('role:director,secretary,teacher')->group(function () {
 
     // Recherche globale sécurisée (Élèves, Enseignants)
     Route::get('/search', [SearchController::class, 'search']);
@@ -186,4 +207,28 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/attendance/batch', [TeacherPortalController::class, 'batchAttendance']);
         Route::get('/attendances', [TeacherPortalController::class, 'attendances']);
     });
+
+    }); // fin role:director,secretary,teacher
 });
+
+/*
+|--------------------------------------------------------------------------
+| ESPACE SUPPORT TECHNIQUE (Rôle 'developer' strict, IP allowlist, 30 req/min)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('dev')
+    ->middleware(['dev.ip', 'dev.session', 'auth:sanctum', 'role:developer', 'throttle:30,1'])
+    ->group(function () {
+        Route::get('/health', [DevHealthController::class, 'health']);
+        Route::post('/health/gemini-test', [DevHealthController::class, 'testGemini']);
+        Route::get('/errors', [DevHealthController::class, 'errors']);
+
+        Route::get('/integrity', [DevIntegrityController::class, 'index']);
+        Route::get('/integrity/{checkId}', [DevIntegrityController::class, 'show']);
+
+        Route::get('/audit', [DevAuditController::class, 'index']);
+
+        Route::get('/maintenance', [DevMaintenanceController::class, 'show']);
+        Route::put('/maintenance', [DevMaintenanceController::class, 'update']);
+        Route::put('/backup-date', [DevMaintenanceController::class, 'updateBackupDate']);
+    });

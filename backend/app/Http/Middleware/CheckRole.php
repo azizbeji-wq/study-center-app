@@ -31,6 +31,7 @@ class CheckRole
             'teacher' => ['teacher', 'enseignant', 'professeur', 'prof'],
             'enseignant' => ['teacher', 'enseignant', 'professeur', 'prof'],
             'professeur' => ['teacher', 'enseignant', 'professeur', 'prof'],
+            'developer' => ['developer'],
         ];
 
         $matched = false;
