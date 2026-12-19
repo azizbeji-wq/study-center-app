@@ -19,8 +19,10 @@ use App\Http\Controllers\Api\GuideController;
 use App\Http\Controllers\Api\SessionNoteController;
 use App\Http\Controllers\Api\ScheduleRequestController;
 use App\Http\Controllers\Api\ParentContactController;
+use App\Http\Controllers\Api\Dev\DevAuditController;
 use App\Http\Controllers\Api\Dev\DevHealthController;
 use App\Http\Controllers\Api\Dev\DevIntegrityController;
+use App\Http\Controllers\Api\Dev\DevMaintenanceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,6 +33,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', function () {
     return response()->json(['status' => 'ok', 'app' => 'Study Center API']);
 });
+
+// État public de maintenance (aucune autre information exposée)
+Route::get('/system/status', [DevMaintenanceController::class, 'publicStatus'])->middleware('throttle:60,1');
 
 /*
 |--------------------------------------------------------------------------
@@ -209,4 +214,10 @@ Route::prefix('dev')
 
         Route::get('/integrity', [DevIntegrityController::class, 'index']);
         Route::get('/integrity/{checkId}', [DevIntegrityController::class, 'show']);
+
+        Route::get('/audit', [DevAuditController::class, 'index']);
+
+        Route::get('/maintenance', [DevMaintenanceController::class, 'show']);
+        Route::put('/maintenance', [DevMaintenanceController::class, 'update']);
+        Route::put('/backup-date', [DevMaintenanceController::class, 'updateBackupDate']);
     });
