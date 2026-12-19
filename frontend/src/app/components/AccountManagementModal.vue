@@ -300,7 +300,7 @@
                     <div class="flex items-center gap-2.5">
                       <div
                         class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs"
-                        :class="user.role === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : (user.role === 'teacher' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : 'bg-emerald-100 text-emerald-800')"
+                        :class="user.role === 'developer' ? 'bg-slate-200 text-slate-700' : (user.role === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : (user.role === 'teacher' ? 'bg-[#ECE8F5] text-[#4F3F7A]' : 'bg-emerald-100 text-emerald-800'))"
                       >
                         {{ user.name.charAt(0).toUpperCase() }}
                       </div>
@@ -319,14 +319,20 @@
                   <td class="py-3 px-4">
                     <span
                       class="text-xs px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1"
-                      :class="user.role === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : (user.role === 'teacher' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : 'bg-emerald-50 text-emerald-700 border border-emerald-200')"
+                      :class="user.role === 'developer' ? 'bg-slate-100 text-slate-700 border border-slate-300' : (user.role === 'director' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : (user.role === 'teacher' ? 'bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'))"
                     >
                       <UserCheck class="w-3 h-3" />
-                      {{ user.role === 'director' ? 'Directeur' : (user.role === 'teacher' ? 'Enseignant' : 'Personnel') }}
+                      {{ user.role === 'developer' ? 'Support technique' : (user.role === 'director' ? 'Directeur' : (user.role === 'teacher' ? 'Enseignant' : 'Personnel')) }}
                     </span>
                     <div class="mt-1">
                       <span
-                        v-if="user.role === 'director'"
+                        v-if="user.role === 'developer'"
+                        class="text-[10px] text-slate-500 font-semibold"
+                      >
+                        Lecture seule
+                      </span>
+                      <span
+                        v-else-if="user.role === 'director'"
                         class="text-[10px] text-[#4F3F7A] font-semibold"
                       >
                         Accès Maître
@@ -345,8 +351,11 @@
                   </td>
 
                   <td class="py-3 px-3 text-center">
+                    <span v-if="user.is_readonly || user.role === 'developer'" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                      Lecture seule
+                    </span>
                     <button
-                      v-if="!user.is_founder"
+                      v-else-if="!user.is_founder"
                       @click="toggleUserActive(user)"
                       class="text-[10px] px-2 py-0.5 rounded-full font-bold transition-all border"
                       :class="user.is_active ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-red-50 hover:text-red-700' : 'bg-red-50 text-red-700 border-red-300 hover:bg-emerald-50 hover:text-emerald-700'"
@@ -360,7 +369,10 @@
                   </td>
 
                   <td class="py-3 px-4 text-right">
-                    <div class="inline-flex items-center gap-1">
+                    <span v-if="user.is_readonly || user.role === 'developer'" class="text-[10px] text-slate-400 font-semibold">
+                      Protégé
+                    </span>
+                    <div v-else class="inline-flex items-center gap-1">
                       <!-- Réinitialiser mot de passe -->
                       <button
                         @click="openResetPasswordModal(user)"

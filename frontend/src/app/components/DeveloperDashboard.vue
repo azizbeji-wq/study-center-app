@@ -1,0 +1,867 @@
+<template>
+  <div class="min-h-screen bg-[#F5F4F8] text-gray-900 flex flex-col">
+    <!-- En-tête -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-[#4F3F7A] text-white flex items-center justify-center shrink-0">
+            <Wrench class="w-5 h-5" />
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-gray-900 truncate">Support technique</h1>
+            <p class="text-[11px] text-gray-500 truncate">Espace développeur • {{ userName }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/20">
+            <ShieldCheck class="w-3.5 h-3.5" />
+            <span>Rôle : developer</span>
+          </span>
+          <button
+            type="button"
+            @click="$emit('logout')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-bold transition-colors cursor-pointer"
+          >
+            <LogOut class="w-3.5 h-3.5" />
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation par onglets -->
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto" aria-label="Onglets Support technique">
+        <button
+          v-for="tab in tabs"
+          :key="tab.id"
+          type="button"
+          :aria-selected="activeTab === tab.id"
+          role="tab"
+          @click="selectTab(tab.id)"
+          :class="[
+            'flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap cursor-pointer',
+            activeTab === tab.id
+              ? 'border-[#4F3F7A] text-[#4F3F7A] bg-[#ECE8F5]/40'
+              : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+          ]"
+        >
+          <component :is="tab.icon" class="w-4 h-4 shrink-0" />
+          <span>{{ tab.label }}</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+      <!-- Message d'erreur global -->
+      <div
+        v-if="errorMessage"
+        role="alert"
+        class="p-3.5 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs font-semibold flex items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <AlertCircle class="w-4 h-4 text-red-600 shrink-0" />
+          <span>{{ errorMessage }}</span>
+        </div>
+        <button type="button" @click="errorMessage = ''" aria-label="Fermer l'alerte" class="text-red-600 hover:text-red-900">
+          <X class="w-4 h-4" />
+        </button>
+      </div>
+
+      <!-- Message de succès global -->
+      <div
+        v-if="successMessage"
+        role="status"
+        class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>{{ successMessage }}</span>
+        </div>
+        <button type="button" @click="successMessage = ''" aria-label="Fermer le message" class="text-emerald-600 hover:text-emerald-900">
+          <X class="w-4 h-4" />
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- ONGLET 1 : SANTÉ DU SYSTÈME                                       -->
+      <!-- ================================================================ -->
+      <section v-if="activeTab === 'health'" class="space-y-6" aria-label="Santé du système">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">Santé du système</h2>
+            <p class="text-xs text-gray-500">Diagnostics techniques sans aucune donnée personnelle ni secret.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="geminiTesting"
+              @click="runGeminiTest"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#4F3F7A]/30 bg-[#ECE8F5] hover:bg-[#e1daf0] disabled:opacity-50 text-[#4F3F7A] text-xs font-bold transition-colors cursor-pointer"
+            >
+              <RefreshCw v-if="geminiTesting" class="w-3.5 h-3.5 animate-spin" />
+              <Sparkles v-else class="w-3.5 h-3.5" />
+              <span>Tester Gemini</span>
+            </button>
+            <button
+              type="button"
+              :disabled="loadingHealth"
+              @click="loadHealth"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              <RefreshCw :class="['w-3.5 h-3.5', loadingHealth ? 'animate-spin' : '']" />
+              <span>Actualiser</span>
+            </button>
+          </div>
+        </div>
+
+        <div v-if="geminiTestResult" class="p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2" :class="geminiTestResult.status === 'ok' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-900'">
+          <CheckCircle2 v-if="geminiTestResult.status === 'ok'" class="w-4 h-4 shrink-0" />
+          <AlertTriangle v-else class="w-4 h-4 shrink-0" />
+          <span>{{ geminiTestResult.message }}</span>
+          <span v-if="geminiTestResult.latency_ms !== undefined" class="ml-auto font-mono">{{ geminiTestResult.latency_ms }} ms</span>
+        </div>
+
+        <div v-if="loadingHealth && !health" class="p-8 bg-white rounded-2xl border border-gray-200 text-center text-xs text-gray-500">
+          Chargement des indicateurs système...
+        </div>
+
+        <template v-else-if="health">
+          <!-- Cartes d'état -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-600">Base de données</span>
+                <span :class="statusBadgeClass(health.database.status)">{{ statusLabel(health.database.status) }}</span>
+              </div>
+              <p class="text-lg font-bold text-gray-900 font-mono">
+                {{ health.database.latency_ms !== null ? `${health.database.latency_ms} ms` : '—' }}
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-600">Cache</span>
+                <span :class="statusBadgeClass(health.cache.status)">{{ statusLabel(health.cache.status) }}</span>
+              </div>
+              <p class="text-xs text-gray-500">Test d'écriture / lecture éphémère</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-600">Stockage</span>
+                <span :class="statusBadgeClass(health.storage.status)">{{ statusLabel(health.storage.status) }}</span>
+              </div>
+              <p class="text-xs text-gray-500">Disque local sans effet durable</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-600">Gemini IA</span>
+                <span :class="statusBadgeClass(health.gemini.configured ? 'ok' : 'warning')">
+                  {{ health.gemini.configured ? 'Configuré' : 'Non configuré' }}
+                </span>
+              </div>
+              <p class="text-xs text-gray-500">Aucun appel automatique effectué</p>
+            </div>
+          </div>
+
+          <!-- Version, Migrations, Sauvegarde -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <h3 class="text-xs font-bold text-gray-600">Version déployée</h3>
+              <p class="text-sm font-bold font-mono text-gray-900">{{ health.version.commit }}</p>
+              <p class="text-[11px] text-gray-500">
+                Env : {{ health.version.env }} • PHP {{ health.version.php }} • Laravel {{ health.version.laravel }}
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-gray-600">Migrations</h3>
+                <span :class="statusBadgeClass(health.migrations.pending_count === 0 ? 'ok' : 'warning')">
+                  {{ health.migrations.pending_count === 0 ? 'À jour' : `${health.migrations.pending_count} en attente` }}
+                </span>
+              </div>
+              <p class="text-xs text-gray-600 font-mono">
+                Dernière : {{ health.migrations.last_applied || '—' }}
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border p-4 space-y-2" :class="health.backup.older_than_7_days ? 'border-amber-300 bg-amber-50/40' : 'border-gray-200'">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-gray-600">Dernière sauvegarde TiDB</h3>
+                <span v-if="health.backup.older_than_7_days" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                  Plus de 7 jours
+                </span>
+                <span v-else-if="health.backup.last_backup_at" :class="statusBadgeClass('ok')">OK</span>
+                <span v-else :class="statusBadgeClass('warning')">Non renseignée</span>
+              </div>
+              <p class="text-sm font-bold font-mono text-gray-900">
+                {{ health.backup.last_backup_at || 'Aucune date saisie' }}
+              </p>
+            </div>
+          </div>
+        </template>
+
+        <!-- Erreurs récentes -->
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-gray-900">Erreurs récentes ({{ errorsTotal }})</h3>
+            <button type="button" @click="loadErrors(errorsPage)" class="text-xs font-bold text-[#4F3F7A] hover:underline cursor-pointer">
+              Recharger
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 text-gray-600 font-bold border-b border-gray-200">
+                <tr>
+                  <th class="py-2.5 px-3">Date</th>
+                  <th class="py-2.5 px-3">Code</th>
+                  <th class="py-2.5 px-3">Exception</th>
+                  <th class="py-2.5 px-3">Route</th>
+                  <th class="py-2.5 px-3">Message (nettoyé)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr v-for="err in errorsList" :key="err.id" class="hover:bg-gray-50">
+                  <td class="py-2.5 px-3 font-mono whitespace-nowrap">{{ formatDate(err.occurred_at) }}</td>
+                  <td class="py-2.5 px-3 font-mono">{{ err.status_code ?? '—' }}</td>
+                  <td class="py-2.5 px-3 font-mono text-[#4F3F7A]">{{ err.exception_class }}</td>
+                  <td class="py-2.5 px-3 font-mono">{{ err.route || '—' }}</td>
+                  <td class="py-2.5 px-3 max-w-md truncate" :title="err.message">{{ err.message }}</td>
+                </tr>
+                <tr v-if="errorsList.length === 0">
+                  <td colspan="5" class="py-6 text-center text-gray-400">Aucune erreur enregistrée.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div v-if="errorsLastPage > 1" class="px-4 py-2.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs">
+            <span class="text-gray-500">Page {{ errorsPage }} / {{ errorsLastPage }}</span>
+            <div class="flex gap-2">
+              <button type="button" :disabled="errorsPage <= 1" @click="loadErrors(errorsPage - 1)" class="px-2.5 py-1 rounded-lg border border-gray-300 bg-white disabled:opacity-40 cursor-pointer">Précédent</button>
+              <button type="button" :disabled="errorsPage >= errorsLastPage" @click="loadErrors(errorsPage + 1)" class="px-2.5 py-1 rounded-lg border border-gray-300 bg-white disabled:opacity-40 cursor-pointer">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- ONGLET 2 : CONTRÔLES D'INTÉGRITÉ (LECTURE SEULE)                  -->
+      <!-- ================================================================ -->
+      <section v-else-if="activeTab === 'integrity'" class="space-y-4" aria-label="Contrôles d'intégrité des données">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">Contrôles d'intégrité des données</h2>
+            <p class="text-xs font-bold text-[#4F3F7A] mt-0.5">Lecture seule — aucune donnée n'est modifiée</p>
+          </div>
+          <button
+            type="button"
+            :disabled="loadingIntegrity"
+            @click="loadIntegrity"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            <RefreshCw :class="['w-3.5 h-3.5', loadingIntegrity ? 'animate-spin' : '']" />
+            <span>Relancer les contrôles</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 text-gray-600 font-bold border-b border-gray-200">
+                <tr>
+                  <th class="py-3 px-4">Contrôle</th>
+                  <th class="py-3 px-4">Gravité</th>
+                  <th class="py-3 px-4">Statut</th>
+                  <th class="py-3 px-4 text-right">Anomalies</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr
+                  v-for="check in integrityChecks"
+                  :key="check.id"
+                  @click="openIntegritySample(check)"
+                  class="hover:bg-[#ECE8F5]/30 cursor-pointer transition-colors"
+                >
+                  <td class="py-3 px-4">
+                    <p class="font-bold text-gray-900">{{ check.title }}</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">{{ check.description }}</p>
+                  </td>
+                  <td class="py-3 px-4">
+                    <span :class="severityBadgeClass(check.severity)">{{ severityLabel(check.severity) }}</span>
+                  </td>
+                  <td class="py-3 px-4">
+                    <span v-if="check.status === 'not_applicable'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 border border-gray-300">
+                      Non applicable
+                    </span>
+                    <span v-else-if="check.status === 'not_implemented'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 border border-gray-300">
+                      Non implémenté
+                    </span>
+                    <span v-else :class="statusBadgeClass(check.count === 0 ? 'ok' : 'warning')">
+                      {{ check.count === 0 ? 'OK' : 'À vérifier' }}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-right font-mono font-bold text-gray-900">{{ check.count }}</td>
+                  <td class="py-3 px-4 text-right">
+                    <button
+                      type="button"
+                      @click.stop="openIntegritySample(check)"
+                      class="text-[#4F3F7A] hover:underline font-bold cursor-pointer"
+                    >
+                      Voir échantillon
+                    </button>
+                  </td>
+                </tr>
+                <tr v-if="!loadingIntegrity && integrityChecks.length === 0">
+                  <td colspan="5" class="py-6 text-center text-gray-400">Aucun contrôle disponible.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- ONGLET 3 : JOURNAL D'AUDIT                                        -->
+      <!-- ================================================================ -->
+      <section v-else-if="activeTab === 'audit'" class="space-y-4" aria-label="Journal d'audit">
+        <div>
+          <h2 class="text-lg font-bold text-gray-900">Journal d'audit</h2>
+          <p class="text-xs text-gray-500">Activités système et paiements. Les adresses e-mail et numéros de téléphone sont masqués.</p>
+        </div>
+
+        <form @submit.prevent="loadAudit(1)" class="bg-white rounded-2xl border border-gray-200 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Du</label>
+            <input v-model="auditFilters.from" type="date" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Au</label>
+            <input v-model="auditFilters.to" type="date" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Utilisateur (ID)</label>
+            <input v-model="auditFilters.user_id" type="number" min="1" placeholder="ex: 1" class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Action</label>
+            <input v-model="auditFilters.action" type="text" placeholder="created, updated..." class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-600 mb-1">Module</label>
+            <input v-model="auditFilters.module" type="text" placeholder="maintenance, payment..." class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" />
+          </div>
+          <div class="flex items-end gap-2">
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-[#4F3F7A] text-white font-bold hover:bg-[#403264] cursor-pointer">
+              Filtrer
+            </button>
+            <button type="button" @click="resetAuditFilters" class="px-3 py-1.5 rounded-lg border border-gray-300 bg-white font-bold text-gray-700 hover:bg-gray-50 cursor-pointer">
+              Effacer
+            </button>
+          </div>
+        </form>
+
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 text-gray-600 font-bold border-b border-gray-200">
+                <tr>
+                  <th class="py-2.5 px-3">Date</th>
+                  <th class="py-2.5 px-3">Acteur (ID / Rôle)</th>
+                  <th class="py-2.5 px-3">Module</th>
+                  <th class="py-2.5 px-3">Action</th>
+                  <th class="py-2.5 px-3">Description (masquée)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr v-for="entry in auditList" :key="`${entry.source}-${entry.id}`" class="hover:bg-gray-50">
+                  <td class="py-2.5 px-3 font-mono whitespace-nowrap">{{ formatDate(entry.created_at) }}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="font-mono">user #{{ entry.user_id ?? '—' }}</span>
+                    <span class="ml-1.5 px-1.5 py-0.5 rounded bg-gray-100 text-[10px] font-bold">{{ entry.user_role || '—' }}</span>
+                  </td>
+                  <td class="py-2.5 px-3">{{ entry.module }}</td>
+                  <td class="py-2.5 px-3 font-mono">{{ entry.action }}</td>
+                  <td class="py-2.5 px-3">{{ entry.description }}</td>
+                </tr>
+                <tr v-if="!loadingAudit && auditList.length === 0">
+                  <td colspan="5" class="py-6 text-center text-gray-400">Aucune entrée d'audit.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div v-if="auditLastPage > 1" class="px-4 py-2.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs">
+            <span class="text-gray-500">Page {{ auditPage }} / {{ auditLastPage }} ({{ auditTotal }} entrées)</span>
+            <div class="flex gap-2">
+              <button type="button" :disabled="auditPage <= 1" @click="loadAudit(auditPage - 1)" class="px-2.5 py-1 rounded-lg border border-gray-300 bg-white disabled:opacity-40 cursor-pointer">Précédent</button>
+              <button type="button" :disabled="auditPage >= auditLastPage" @click="loadAudit(auditPage + 1)" class="px-2.5 py-1 rounded-lg border border-gray-300 bg-white disabled:opacity-40 cursor-pointer">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- ONGLET 4 : MODE MAINTENANCE                                       -->
+      <!-- ================================================================ -->
+      <section v-else-if="activeTab === 'maintenance'" class="space-y-6" aria-label="Mode maintenance">
+        <div>
+          <h2 class="text-lg font-bold text-gray-900">Mode maintenance</h2>
+          <p class="text-xs text-gray-500">Lorsque la maintenance est active, tous les utilisateurs (sauf developer) reçoivent un écran 503.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-sm font-bold text-gray-900">État actuel du mode maintenance</h3>
+              <p class="text-xs text-gray-500 mt-0.5">
+                {{ maintenanceEnabled ? 'Actif — les utilisateurs non-developer sont actuellement bloqués.' : 'Inactif — la plateforme fonctionne normalement.' }}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              :aria-checked="maintenanceEnabled"
+              @click="onToggleMaintenanceClick"
+              :class="[
+                'relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] focus:ring-offset-2',
+                maintenanceEnabled ? 'bg-red-600' : 'bg-gray-300'
+              ]"
+            >
+              <span
+                :class="[
+                  'pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition',
+                  maintenanceEnabled ? 'translate-x-6' : 'translate-x-0'
+                ]"
+              />
+            </button>
+          </div>
+
+          <div>
+            <label for="maintenance-message" class="block text-xs font-bold text-gray-700 mb-1">
+              Message affiché (max 200 caractères)
+            </label>
+            <textarea
+              id="maintenance-message"
+              v-model="maintenanceMessage"
+              maxlength="200"
+              rows="2"
+              placeholder="Ex : Intervention technique en cours jusqu'à 18h."
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]"
+            />
+            <p class="text-[11px] text-gray-400 text-right mt-1">{{ maintenanceMessage.length }} / 200</p>
+          </div>
+
+          <!-- Aperçu du bandeau -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold text-gray-600">Aperçu du bandeau public :</p>
+            <div class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold flex items-center gap-2">
+              <AlertTriangle class="w-4 h-4 text-amber-600 shrink-0" />
+              <span>{{ maintenanceMessage || 'Maintenance en cours. Merci de réessayer dans quelques instants.' }}</span>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              :disabled="savingMaintenance"
+              @click="saveMaintenanceMessageOnly"
+              class="px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+            >
+              Enregistrer le message
+            </button>
+          </div>
+        </div>
+
+        <!-- Date manuelle de dernière sauvegarde TiDB -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 space-y-3">
+          <h3 class="text-sm font-bold text-gray-900">Dernière sauvegarde TiDB (saisie manuelle)</h3>
+          <form @submit.prevent="saveBackupDate" class="flex flex-wrap items-end gap-3">
+            <div>
+              <label for="backup-date" class="block text-xs font-bold text-gray-700 mb-1">Date de sauvegarde</label>
+              <input
+                id="backup-date"
+                v-model="backupDate"
+                type="date"
+                required
+                class="px-3 py-2 border border-gray-300 rounded-xl text-xs"
+              />
+            </div>
+            <button
+              type="submit"
+              :disabled="savingBackup"
+              class="px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+            >
+              Enregistrer la date
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modale échantillon d'intégrité -->
+    <div
+      v-if="selectedCheck"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Échantillon d'intégrité"
+      @click.self="selectedCheck = null"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-gray-900">{{ selectedCheck.title }}</h3>
+            <p class="text-[11px] text-gray-500">Lecture seule — identifiants non personnels (max 50)</p>
+          </div>
+          <button type="button" @click="selectedCheck = null" aria-label="Fermer" class="p-1 text-gray-400 hover:text-gray-700">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+        <div class="p-5 overflow-y-auto flex-1 text-xs">
+          <div v-if="loadingSample" class="py-8 text-center text-gray-400">Chargement de l'échantillon...</div>
+          <div v-else-if="selectedSample.length === 0" class="py-8 text-center text-gray-400">
+            Aucune anomalie détectée dans l'échantillon.
+          </div>
+          <pre v-else class="bg-gray-50 border border-gray-200 rounded-xl p-4 overflow-x-auto font-mono text-[11px]">{{ JSON.stringify(selectedSample, null, 2) }}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale de confirmation OBLIGATOIRE pour activer la maintenance -->
+    <div
+      v-if="showConfirmMaintenance"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Confirmation d'activation du mode maintenance"
+      @click.self="showConfirmMaintenance = false"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center gap-2 text-red-700">
+          <AlertTriangle class="w-5 h-5 shrink-0" />
+          <h3 class="text-sm font-bold">Activer le mode maintenance ?</h3>
+        </div>
+        <p class="text-xs text-gray-700 leading-relaxed">
+          <strong>Les utilisateurs seront bloqués</strong> (réponse HTTP 503) jusqu'à la désactivation.
+          Seuls les comptes <span class="font-mono font-bold">developer</span> resteront autorisés.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            @click="showConfirmMaintenance = false"
+            class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            :disabled="savingMaintenance"
+            @click="applyMaintenance(true)"
+            class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-xs font-bold text-white cursor-pointer"
+          >
+            Confirmer l'activation
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue';
+import {
+  Activity,
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle2,
+  DatabaseZap,
+  FileText,
+  LogOut,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  X,
+} from 'lucide-vue-next';
+import api from '../utils/api';
+
+type DevTab = 'health' | 'integrity' | 'audit' | 'maintenance';
+
+defineProps<{
+  userName: string;
+}>();
+
+defineEmits<{
+  (e: 'logout'): void;
+}>();
+
+const tabs = [
+  { id: 'health' as DevTab, label: 'Santé', icon: Activity },
+  { id: 'integrity' as DevTab, label: 'Intégrité', icon: DatabaseZap },
+  { id: 'audit' as DevTab, label: 'Journal', icon: FileText },
+  { id: 'maintenance' as DevTab, label: 'Maintenance', icon: Wrench },
+];
+
+const activeTab = ref<DevTab>('health');
+const errorMessage = ref('');
+const successMessage = ref('');
+
+// Santé
+const loadingHealth = ref(false);
+const health = ref<any | null>(null);
+const geminiTesting = ref(false);
+const geminiTestResult = ref<any | null>(null);
+const errorsList = ref<any[]>([]);
+const errorsPage = ref(1);
+const errorsLastPage = ref(1);
+const errorsTotal = ref(0);
+
+// Intégrité
+const loadingIntegrity = ref(false);
+const integrityChecks = ref<any[]>([]);
+const selectedCheck = ref<any | null>(null);
+const selectedSample = ref<any[]>([]);
+const loadingSample = ref(false);
+
+// Journal
+const loadingAudit = ref(false);
+const auditList = ref<any[]>([]);
+const auditPage = ref(1);
+const auditLastPage = ref(1);
+const auditTotal = ref(0);
+const auditFilters = ref({
+  from: '',
+  to: '',
+  user_id: '',
+  action: '',
+  module: '',
+});
+
+// Maintenance
+const maintenanceEnabled = ref(false);
+const maintenanceMessage = ref('');
+const backupDate = ref('');
+const savingMaintenance = ref(false);
+const savingBackup = ref(false);
+const showConfirmMaintenance = ref(false);
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    selectedCheck.value = null;
+    showConfirmMaintenance.value = false;
+  }
+}
+
+function selectTab(tab: DevTab) {
+  activeTab.value = tab;
+  errorMessage.value = '';
+  successMessage.value = '';
+  if (tab === 'health' && !health.value) {
+    loadHealth();
+    loadErrors(1);
+  } else if (tab === 'integrity' && integrityChecks.value.length === 0) {
+    loadIntegrity();
+  } else if (tab === 'audit' && auditList.value.length === 0) {
+    loadAudit(1);
+  } else if (tab === 'maintenance') {
+    loadMaintenance();
+  }
+}
+
+function statusBadgeClass(status: string): string {
+  if (status === 'ok') return 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+  if (status === 'warning') return 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+  return 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200';
+}
+
+function statusLabel(status: string): string {
+  if (status === 'ok') return 'OK';
+  if (status === 'warning') return 'Avertissement';
+  return 'Erreur';
+}
+
+function severityBadgeClass(severity: string): string {
+  if (severity === 'high') return 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200';
+  if (severity === 'medium') return 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+  return 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700 border border-gray-200';
+}
+
+function severityLabel(severity: string): string {
+  if (severity === 'high') return 'Haute';
+  if (severity === 'medium') return 'Moyenne';
+  return 'Faible';
+}
+
+function formatDate(val?: string | null): string {
+  if (!val) return '—';
+  const d = new Date(val);
+  if (Number.isNaN(d.getTime())) return val;
+  return d.toLocaleString('fr-FR');
+}
+
+async function loadHealth() {
+  loadingHealth.value = true;
+  errorMessage.value = '';
+  try {
+    const res = await api.get('/api/dev/health');
+    health.value = res.data;
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger l\'état de santé du système.';
+  } finally {
+    loadingHealth.value = false;
+  }
+}
+
+async function runGeminiTest() {
+  geminiTesting.value = true;
+  geminiTestResult.value = null;
+  errorMessage.value = '';
+  try {
+    const res = await api.post('/api/dev/health/gemini-test');
+    geminiTestResult.value = res.data;
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Échec du test Gemini.';
+  } finally {
+    geminiTesting.value = false;
+  }
+}
+
+async function loadErrors(page = 1) {
+  try {
+    const res = await api.get('/api/dev/errors', { params: { page } });
+    errorsList.value = Array.isArray(res.data?.data) ? res.data.data : [];
+    errorsPage.value = res.data?.current_page ?? 1;
+    errorsLastPage.value = res.data?.last_page ?? 1;
+    errorsTotal.value = res.data?.total ?? 0;
+  } catch {
+    // Non-blocking
+  }
+}
+
+async function loadIntegrity() {
+  loadingIntegrity.value = true;
+  errorMessage.value = '';
+  try {
+    const res = await api.get('/api/dev/integrity');
+    integrityChecks.value = Array.isArray(res.data?.checks) ? res.data.checks : [];
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger les contrôles d\'intégrité.';
+  } finally {
+    loadingIntegrity.value = false;
+  }
+}
+
+async function openIntegritySample(check: any) {
+  selectedCheck.value = check;
+  selectedSample.value = [];
+  loadingSample.value = true;
+  try {
+    const res = await api.get(`/api/dev/integrity/${check.id}`);
+    selectedSample.value = Array.isArray(res.data?.sample) ? res.data.sample : [];
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger l\'échantillon.';
+  } finally {
+    loadingSample.value = false;
+  }
+}
+
+async function loadAudit(page = 1) {
+  loadingAudit.value = true;
+  errorMessage.value = '';
+  try {
+    const params: Record<string, any> = { page };
+    if (auditFilters.value.from) params.from = auditFilters.value.from;
+    if (auditFilters.value.to) params.to = auditFilters.value.to;
+    if (auditFilters.value.user_id) params.user_id = auditFilters.value.user_id;
+    if (auditFilters.value.action) params.action = auditFilters.value.action;
+    if (auditFilters.value.module) params.module = auditFilters.value.module;
+
+    const res = await api.get('/api/dev/audit', { params });
+    auditList.value = Array.isArray(res.data?.data) ? res.data.data : [];
+    auditPage.value = res.data?.current_page ?? 1;
+    auditLastPage.value = res.data?.last_page ?? 1;
+    auditTotal.value = res.data?.total ?? 0;
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger le journal d\'audit.';
+  } finally {
+    loadingAudit.value = false;
+  }
+}
+
+function resetAuditFilters() {
+  auditFilters.value = { from: '', to: '', user_id: '', action: '', module: '' };
+  loadAudit(1);
+}
+
+async function loadMaintenance() {
+  errorMessage.value = '';
+  try {
+    const res = await api.get('/api/dev/maintenance');
+    maintenanceEnabled.value = Boolean(res.data?.maintenance?.enabled);
+    maintenanceMessage.value = res.data?.maintenance?.message || '';
+    backupDate.value = res.data?.last_backup_at || '';
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger l\'état de maintenance.';
+  }
+}
+
+function onToggleMaintenanceClick() {
+  if (!maintenanceEnabled.value) {
+    // Activation requires mandatory confirmation modal
+    showConfirmMaintenance.value = true;
+  } else {
+    applyMaintenance(false);
+  }
+}
+
+async function applyMaintenance(enabled: boolean) {
+  savingMaintenance.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const res = await api.put('/api/dev/maintenance', {
+      enabled,
+      message: maintenanceMessage.value || null,
+    });
+    maintenanceEnabled.value = Boolean(res.data?.maintenance?.enabled);
+    successMessage.value = res.data?.message || (enabled ? 'Mode maintenance activé.' : 'Mode maintenance désactivé.');
+    showConfirmMaintenance.value = false;
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de modifier le mode maintenance.';
+  } finally {
+    savingMaintenance.value = false;
+  }
+}
+
+async function saveMaintenanceMessageOnly() {
+  await applyMaintenance(maintenanceEnabled.value);
+}
+
+async function saveBackupDate() {
+  if (!backupDate.value) return;
+  savingBackup.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const res = await api.put('/api/dev/backup-date', { date: backupDate.value });
+    successMessage.value = res.data?.message || 'Date de sauvegarde enregistrée.';
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible d\'enregistrer la date de sauvegarde.';
+  } finally {
+    savingBackup.value = false;
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
+  loadHealth();
+  loadErrors(1);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown);
+});
+</script>
