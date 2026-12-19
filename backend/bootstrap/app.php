@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prependToGroup('api', \App\Http\Middleware\CheckDeveloperSessionTimeout::class);
         $middleware->appendToGroup('api', \App\Http\Middleware\CheckMaintenance::class);
 
         $middleware->alias([

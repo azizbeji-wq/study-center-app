@@ -206,7 +206,7 @@ Route::middleware('auth:sanctum')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::prefix('dev')
-    ->middleware(['dev.ip', 'auth:sanctum', 'role:developer', 'dev.session', 'throttle:30,1'])
+    ->middleware(['dev.ip', 'dev.session', 'auth:sanctum', 'role:developer', 'throttle:30,1'])
     ->group(function () {
         Route::get('/health', [DevHealthController::class, 'health']);
         Route::post('/health/gemini-test', [DevHealthController::class, 'testGemini']);
