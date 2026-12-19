@@ -115,3 +115,30 @@ Aucune valeur secrète ne doit jamais être écrite dans Git.
    - `GET /up` répond `200`.
    - Les logs Render (`stderr`) ne contiennent pas d'erreurs critiques.
    - Vérification rapide des accès selon les 3 rôles (directeur, secrétaire, enseignant).
+
+---
+
+## 8. Créer le premier directeur et nettoyer les comptes de démo
+
+Avant toute intervention sur la base de production :
+- **Déclencher un instantané (snapshot) TiDB Cloud.**
+- Ne jamais écrire de mot de passe dans Git, dans un script versionné, ni dans un historique de terminal partagé.
+
+### Dans le Shell Render (`study-center-api`)
+1. Créer le compte Directeur avec une vraie adresse e-mail :
+   ```bash
+   php artisan account:create director
+   ```
+   *(Au besoin : `php artisan account:create secretary` ou `php artisan account:create teacher`. Le rôle `developer` reste géré par `php artisan dev:create-account`.)*
+2. Vérifier en **simulation** les comptes de démonstration (`@studycenter.com`) :
+   ```bash
+   php artisan account:deactivate-demo
+   ```
+3. Désactiver les comptes de démonstration et révoquer leurs jetons (sans supprimer aucune ligne) :
+   ```bash
+   php artisan account:deactivate-demo --apply
+   ```
+
+### En local avec des variables d'environnement temporaires
+Si vous ne disposez pas du shell Render, vous pouvez définir temporairement `DB_*` uniquement pour la session courante (ne jamais modifier `.env` ni commiter ces valeurs), exécuter les commandes ci-dessus, puis fermer le terminal immédiatement pour effacer les variables et l'historique.
+
