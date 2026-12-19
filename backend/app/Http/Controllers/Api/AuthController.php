@@ -124,12 +124,6 @@ class AuthController extends Controller
             $user->forceFill(['email_verified_at' => now()])->save();
         }
 
-        $tokenTtlMinutes = $user->role === 'developer'
-            ? (int) config('dev.session_timeout_minutes', 30)
-            : 120;
-
-        $token = $user->createToken('auth_token', ['*'], now()->addMinutes($tokenTtlMinutes))->plainTextToken;
-
         $roleLabel = match ($user->role) {
             'director' => 'Directeur',
             'teacher' => 'Enseignant',
@@ -142,9 +136,24 @@ class AuthController extends Controller
             'account',
             'login',
             "Connexion vérifiée par e-mail de {$user->name} ({$roleLabel})",
-            ['email' => $user->email],
+            ['email' => self::maskEmail((string) $user->email)],
             $request->ip()
         );
+
+        return self::issueSanctumSessionResponse($user);
+    }
+
+    /**
+     * Crée un jeton Sanctum avec la durée et le format de réponse communs
+     * (réutilisé par verifyCode et par la connexion sociale).
+     */
+    public static function issueSanctumSessionResponse(User $user): JsonResponse
+    {
+        $tokenTtlMinutes = $user->role === 'developer'
+            ? (int) config('dev.session_timeout_minutes', 30)
+            : 120;
+
+        $token = $user->createToken('auth_token', ['*'], now()->addMinutes($tokenTtlMinutes))->plainTextToken;
 
         return response()->json([
             'status' => 'success',
@@ -246,13 +255,13 @@ class AuthController extends Controller
             'status' => 'verification_required',
             'requires_verification' => true,
             'challenge_token' => $challengeToken,
-            'masked_email' => $this->maskEmail($user->email),
+            'masked_email' => self::maskEmail($user->email),
             'expires_in_seconds' => self::OTP_TTL_MINUTES * 60,
             'message' => 'Un code de vérification à 6 chiffres a été envoyé à votre adresse e-mail.',
         ]);
     }
 
-    private function maskEmail(string $email): string
+    public static function maskEmail(string $email): string
     {
         $parts = explode('@', $email, 2);
         if (count($parts) !== 2) {

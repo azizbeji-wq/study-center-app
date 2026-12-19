@@ -73,6 +73,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Comptes sociaux liés (Google, Facebook).
+     */
+    public function socialAccounts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(SocialAccount::class);
+    }
+
+    /**
      * Clés de toutes les permissions disponibles dans le système
      */
     public static function allPermissionKeys(): array
