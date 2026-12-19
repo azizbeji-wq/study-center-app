@@ -18,6 +18,9 @@ class CheckMaintenance
         'api/login/verify',
         'api/login/resend',
         'api/logout',
+        'api/auth/providers',
+        'api/auth/google',
+        'api/auth/facebook',
     ];
 
     public function handle(Request $request, Closure $next): Response

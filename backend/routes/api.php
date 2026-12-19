@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\TeacherController;
 use App\Http\Controllers\Api\StudentController;
@@ -46,6 +47,11 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::post('/login/verify', [AuthController::class, 'verifyCode'])->middleware('throttle:10,1');
 Route::post('/login/resend', [AuthController::class, 'resendCode'])->middleware('throttle:5,1');
 
+// Connexion sociale (Google & Facebook) — aucun compte créé automatiquement
+Route::get('/auth/providers', [SocialAuthController::class, 'providers'])->middleware('throttle:60,1');
+Route::post('/auth/google', [SocialAuthController::class, 'google'])->middleware('throttle:10,1');
+Route::post('/auth/facebook', [SocialAuthController::class, 'facebook'])->middleware('throttle:10,1');
+
 /*
 |--------------------------------------------------------------------------
 | DIRECTEUR + SECRETAIRE (connexion obligatoire)
@@ -54,6 +60,11 @@ Route::post('/login/resend', [AuthController::class, 'resendCode'])->middleware(
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    // Liaison / déliaison de comptes sociaux (Google / Facebook)
+    Route::get('/auth/links', [SocialAuthController::class, 'links']);
+    Route::post('/auth/link/{provider}', [SocialAuthController::class, 'link'])->middleware('throttle:10,1');
+    Route::delete('/auth/link/{provider}', [SocialAuthController::class, 'unlink']);
 
     // Toutes les routes métier sont interdites au rôle 'developer' (aucun héritage de permissions)
     Route::middleware('role:director,secretary,teacher')->group(function () {
