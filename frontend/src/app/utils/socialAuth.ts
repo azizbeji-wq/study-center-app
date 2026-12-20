@@ -152,7 +152,7 @@ export async function requestFacebookAccessToken(appId: string): Promise<string>
           reject(new Error('Connexion Facebook annulée.'));
         }
       },
-      { scope: 'email,public_profile' }
+      { scope: 'public_profile' }
     );
   });
 }
