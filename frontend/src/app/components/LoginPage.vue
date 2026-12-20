@@ -106,6 +106,16 @@
           <LogIn v-else class="w-4 h-4" />
           <span>{{ loading ? 'Vérification...' : 'Se connecter' }}</span>
         </button>
+
+        <!-- Connexion WhatsApp -->
+        <button
+          type="button"
+          @click="showWhatsappModal = true"
+          class="w-full min-h-[44px] py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+        >
+          <MessageCircle class="w-4 h-4" />
+          <span>Se connecter avec WhatsApp</span>
+        </button>
       </form>
       </div>
 
@@ -174,6 +184,12 @@
       </form>
 
       <!-- Badge de Sécurité & Lien Guide d'Utilisation -->
+      <WhatsappLoginModal
+        :is-open="showWhatsappModal"
+        @close="showWhatsappModal = false"
+        @authenticated="handleWhatsappAuthenticated"
+      />
+
       <div class="space-y-2 pt-1 text-center">
         <p class="text-[11px] text-gray-500">
           Pas de compte ? Demandez un accès à la direction du centre.
@@ -201,11 +217,12 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue';
 import {
   Mail, Lock, Eye, EyeOff, LogIn, AlertCircle, ShieldCheck,
-  Clock, BookOpen, MailCheck, ArrowLeft, RotateCw
+  Clock, BookOpen, MailCheck, ArrowLeft, RotateCw, MessageCircle
 } from 'lucide-vue-next';
 import api from '../utils/api';
 import { setSession, consumeNotice } from '../utils/session';
 import SocialLoginButtons from './SocialLoginButtons.vue';
+import WhatsappLoginModal from './WhatsappLoginModal.vue';
 import {
   DEFAULT_SOCIAL_PROVIDERS,
   requestFacebookAccessToken,
@@ -240,6 +257,12 @@ const activeNotice = ref('');
 const socialProviders = ref<SocialProvidersConfig>({ ...DEFAULT_SOCIAL_PROVIDERS });
 const socialLoading = ref<'google' | 'facebook' | null>(null);
 const socialError = ref('');
+const showWhatsappModal = ref(false);
+
+function handleWhatsappAuthenticated(payload: any) {
+  showWhatsappModal.value = false;
+  completeAuthentication(payload);
+}
 
 onMounted(() => {
   activeNotice.value = props.sessionNotice || consumeNotice() || '';
