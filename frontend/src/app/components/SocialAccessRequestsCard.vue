@@ -1,16 +1,18 @@
 <template>
-  <div v-if="requests.length > 0" class="mb-6 bg-white rounded-2xl border border-amber-200 shadow-xs overflow-hidden">
-    <div class="px-5 py-3.5 bg-amber-50/70 border-b border-amber-200/80 flex items-center justify-between gap-2">
+  <div v-if="requests.length > 0" class="mb-6 bg-white rounded-2xl border border-blue-200 shadow-xs overflow-hidden">
+    <div class="px-5 py-3.5 bg-[#EEF4FF] border-b border-blue-200/80 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-          <MessageCircle class="w-4 h-4" />
+        <div class="w-8 h-8 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.026 4.388 11.02 10.125 11.927v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.49 0-1.955.93-1.955 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.099 24 12.073z" />
+          </svg>
         </div>
         <div>
-          <h3 class="text-sm font-bold text-gray-900">Demandes d'accès WhatsApp</h3>
+          <h3 class="text-sm font-bold text-gray-900">Demandes d'accès Facebook</h3>
           <p class="text-[11px] text-gray-600">Nouveaux comptes en attente de validation</p>
         </div>
       </div>
-      <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-amber-500 text-white text-xs font-black">
+      <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-[#1877F2] text-white text-xs font-black">
         {{ requests.length }}
       </span>
     </div>
@@ -24,7 +26,7 @@
         <thead>
           <tr class="bg-gray-50 border-b border-gray-200 text-gray-600">
             <th class="px-4 py-2.5 font-bold">Nom</th>
-            <th class="px-4 py-2.5 font-bold">Téléphone</th>
+            <th class="px-4 py-2.5 font-bold">Email / Téléphone</th>
             <th class="px-4 py-2.5 font-bold">Rôle demandé</th>
             <th class="px-4 py-2.5 font-bold">Date</th>
             <th class="px-4 py-2.5 font-bold text-right">Actions</th>
@@ -33,7 +35,10 @@
         <tbody class="divide-y divide-gray-100">
           <tr v-for="req in requests" :key="req.id" class="hover:bg-gray-50/60">
             <td class="px-4 py-3 font-bold text-gray-900">{{ req.full_name }}</td>
-            <td class="px-4 py-3 font-mono text-gray-700">{{ req.phone }}</td>
+            <td class="px-4 py-3 text-gray-700">
+              <div>{{ req.email || '—' }}</div>
+              <div v-if="req.phone" class="text-[11px] text-gray-500 font-mono">{{ req.phone }}</div>
+            </td>
             <td class="px-4 py-3">
               <select
                 v-model="selectedRoles[req.id]"
@@ -73,19 +78,19 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { MessageCircle } from 'lucide-vue-next';
 import api from '../utils/api';
 
-interface AccessRequestItem {
+interface SocialRequestItem {
   id: number;
   full_name: string;
-  phone: string;
+  email?: string | null;
+  phone?: string | null;
   requested_role: 'teacher' | 'secretary';
   status: string;
   created_at?: string;
 }
 
-const requests = ref<AccessRequestItem[]>([]);
+const requests = ref<SocialRequestItem[]>([]);
 const selectedRoles = ref<Record<number, 'teacher' | 'secretary'>>({});
 const busyId = ref<number | null>(null);
 const errorMessage = ref('');
@@ -99,8 +104,8 @@ function formatDate(val?: string): string {
 
 async function loadRequests() {
   try {
-    const res = await api.get('/api/whatsapp-access-requests', { params: { status: 'pending' } });
-    const list: AccessRequestItem[] = Array.isArray(res.data?.data) ? res.data.data : [];
+    const res = await api.get('/api/social-access-requests', { params: { status: 'pending' } });
+    const list: SocialRequestItem[] = Array.isArray(res.data?.data) ? res.data.data : [];
     requests.value = list;
     const rolesMap: Record<number, 'teacher' | 'secretary'> = {};
     for (const item of list) {
@@ -112,11 +117,11 @@ async function loadRequests() {
   }
 }
 
-async function approveRequest(req: AccessRequestItem) {
+async function approveRequest(req: SocialRequestItem) {
   busyId.value = req.id;
   errorMessage.value = '';
   try {
-    await api.post(`/api/whatsapp-access-requests/${req.id}/approve`, {
+    await api.post(`/api/social-access-requests/${req.id}/approve`, {
       requested_role: selectedRoles.value[req.id] || req.requested_role,
     });
     await loadRequests();
@@ -127,11 +132,11 @@ async function approveRequest(req: AccessRequestItem) {
   }
 }
 
-async function rejectRequest(req: AccessRequestItem) {
+async function rejectRequest(req: SocialRequestItem) {
   busyId.value = req.id;
   errorMessage.value = '';
   try {
-    await api.post(`/api/whatsapp-access-requests/${req.id}/reject`);
+    await api.post(`/api/social-access-requests/${req.id}/reject`);
     await loadRequests();
   } catch (err: any) {
     errorMessage.value = err.response?.data?.message || 'Impossible de refuser la demande.';

@@ -4,12 +4,16 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
+use App\Models\Center;
+use App\Models\SocialAccessRequest;
 use App\Models\SocialAccount;
 use App\Models\User;
 use App\Services\SocialAuth\SocialIdentityVerifier;
 use App\Services\SocialAuth\SocialVerificationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 class SocialAuthController extends Controller
 {
@@ -167,23 +171,57 @@ class SocialAuthController extends Controller
             ->where('provider_user_id', $identity->providerUserId)
             ->first();
 
-        if (! $link || ! $link->user) {
-            ActivityLog::record(
-                'Connexion Facebook',
-                'account',
-                'social_login_refused',
-                'Connexion Facebook refusée : compte non lié.',
-                ['provider' => 'facebook', 'email' => $maskedEmail, 'reason' => 'not_linked'],
-                $request->ip()
-            );
+        $user = $link?->user;
 
-            return response()->json(['message' => self::FACEBOOK_NOT_LINKED_MESSAGE], 403);
+        // If no direct link yet, match an existing user by email if provided
+        if (! $user && $identity->email) {
+            $user = User::where('email', $identity->email)->first()
+                ?? User::whereRaw('LOWER(email) = ?', [strtolower($identity->email)])->first();
         }
 
-        $user = $link->user;
+        // Unknown Facebook user -> return needs_registration with temporary signup_token (10 min)
+        if (! $user) {
+            $signupToken = Str::random(64);
+            Cache::put("social_signup:{$signupToken}", [
+                'provider' => 'facebook',
+                'provider_user_id' => $identity->providerUserId,
+                'name' => $identity->name ?? '',
+                'email' => $identity->email,
+            ], now()->addMinutes(10));
+
+            $centers = Center::query()
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name', 'city']);
+
+            $hasPending = SocialAccessRequest::withoutGlobalScope('center')
+                ->where('provider', 'facebook')
+                ->where('provider_user_id', $identity->providerUserId)
+                ->where('status', 'pending')
+                ->exists();
+
+            return response()->json([
+                'status' => 'needs_registration',
+                'provider' => 'facebook',
+                'signup_token' => $signupToken,
+                'has_pending_request' => $hasPending,
+                'profile' => [
+                    'name' => $identity->name ?? '',
+                    'email' => $identity->email,
+                ],
+                'centers' => $centers,
+            ]);
+        }
 
         if ($denied = $this->guardUserAllowedForSocialLogin($user, 'facebook', $maskedEmail, $request)) {
             return $denied;
+        }
+
+        if (! $link) {
+            SocialAccount::updateOrCreate(
+                ['user_id' => $user->id, 'provider' => 'facebook'],
+                ['provider_user_id' => $identity->providerUserId, 'email' => $identity->email]
+            );
         }
 
         ActivityLog::record(
@@ -196,6 +234,84 @@ class SocialAuthController extends Controller
         );
 
         return AuthController::issueSanctumSessionResponse($user);
+    }
+
+    /**
+     * POST /api/auth/social/request-access (public, throttle:10,1)
+     */
+    public function requestAccess(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'signup_token' => 'required|string|max:128',
+            'center_id' => 'required|integer|exists:centers,id',
+            'requested_role' => 'required|in:teacher,secretary',
+            'full_name' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:40',
+        ], [
+            'signup_token.required' => 'Jeton d\'inscription manquant.',
+            'center_id.required' => 'Veuillez sélectionner un centre.',
+            'center_id.exists' => 'Le centre sélectionné est introuvable.',
+            'requested_role.required' => 'Veuillez choisir un rôle.',
+            'requested_role.in' => 'Le rôle demandé doit être enseignant ou secrétaire.',
+        ]);
+
+        $cacheKey = "social_signup:{$validated['signup_token']}";
+        $payload = Cache::get($cacheKey);
+
+        if (! is_array($payload) || empty($payload['provider_user_id'])) {
+            return response()->json([
+                'message' => 'La session d\'inscription a expiré. Veuillez cliquer à nouveau sur Continuer avec Facebook.',
+            ], 422);
+        }
+
+        $center = Center::where('id', $validated['center_id'])
+            ->where('is_active', true)
+            ->first();
+
+        if (! $center) {
+            return response()->json([
+                'message' => 'Ce centre est actuellement suspendu ou indisponible.',
+            ], 422);
+        }
+
+        $existingPending = SocialAccessRequest::withoutGlobalScope('center')
+            ->where('provider', $payload['provider'])
+            ->where('provider_user_id', $payload['provider_user_id'])
+            ->where('center_id', $center->id)
+            ->where('status', 'pending')
+            ->exists();
+
+        if ($existingPending) {
+            return response()->json([
+                'message' => 'Une demande d\'accès est déjà en attente pour ce compte dans ce centre.',
+            ], 422);
+        }
+
+        $fullName = trim((string) ($validated['full_name'] ?? $payload['name'] ?? ''));
+        if ($fullName === '') {
+            return response()->json([
+                'message' => 'Le nom complet est obligatoire.',
+            ], 422);
+        }
+
+        $accessRequest = SocialAccessRequest::withoutGlobalScope('center')->create([
+            'center_id' => $center->id,
+            'provider' => $payload['provider'],
+            'provider_user_id' => $payload['provider_user_id'],
+            'email' => $payload['email'] ?? null,
+            'full_name' => $fullName,
+            'phone' => $validated['phone'] ?? null,
+            'requested_role' => $validated['requested_role'],
+            'status' => 'pending',
+        ]);
+
+        Cache::forget($cacheKey);
+
+        return response()->json([
+            'message' => 'Demande envoyée avec succès. Elle est en attente de validation par le directeur du centre.',
+            'status' => 'pending',
+            'request' => $accessRequest,
+        ], 201);
     }
 
     /**

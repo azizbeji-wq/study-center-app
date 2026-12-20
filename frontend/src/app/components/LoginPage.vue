@@ -106,16 +106,6 @@
           <LogIn v-else class="w-4 h-4" />
           <span>{{ loading ? 'Vérification...' : 'Se connecter' }}</span>
         </button>
-
-        <!-- Connexion WhatsApp -->
-        <button
-          type="button"
-          @click="showWhatsappModal = true"
-          class="w-full min-h-[44px] py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-emerald-600 focus:outline-none"
-        >
-          <MessageCircle class="w-4 h-4" />
-          <span>Se connecter avec WhatsApp</span>
-        </button>
       </form>
       </div>
 
@@ -184,10 +174,14 @@
       </form>
 
       <!-- Badge de Sécurité & Lien Guide d'Utilisation -->
-      <WhatsappLoginModal
-        :is-open="showWhatsappModal"
-        @close="showWhatsappModal = false"
-        @authenticated="handleWhatsappAuthenticated"
+      <SocialSignupModal
+        :is-open="showSocialSignupModal"
+        :signup-token="socialSignupData.signupToken"
+        :profile-name="socialSignupData.profileName"
+        :profile-email="socialSignupData.profileEmail"
+        :centers="socialSignupData.centers"
+        :has-pending-request="socialSignupData.hasPendingRequest"
+        @close="showSocialSignupModal = false"
       />
 
       <div class="space-y-2 pt-1 text-center">
@@ -217,12 +211,12 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue';
 import {
   Mail, Lock, Eye, EyeOff, LogIn, AlertCircle, ShieldCheck,
-  Clock, BookOpen, MailCheck, ArrowLeft, RotateCw, MessageCircle
+  Clock, BookOpen, MailCheck, ArrowLeft, RotateCw
 } from 'lucide-vue-next';
 import api from '../utils/api';
 import { setSession, consumeNotice } from '../utils/session';
 import SocialLoginButtons from './SocialLoginButtons.vue';
-import WhatsappLoginModal from './WhatsappLoginModal.vue';
+import SocialSignupModal from './SocialSignupModal.vue';
 import {
   DEFAULT_SOCIAL_PROVIDERS,
   requestFacebookAccessToken,
@@ -257,12 +251,20 @@ const activeNotice = ref('');
 const socialProviders = ref<SocialProvidersConfig>({ ...DEFAULT_SOCIAL_PROVIDERS });
 const socialLoading = ref<'google' | 'facebook' | null>(null);
 const socialError = ref('');
-const showWhatsappModal = ref(false);
-
-function handleWhatsappAuthenticated(payload: any) {
-  showWhatsappModal.value = false;
-  completeAuthentication(payload);
-}
+const showSocialSignupModal = ref(false);
+const socialSignupData = ref<{
+  signupToken: string;
+  profileName: string;
+  profileEmail: string | null;
+  centers: Array<{ id: number; name: string; city?: string | null }>;
+  hasPendingRequest: boolean;
+}>({
+  signupToken: '',
+  profileName: '',
+  profileEmail: null,
+  centers: [],
+  hasPendingRequest: false,
+});
 
 onMounted(() => {
   activeNotice.value = props.sessionNotice || consumeNotice() || '';
@@ -323,7 +325,16 @@ async function handleFacebookLogin() {
   try {
     const access_token = await requestFacebookAccessToken(appId);
     const res = await api.post('/api/auth/facebook', { access_token });
-    if (res.data?.token && res.data?.user) {
+    if (res.data?.status === 'needs_registration' && res.data?.signup_token) {
+      socialSignupData.value = {
+        signupToken: res.data.signup_token,
+        profileName: res.data.profile?.name || '',
+        profileEmail: res.data.profile?.email || null,
+        centers: Array.isArray(res.data.centers) ? res.data.centers : [],
+        hasPendingRequest: Boolean(res.data.has_pending_request),
+      };
+      showSocialSignupModal.value = true;
+    } else if (res.data?.token && res.data?.user) {
       completeAuthentication(res.data);
     } else {
       socialError.value = 'Réponse serveur inattendue.';
