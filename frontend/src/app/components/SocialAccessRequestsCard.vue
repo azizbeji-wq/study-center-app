@@ -8,8 +8,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-sm font-bold text-gray-900">Demandes d'accès Facebook</h3>
-          <p class="text-[11px] text-gray-600">Nouveaux comptes en attente de validation</p>
+          <h3 class="text-sm font-bold text-gray-900">Demandes d'accès sociales</h3>
+          <p class="text-[11px] text-gray-600">Nouveaux comptes Google / Facebook en attente de validation</p>
         </div>
       </div>
       <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-[#1877F2] text-white text-xs font-black">
@@ -26,6 +26,7 @@
         <thead>
           <tr class="bg-gray-50 border-b border-gray-200 text-gray-600">
             <th class="px-4 py-2.5 font-bold">Nom</th>
+            <th class="px-4 py-2.5 font-bold">Fournisseur</th>
             <th class="px-4 py-2.5 font-bold">Email / Téléphone</th>
             <th class="px-4 py-2.5 font-bold">Rôle demandé</th>
             <th class="px-4 py-2.5 font-bold">Date</th>
@@ -35,6 +36,15 @@
         <tbody class="divide-y divide-gray-100">
           <tr v-for="req in requests" :key="req.id" class="hover:bg-gray-50/60">
             <td class="px-4 py-3 font-bold text-gray-900">{{ req.full_name }}</td>
+            <td class="px-4 py-3">
+              <span
+                :class="req.provider === 'google'
+                  ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-800 border border-gray-300'
+                  : 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#1877F2] border border-blue-200'"
+              >
+                {{ req.provider === 'google' ? 'Google' : 'Facebook' }}
+              </span>
+            </td>
             <td class="px-4 py-3 text-gray-700">
               <div>{{ req.email || '—' }}</div>
               <div v-if="req.phone" class="text-[11px] text-gray-500 font-mono">{{ req.phone }}</div>
@@ -82,6 +92,7 @@ import api from '../utils/api';
 
 interface SocialRequestItem {
   id: number;
+  provider?: string;
   full_name: string;
   email?: string | null;
   phone?: string | null;

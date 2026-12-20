@@ -157,4 +157,112 @@ class SocialAccessRequestTest extends TestCase
                 'message' => 'Centre suspendu. Veuillez contacter le support technique.',
             ]);
     }
+
+    public function test_google_unknown_user_can_request_access_be_approved_and_login_directly(): void
+    {
+        $centerA = $this->makeCenter('Centre Alpha', 'centre-alpha', true);
+        $centerB = $this->makeCenter('Centre Beta', 'centre-beta', true);
+
+        $directorA = User::create([
+            'center_id' => $centerA->id,
+            'name' => 'Dir Alpha',
+            'email' => 'dir.alpha@gmail.com',
+            'password' => Hash::make('StrongPass!234'),
+            'role' => 'director',
+            'is_active' => true,
+        ]);
+
+        $directorB = User::create([
+            'center_id' => $centerB->id,
+            'name' => 'Dir Beta',
+            'email' => 'dir.beta@gmail.com',
+            'password' => Hash::make('StrongPass!234'),
+            'role' => 'director',
+            'is_active' => true,
+        ]);
+
+        $googleIdentity = new SocialIdentity(
+            provider: 'google',
+            providerUserId: 'google-987654',
+            email: 'youssef.google@gmail.com',
+            emailVerified: true,
+            name: 'Youssef Trabelsi'
+        );
+
+        $this->app->instance('social.verifier.google', new class($googleIdentity) implements SocialIdentityVerifier {
+            public function __construct(private SocialIdentity $identity) {}
+
+            public function verify(string $token): SocialIdentity
+            {
+                return $this->identity;
+            }
+        });
+
+        // 1. Unknown verified Google user -> needs_registration + signup_token + active centers
+        $res = $this->postJson('/api/auth/google', [
+            'credential' => 'fake-google-jwt',
+        ])->assertOk()
+            ->assertJsonPath('status', 'needs_registration')
+            ->assertJsonPath('provider', 'google')
+            ->assertJsonPath('profile.name', 'Youssef Trabelsi')
+            ->assertJsonPath('profile.email', 'youssef.google@gmail.com');
+
+        $signupToken = $res->json('signup_token');
+        $this->assertNotEmpty($signupToken);
+
+        // 2. Submit Google access request
+        $reqRes = $this->postJson('/api/auth/social/request-access', [
+            'signup_token' => $signupToken,
+            'center_id' => $centerA->id,
+            'requested_role' => 'teacher',
+            'phone' => '+216 55 444 333',
+        ])->assertStatus(201);
+
+        $requestId = $reqRes->json('request.id');
+
+        // 3. Anti-spam duplicate pending -> 422
+        $res2 = $this->postJson('/api/auth/google', [
+            'credential' => 'fake-google-jwt',
+        ])->assertOk()
+            ->assertJsonPath('status', 'needs_registration')
+            ->assertJsonPath('has_pending_request', true);
+
+        $this->postJson('/api/auth/social/request-access', [
+            'signup_token' => $res2->json('signup_token'),
+            'center_id' => $centerA->id,
+            'requested_role' => 'secretary',
+        ])->assertStatus(422);
+
+        // 4. Isolation: Director B cannot see or approve Center A's request
+        Sanctum::actingAs($directorB);
+        $this->getJson('/api/social-access-requests?status=pending')
+            ->assertOk()
+            ->assertJsonCount(0, 'data');
+        $this->postJson("/api/social-access-requests/{$requestId}/approve")
+            ->assertStatus(404);
+
+        // 5. Director A approves -> creates User + social_accounts link (provider=google)
+        Sanctum::actingAs($directorA);
+        $this->postJson("/api/social-access-requests/{$requestId}/approve", [
+            'requested_role' => 'teacher',
+        ])
+            ->assertOk()
+            ->assertJsonPath('user.role', 'teacher')
+            ->assertJsonPath('user.center_id', $centerA->id);
+
+        $this->assertDatabaseHas('social_accounts', [
+            'provider' => 'google',
+            'provider_user_id' => 'google-987654',
+        ]);
+
+        // 6. Direct Google login now succeeds
+        $loginRes = $this->postJson('/api/auth/google', [
+            'credential' => 'fake-google-jwt',
+        ])->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('user.email', 'youssef.google@gmail.com')
+            ->assertJsonPath('center.name', 'Centre Alpha');
+
+        $this->assertNotEmpty($loginRes->json('token'));
+    }
 }

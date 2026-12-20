@@ -176,6 +176,7 @@
       <!-- Badge de Sécurité & Lien Guide d'Utilisation -->
       <SocialSignupModal
         :is-open="showSocialSignupModal"
+        :provider="socialSignupData.provider"
         :signup-token="socialSignupData.signupToken"
         :profile-name="socialSignupData.profileName"
         :profile-email="socialSignupData.profileEmail"
@@ -253,12 +254,14 @@ const socialLoading = ref<'google' | 'facebook' | null>(null);
 const socialError = ref('');
 const showSocialSignupModal = ref(false);
 const socialSignupData = ref<{
+  provider: 'google' | 'facebook';
   signupToken: string;
   profileName: string;
   profileEmail: string | null;
   centers: Array<{ id: number; name: string; city?: string | null }>;
   hasPendingRequest: boolean;
 }>({
+  provider: 'google',
   signupToken: '',
   profileName: '',
   profileEmail: null,
@@ -268,17 +271,26 @@ const socialSignupData = ref<{
 
 onMounted(() => {
   activeNotice.value = props.sessionNotice || consumeNotice() || '';
+  const envGoogleClientId = String((import.meta as any).env?.VITE_GOOGLE_CLIENT_ID || '').trim();
+  if (envGoogleClientId) {
+    socialProviders.value.google = {
+      enabled: true,
+      client_id: envGoogleClientId,
+    };
+  }
   loadSocialProviders();
 });
 
 async function loadSocialProviders() {
+  const envGoogleClientId = String((import.meta as any).env?.VITE_GOOGLE_CLIENT_ID || '').trim();
   try {
     const res = await api.get('/api/auth/providers');
     if (res.data?.google && res.data?.facebook) {
+      const googleClientId = res.data.google.client_id || envGoogleClientId || null;
       socialProviders.value = {
         google: {
-          enabled: Boolean(res.data.google.enabled && res.data.google.client_id),
-          client_id: res.data.google.client_id || null,
+          enabled: Boolean((res.data.google.enabled && res.data.google.client_id) || envGoogleClientId),
+          client_id: googleClientId,
         },
         facebook: {
           enabled: Boolean(res.data.facebook.enabled && res.data.facebook.app_id),
@@ -302,7 +314,17 @@ async function handleGoogleLogin() {
   try {
     const credential = await requestGoogleCredential(clientId);
     const res = await api.post('/api/auth/google', { credential });
-    if (res.data?.token && res.data?.user) {
+    if (res.data?.status === 'needs_registration' && res.data?.signup_token) {
+      socialSignupData.value = {
+        provider: 'google',
+        signupToken: res.data.signup_token,
+        profileName: res.data.profile?.name || '',
+        profileEmail: res.data.profile?.email || null,
+        centers: Array.isArray(res.data.centers) ? res.data.centers : [],
+        hasPendingRequest: Boolean(res.data.has_pending_request),
+      };
+      showSocialSignupModal.value = true;
+    } else if (res.data?.token && res.data?.user) {
       completeAuthentication(res.data);
     } else {
       socialError.value = 'Réponse serveur inattendue.';
@@ -327,6 +349,7 @@ async function handleFacebookLogin() {
     const res = await api.post('/api/auth/facebook', { access_token });
     if (res.data?.status === 'needs_registration' && res.data?.signup_token) {
       socialSignupData.value = {
+        provider: 'facebook',
         signupToken: res.data.signup_token,
         profileName: res.data.profile?.name || '',
         profileEmail: res.data.profile?.email || null,

@@ -91,14 +91,13 @@ class SocialAuthApiTest extends TestCase
         ));
 
         $this->postJson('/api/auth/google', ['credential' => 'fake-jwt'])
-            ->assertStatus(403)
-            ->assertJson([
-                'message' => 'Aucun compte autorisé pour cette adresse. Contactez la direction du centre.',
-            ]);
+            ->assertOk()
+            ->assertJsonPath('status', 'needs_registration')
+            ->assertJsonPath('provider', 'google')
+            ->assertJsonPath('profile.email', 'stranger@gmail.com');
 
         $this->assertDatabaseMissing('users', ['email' => 'stranger@gmail.com']);
         $this->assertDatabaseMissing('social_accounts', ['provider_user_id' => 'google-unknown-999']);
-        $this->assertDatabaseHas('activity_logs', ['action' => 'social_login_refused']);
     }
 
     public function test_google_unverified_email_returns_403(): void
