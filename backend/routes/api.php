@@ -1,10 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\SocialAccessRequestController;
 use App\Http\Controllers\Api\SocialAuthController;
-use App\Http\Controllers\Api\WhatsappAccessRequestController;
-use App\Http\Controllers\Api\WhatsappAuthController;
-use App\Http\Controllers\Api\WhatsappWebhookController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\TeacherController;
 use App\Http\Controllers\Api\StudentController;
@@ -51,19 +49,11 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::post('/login/verify', [AuthController::class, 'verifyCode'])->middleware('throttle:10,1');
 Route::post('/login/resend', [AuthController::class, 'resendCode'])->middleware('throttle:5,1');
 
-// Connexion sociale (Google & Facebook) — aucun compte créé automatiquement
+// Connexion sociale (Google & Facebook) + demande d'accès Facebook
 Route::get('/auth/providers', [SocialAuthController::class, 'providers'])->middleware('throttle:60,1');
 Route::post('/auth/google', [SocialAuthController::class, 'google'])->middleware('throttle:10,1');
 Route::post('/auth/facebook', [SocialAuthController::class, 'facebook'])->middleware('throttle:10,1');
-
-// Connexion par WhatsApp inversé + demande d'accès
-Route::post('/auth/whatsapp/initiate', [WhatsappAuthController::class, 'initiate'])->middleware('throttle:15,1');
-Route::get('/auth/whatsapp/status/{challenge_id}', [WhatsappAuthController::class, 'status'])->middleware('throttle:60,1');
-Route::post('/auth/whatsapp/request-access', [WhatsappAuthController::class, 'requestAccess'])->middleware('throttle:10,1');
-
-// Webhook Meta Cloud API (WhatsApp)
-Route::get('/webhooks/whatsapp', [WhatsappWebhookController::class, 'verify']);
-Route::post('/webhooks/whatsapp', [WhatsappWebhookController::class, 'handle']);
+Route::post('/auth/social/request-access', [SocialAuthController::class, 'requestAccess'])->middleware('throttle:10,1');
 
 /*
 |--------------------------------------------------------------------------
@@ -204,10 +194,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/users/{id}/reset-password', [UserController::class, 'resetPassword']);
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
 
-        // Demandes d'accès WhatsApp (Directeur du centre uniquement)
-        Route::get('/whatsapp-access-requests', [WhatsappAccessRequestController::class, 'index']);
-        Route::post('/whatsapp-access-requests/{whatsappAccessRequest}/approve', [WhatsappAccessRequestController::class, 'approve']);
-        Route::post('/whatsapp-access-requests/{whatsappAccessRequest}/reject', [WhatsappAccessRequestController::class, 'reject']);
+        // Demandes d'accès Facebook / social (Directeur du centre uniquement)
+        Route::get('/social-access-requests', [SocialAccessRequestController::class, 'index']);
+        Route::post('/social-access-requests/{socialAccessRequest}/approve', [SocialAccessRequestController::class, 'approve']);
+        Route::post('/social-access-requests/{socialAccessRequest}/reject', [SocialAccessRequestController::class, 'reject']);
     });
 
     // Élèves absents / en retard de la dernière séance (enseignant connecté uniquement, sans données de paiement)

@@ -7,14 +7,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class WhatsappAccessRequest extends Model
+class SocialAccessRequest extends Model
 {
     use HasFactory, BelongsToCenter;
 
     protected $fillable = [
         'center_id',
-        'phone',
+        'provider',
+        'provider_user_id',
+        'email',
         'full_name',
+        'phone',
         'requested_role',
         'status',
         'reviewed_by',

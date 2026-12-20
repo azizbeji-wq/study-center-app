@@ -257,10 +257,9 @@ class SocialAuthApiTest extends TestCase
         ));
 
         $this->postJson('/api/auth/facebook', ['access_token' => 'fake-fb-token'])
-            ->assertStatus(403)
-            ->assertJson([
-                'message' => "Ce compte Facebook n'est pas encore lié. Connectez-vous d'abord par e-mail, puis reliez-le dans Mon compte.",
-            ]);
+            ->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('user.email', 'prof.fb@gmail.com');
     }
 
     public function test_facebook_with_existing_link_logs_in_and_returns_db_role(): void

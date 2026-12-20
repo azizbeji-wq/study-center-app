@@ -19,11 +19,10 @@ describe('LoginPage (production readiness)', () => {
     expect(html).not.toMatch(/director123|secretary123|teacher123/i);
     expect(html).not.toMatch(/studycenter\.com/i);
 
-    // Bouton de soumission, bouton afficher/masquer le mot de passe et bouton WhatsApp
+    // Uniquement le bouton de soumission et le bouton afficher/masquer le mot de passe
     const buttonMatches = html.match(/<button\b/g) ?? [];
-    expect(buttonMatches).toHaveLength(3);
+    expect(buttonMatches).toHaveLength(2);
     expect(html).toContain('Se connecter');
-    expect(html).toContain('Se connecter avec WhatsApp');
 
     // Champs email et mot de passe présents et vides par défaut
     expect(html).toMatch(/<input[^>]*type="email"/);

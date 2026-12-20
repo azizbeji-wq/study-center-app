@@ -163,7 +163,7 @@
           @start-tour="startTour"
         />
 
-        <WhatsappAccessRequestsCard v-if="activeTab === 'dashboard'" />
+        <SocialAccessRequestsCard v-if="activeTab === 'dashboard'" />
 
         <DashboardOverview
           v-if="activeTab === 'dashboard'"
@@ -248,7 +248,7 @@ import {
   LayoutDashboard, Baby, UserCheck, UserCog, Menu, Search, GraduationCap
 } from 'lucide-vue-next';
 import DashboardOverview from './DashboardOverview.vue';
-import WhatsappAccessRequestsCard from './WhatsappAccessRequestsCard.vue';
+import SocialAccessRequestsCard from './SocialAccessRequestsCard.vue';
 import StudentsManagement from './StudentsManagement.vue';
 import DaycareManagement from './DaycareManagement.vue';
 import TeachersManagement from './TeachersManagement.vue';

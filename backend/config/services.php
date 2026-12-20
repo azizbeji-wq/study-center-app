@@ -50,9 +50,4 @@ return [
         'app_secret' => env('FACEBOOK_APP_SECRET'),
     ],
 
-    'whatsapp' => [
-        'business_phone' => env('WHATSAPP_BUSINESS_PHONE'),
-        'verify_token' => env('WHATSAPP_WEBHOOK_VERIFY_TOKEN'),
-    ],
-
 ];
