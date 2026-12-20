@@ -100,16 +100,36 @@ class SocialAuthController extends Controller
                 ?? User::whereRaw('LOWER(email) = ?', [strtolower($identity->email)])->first();
 
             if (! $user) {
-                ActivityLog::record(
-                    'Connexion Google',
-                    'account',
-                    'social_login_refused',
-                    'Connexion Google refusée : aucun compte autorisé.',
-                    ['provider' => 'google', 'email' => $maskedEmail, 'reason' => 'unknown_account'],
-                    $request->ip()
-                );
+                $signupToken = Str::random(64);
+                Cache::put("social_signup:{$signupToken}", [
+                    'provider' => 'google',
+                    'provider_user_id' => $identity->providerUserId,
+                    'name' => $identity->name ?? '',
+                    'email' => $identity->email,
+                ], now()->addMinutes(10));
 
-                return response()->json(['message' => self::UNAUTHORIZED_ACCOUNT_MESSAGE], 403);
+                $centers = Center::query()
+                    ->where('is_active', true)
+                    ->orderBy('name')
+                    ->get(['id', 'name', 'city']);
+
+                $hasPending = SocialAccessRequest::withoutGlobalScope('center')
+                    ->where('provider', 'google')
+                    ->where('provider_user_id', $identity->providerUserId)
+                    ->where('status', 'pending')
+                    ->exists();
+
+                return response()->json([
+                    'status' => 'needs_registration',
+                    'provider' => 'google',
+                    'signup_token' => $signupToken,
+                    'has_pending_request' => $hasPending,
+                    'profile' => [
+                        'name' => $identity->name ?? '',
+                        'email' => $identity->email,
+                    ],
+                    'centers' => $centers,
+                ]);
             }
         }
 
