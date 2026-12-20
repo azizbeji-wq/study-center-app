@@ -45,6 +45,8 @@
           :error="socialError"
           :disabled="loading"
           @google="handleGoogleLogin"
+          @google-credential="handleGoogleCredential"
+          @google-error="(msg) => { socialError = msg; }"
           @facebook="handleFacebookLogin"
         />
 
@@ -303,16 +305,12 @@ async function loadSocialProviders() {
   }
 }
 
-async function handleGoogleLogin() {
-  const clientId = socialProviders.value.google.client_id;
-  if (!clientId) return;
-
+async function handleGoogleCredential(credential: string) {
   socialLoading.value = 'google';
   socialError.value = '';
   errorMessage.value = '';
 
   try {
-    const credential = await requestGoogleCredential(clientId);
     const res = await api.post('/api/auth/google', { credential });
     if (res.data?.status === 'needs_registration' && res.data?.signup_token) {
       socialSignupData.value = {
@@ -330,8 +328,27 @@ async function handleGoogleLogin() {
       socialError.value = 'Réponse serveur inattendue.';
     }
   } catch (err: any) {
+    console.error('[Google Login] Backend error:', err);
     socialError.value = err.response?.data?.message || err.message || 'Impossible de vous connecter avec Google.';
   } finally {
+    socialLoading.value = null;
+  }
+}
+
+async function handleGoogleLogin() {
+  const clientId = socialProviders.value.google.client_id;
+  if (!clientId) return;
+
+  socialLoading.value = 'google';
+  socialError.value = '';
+  errorMessage.value = '';
+
+  try {
+    const credential = await requestGoogleCredential(clientId);
+    await handleGoogleCredential(credential);
+  } catch (err: any) {
+    console.error('[Google Login] Fallback prompt error:', err);
+    socialError.value = err.response?.data?.message || err.message || 'Impossible de vous connecter avec Google.';
     socialLoading.value = null;
   }
 }

@@ -1,24 +1,31 @@
 <template>
   <div v-if="hasAnyProvider" class="space-y-3">
     <div class="space-y-2.5">
-      <button
-        v-if="providers.google.enabled"
-        type="button"
-        :disabled="disabled || loadingProvider !== null"
-        @click="$emit('google')"
-        class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
-      >
-        <span class="absolute left-4 flex items-center justify-center" aria-hidden="true">
-          <svg v-if="loadingProvider !== 'google'" class="w-4 h-4" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3.01h3.88c2.27-2.09 3.58-5.17 3.58-8.84z" />
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z" />
-            <path fill="#FBBC05" d="M5.29 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78l4.01-3.1z" />
-            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z" />
-          </svg>
-          <span v-else class="w-4 h-4 border-2 border-[#4F3F7A] border-t-transparent rounded-full animate-spin" />
-        </span>
-        <span>Continuer avec Google</span>
-      </button>
+      <div v-if="providers.google.enabled" class="w-full flex flex-col items-center">
+        <div
+          ref="googleBtnRef"
+          v-show="googleRendered"
+          class="w-full flex justify-center min-h-[44px]"
+        />
+        <button
+          v-if="!googleRendered"
+          type="button"
+          :disabled="disabled || loadingProvider !== null"
+          @click="$emit('google')"
+          class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+        >
+          <span class="absolute left-4 flex items-center justify-center" aria-hidden="true">
+            <svg v-if="loadingProvider !== 'google'" class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3.01h3.88c2.27-2.09 3.58-5.17 3.58-8.84z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z" />
+              <path fill="#FBBC05" d="M5.29 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78l4.01-3.1z" />
+              <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z" />
+            </svg>
+            <span v-else class="w-4 h-4 border-2 border-[#4F3F7A] border-t-transparent rounded-full animate-spin" />
+          </span>
+          <span>Continuer avec Google</span>
+        </button>
+      </div>
 
       <button
         v-if="providers.facebook.enabled"
@@ -50,8 +57,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import type { SocialProvidersConfig } from '../utils/socialAuth';
+import { ref, computed, watch, nextTick, onMounted } from 'vue';
+import { renderGoogleButton, type SocialProvidersConfig } from '../utils/socialAuth';
 
 const props = defineProps<{
   providers: SocialProvidersConfig;
@@ -60,10 +67,45 @@ const props = defineProps<{
   disabled?: boolean;
 }>();
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'google'): void;
+  (e: 'google-credential', credential: string): void;
+  (e: 'google-error', message: string): void;
   (e: 'facebook'): void;
 }>();
+
+const googleBtnRef = ref<HTMLElement | null>(null);
+const googleRendered = ref(false);
+
+async function tryRenderGoogleButton() {
+  const clientId = props.providers?.google?.enabled ? props.providers.google.client_id : null;
+  if (!clientId) {
+    googleRendered.value = false;
+    return;
+  }
+
+  await nextTick();
+  if (!googleBtnRef.value) return;
+
+  const ok = await renderGoogleButton(
+    googleBtnRef.value,
+    clientId,
+    (credential) => emit('google-credential', credential),
+    (err) => emit('google-error', err.message)
+  );
+  googleRendered.value = ok;
+}
+
+onMounted(() => {
+  tryRenderGoogleButton();
+});
+
+watch(
+  () => [props.providers?.google?.enabled, props.providers?.google?.client_id],
+  () => {
+    tryRenderGoogleButton();
+  }
+);
 
 const hasAnyProvider = computed(
   () => Boolean(props.providers?.google?.enabled || props.providers?.facebook?.enabled)
