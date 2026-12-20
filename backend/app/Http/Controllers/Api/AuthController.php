@@ -21,7 +21,7 @@ class AuthController extends Controller
     private const RESEND_COOLDOWN_SECONDS = 30;
 
     /**
-     * Étape 1 : Vérification email + mot de passe, puis envoi d'un code à 6 chiffres par e-mail.
+     * Connexion directe par e-mail + mot de passe (sans code OTP par e-mail).
      */
     public function login(Request $request): JsonResponse
     {
@@ -50,7 +50,23 @@ class AuthController extends Controller
             ], 403);
         }
 
-        return $this->issueAndSendVerificationCode($user, $request);
+        $roleLabel = match ($user->role) {
+            'director' => 'Directeur',
+            'teacher' => 'Enseignant',
+            'developer' => 'Support technique',
+            default => 'Personnel',
+        };
+
+        ActivityLog::record(
+            $user,
+            'account',
+            'login',
+            "Connexion de {$user->name} ({$roleLabel})",
+            ['email' => self::maskEmail((string) $user->email)],
+            $request->ip()
+        );
+
+        return self::issueSanctumSessionResponse($user);
     }
 
     /**
