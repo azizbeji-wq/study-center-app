@@ -50,6 +50,15 @@ class AuthController extends Controller
             ], 403);
         }
 
+        if ($user->role !== 'developer' && $user->center_id !== null) {
+            $center = $user->center;
+            if ($center && !$center->is_active) {
+                return response()->json([
+                    'message' => 'Centre suspendu. Veuillez contacter le support technique.',
+                ], 403);
+            }
+        }
+
         $roleLabel = match ($user->role) {
             'director' => 'Directeur',
             'teacher' => 'Enseignant',
@@ -134,6 +143,15 @@ class AuthController extends Controller
             ], 403);
         }
 
+        if ($user->role !== 'developer' && $user->center_id !== null) {
+            $center = $user->center;
+            if ($center && !$center->is_active) {
+                return response()->json([
+                    'message' => 'Centre suspendu. Veuillez contacter le support technique.',
+                ], 403);
+            }
+        }
+
         $record->update(['consumed_at' => now()]);
 
         if (!$user->email_verified_at) {
@@ -160,6 +178,30 @@ class AuthController extends Controller
     }
 
     /**
+     * Retourne l'utilisateur authentifié et son centre.
+     */
+    public function me(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $center = $user->center?->toPublicArray();
+
+        return response()->json([
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'role' => $user->role,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'center_id' => $user->center_id,
+                'permissions' => $user->getEffectivePermissions(),
+                'teacher_id' => $user->teacher?->id,
+                'center' => $center,
+            ],
+            'center' => $center,
+        ]);
+    }
+
+    /**
      * Crée un jeton Sanctum avec la durée et le format de réponse communs
      * (réutilisé par verifyCode et par la connexion sociale).
      */
@@ -170,6 +212,7 @@ class AuthController extends Controller
             : 120;
 
         $token = $user->createToken('auth_token', ['*'], now()->addMinutes($tokenTtlMinutes))->plainTextToken;
+        $center = $user->center?->toPublicArray();
 
         return response()->json([
             'status' => 'success',
@@ -178,9 +221,12 @@ class AuthController extends Controller
                 'name' => $user->name,
                 'role' => $user->role,
                 'email' => $user->email,
+                'center_id' => $user->center_id,
                 'permissions' => $user->getEffectivePermissions(),
                 'teacher_id' => $user->teacher?->id,
+                'center' => $center,
             ],
+            'center' => $center,
             'token' => $token,
             'expires_in' => $tokenTtlMinutes * 60,
             'login_time' => now()->toISOString(),
@@ -215,6 +261,15 @@ class AuthController extends Controller
             return response()->json([
                 'message' => 'Ce compte a été désactivé par la direction. Veuillez contacter le Directeur.',
             ], 403);
+        }
+
+        if ($user->role !== 'developer' && $user->center_id !== null) {
+            $center = $user->center;
+            if ($center && !$center->is_active) {
+                return response()->json([
+                    'message' => 'Centre suspendu. Veuillez contacter le support technique.',
+                ], 403);
+            }
         }
 
         if ($record->created_at && $record->created_at->gt(now()->subSeconds(self::RESEND_COOLDOWN_SECONDS))) {

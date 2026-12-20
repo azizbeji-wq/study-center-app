@@ -1,6 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { BarChart3, Printer, X } from 'lucide-vue-next';
 import { printIsolatedElement } from '../../utils/printHelper';
+import { getCenterName, getStoredCenter } from '../../utils/session';
+
+const centerName = computed(() => getCenterName("CENTRE D'ÉTUDES & SOUTIEN SCOLAIRE"));
+const centerMeta = computed(() => {
+  const c = getStoredCenter();
+  const location = [c?.address, c?.city].filter(Boolean).join(', ');
+  const parts = [location || 'Tunisie', c?.phone].filter(Boolean);
+  return parts.join(' • ');
+});
 
 const props = defineProps<{
   isOpen: boolean;
@@ -58,9 +68,9 @@ function handlePrint() {
           <!-- En-tête Centre d'études -->
           <div class="avoid-break flex items-start justify-between border-b-2 border-gray-900 pb-5">
             <div>
-              <h1 class="text-xl font-black tracking-tight text-gray-900">CENTRE D'ÉTUDES & SOUTIEN SCOLAIRE</h1>
+              <h1 class="text-xl font-black tracking-tight text-gray-900 uppercase">{{ centerName }}</h1>
               <p class="text-xs text-gray-500 mt-0.5">Direction Financière & Comptabilité Générale</p>
-              <p class="text-xs text-gray-500">Tunis, Tunisie • Document Certifié d'Exploitation</p>
+              <p class="text-xs text-gray-500">{{ centerMeta }} • Document Certifié d'Exploitation</p>
             </div>
             <div class="text-right">
               <span class="text-xs font-mono px-2.5 py-1 bg-gray-100 rounded-lg font-bold border border-gray-300">

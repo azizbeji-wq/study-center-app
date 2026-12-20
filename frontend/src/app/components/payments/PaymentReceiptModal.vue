@@ -8,8 +8,11 @@
           <div class="flex items-center gap-3">
             <img src="/logo.png" alt="Logo" class="w-12 h-12 object-contain" />
             <div>
-              <h2 class="text-xl font-black text-[#4F3F7A] tracking-tight">CENTRE D'ÉTUDES</h2>
-              <p class="text-xs text-gray-500 font-medium">Soutien Scolaire & Garderie</p>
+              <h2 class="text-xl font-black text-[#4F3F7A] tracking-tight uppercase">{{ centerName }}</h2>
+              <p class="text-xs text-gray-500 font-medium">
+                <template v-if="centerSubtitle">{{ centerSubtitle }}</template>
+                <template v-else>Soutien Scolaire & Garderie</template>
+              </p>
             </div>
           </div>
           <div class="text-right">
@@ -97,9 +100,18 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Printer } from 'lucide-vue-next';
 import type { Payment } from '../../types/payments';
 import { usePayments } from '../../composables/usePayments';
+import { getCenterName, getStoredCenter } from '../../utils/session';
+
+const centerName = computed(() => getCenterName("Centre d'Études"));
+const centerSubtitle = computed(() => {
+  const c = getStoredCenter();
+  const parts = [c?.address || c?.city, c?.phone].filter(Boolean);
+  return parts.join(' • ');
+});
 
 defineProps<{
   isOpen: boolean;

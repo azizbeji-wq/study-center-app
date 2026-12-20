@@ -76,6 +76,17 @@ export function getStoredToken(): string | null {
   return localStorage.getItem(SESSION_KEYS.TOKEN);
 }
 
+export interface StoredCenter {
+  id?: number;
+  name: string;
+  slug?: string;
+  city?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  logo_url?: string | null;
+  is_active?: boolean;
+}
+
 /**
  * Récupère l'utilisateur stocké
  */
@@ -87,6 +98,22 @@ export function getStoredUser(): any | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Récupère le centre associé à l'utilisateur connecté
+ */
+export function getStoredCenter(): StoredCenter | null {
+  const user = getStoredUser();
+  return user?.center ?? null;
+}
+
+/**
+ * Retourne le nom du centre de l'utilisateur connecté (avec repli par défaut)
+ */
+export function getCenterName(fallback = "Centre d'Études"): string {
+  const center = getStoredCenter();
+  return center?.name?.trim() || fallback;
 }
 
 /**

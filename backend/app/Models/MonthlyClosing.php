@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCenter;
 use Illuminate\Database\Eloquent\Model;
 
 class MonthlyClosing extends Model
 {
+    use BelongsToCenter;
+
     protected $guarded = ['id'];
 
     protected $casts = [

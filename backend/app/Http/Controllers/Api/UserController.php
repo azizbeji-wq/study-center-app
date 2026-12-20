@@ -23,6 +23,8 @@ class UserController extends Controller
             'email' => $user->email,
             'phone' => $user->phone,
             'role' => $user->role,
+            'center_id' => $user->center_id,
+            'center' => $user->center?->toPublicArray(),
             'permissions' => $user->getEffectivePermissions(),
             'is_active' => $user->is_active ?? true,
             'created_at' => $user->created_at?->format('Y-m-d H:i'),

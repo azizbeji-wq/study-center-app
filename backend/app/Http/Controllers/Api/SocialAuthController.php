@@ -342,6 +342,24 @@ class SocialAuthController extends Controller
             ], 403);
         }
 
+        if ($user->role !== 'developer' && $user->center_id !== null) {
+            $center = $user->center;
+            if ($center && !$center->is_active) {
+                ActivityLog::record(
+                    $user,
+                    'account',
+                    'social_login_refused',
+                    "Connexion {$provider} refusée : centre suspendu.",
+                    ['provider' => $provider, 'email' => $maskedEmail, 'reason' => 'center_suspended'],
+                    $request->ip()
+                );
+
+                return response()->json([
+                    'message' => 'Centre suspendu. Veuillez contacter le support technique.',
+                ], 403);
+            }
+        }
+
         if (strtolower((string) $user->role) === 'developer') {
             ActivityLog::record(
                 $user,
