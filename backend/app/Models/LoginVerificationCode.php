@@ -9,10 +9,14 @@ class LoginVerificationCode extends Model
 {
     protected $fillable = [
         'user_id',
+        'channel',
+        'phone',
         'challenge_token',
         'code_hash',
+        'code_lookup',
         'attempts',
         'expires_at',
+        'verified_at',
         'consumed_at',
         'ip_address',
     ];
@@ -20,6 +24,7 @@ class LoginVerificationCode extends Model
     protected $casts = [
         'attempts' => 'integer',
         'expires_at' => 'datetime',
+        'verified_at' => 'datetime',
         'consumed_at' => 'datetime',
     ];
 
