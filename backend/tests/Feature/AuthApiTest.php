@@ -16,7 +16,7 @@ class AuthApiTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Happy Path : Connexion en 2 étapes (identifiants -> code OTP envoyé par e-mail -> jeton Sanctum).
+     * Happy Path : Connexion directe par e-mail + mot de passe -> jeton Sanctum (sans code OTP par e-mail).
      */
     public function test_user_can_login_with_valid_credentials_and_email_verification_code(): void
     {
@@ -29,43 +29,12 @@ class AuthApiTest extends TestCase
             'is_active' => true,
         ]);
 
-        // Étape 1 : email + mot de passe -> envoi du code par e-mail, sans jeton direct
-        $step1 = $this->postJson('/api/login', [
+        $response = $this->postJson('/api/login', [
             'email' => 'directeur@gmail.com',
             'password' => 'secret1234',
         ]);
 
-        $step1->assertStatus(200)
-            ->assertJson([
-                'status' => 'verification_required',
-                'requires_verification' => true,
-            ])
-            ->assertJsonStructure([
-                'challenge_token',
-                'masked_email',
-                'expires_in_seconds',
-            ]);
-
-        $this->assertArrayNotHasKey('token', $step1->json());
-
-        $sentCode = null;
-        Mail::assertSent(LoginVerificationCodeMail::class, function (LoginVerificationCodeMail $mail) use ($user, &$sentCode) {
-            if ($mail->hasTo($user->email)) {
-                $sentCode = $mail->code;
-                return true;
-            }
-            return false;
-        });
-
-        $this->assertMatchesRegularExpression('/^\d{6}$/', (string) $sentCode);
-
-        // Étape 2 : vérification du code à 6 chiffres -> délivrance du jeton
-        $step2 = $this->postJson('/api/login/verify', [
-            'challenge_token' => $step1->json('challenge_token'),
-            'code' => $sentCode,
-        ]);
-
-        $step2->assertStatus(200)
+        $response->assertStatus(200)
             ->assertJsonStructure([
                 'status',
                 'user' => [
@@ -87,11 +56,12 @@ class AuthApiTest extends TestCase
                 ],
             ]);
 
+        Mail::assertNothingSent();
+
         $this->assertDatabaseHas('activity_logs', [
             'user_id' => $user->id,
             'action' => 'login',
         ]);
-        $this->assertNotNull($user->fresh()->email_verified_at);
     }
 
     /**
@@ -101,19 +71,21 @@ class AuthApiTest extends TestCase
     {
         Mail::fake();
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'email' => 'secretaire@gmail.com',
             'password' => Hash::make('secret1234'),
             'role' => 'secretary',
             'is_active' => true,
         ]);
 
-        $step1 = $this->postJson('/api/login', [
-            'email' => 'secretaire@gmail.com',
-            'password' => 'secret1234',
-        ])->assertStatus(200);
-
-        $challenge = $step1->json('challenge_token');
+        $challenge = bin2hex(random_bytes(32));
+        LoginVerificationCode::create([
+            'user_id' => $user->id,
+            'challenge_token' => $challenge,
+            'code_hash' => Hash::make('123456'),
+            'attempts' => 0,
+            'expires_at' => now()->addMinutes(10),
+        ]);
 
         for ($i = 1; $i <= 4; $i++) {
             $this->postJson('/api/login/verify', [
@@ -136,30 +108,25 @@ class AuthApiTest extends TestCase
     {
         Mail::fake();
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'email' => 'prof@gmail.com',
             'password' => Hash::make('secret1234'),
             'role' => 'teacher',
             'is_active' => true,
         ]);
 
-        $step1 = $this->postJson('/api/login', [
-            'email' => 'prof@gmail.com',
-            'password' => 'secret1234',
-        ])->assertStatus(200);
-
-        $sentCode = null;
-        Mail::assertSent(LoginVerificationCodeMail::class, function (LoginVerificationCodeMail $mail) use (&$sentCode) {
-            $sentCode = $mail->code;
-            return true;
-        });
-
-        LoginVerificationCode::where('challenge_token', $step1->json('challenge_token'))
-            ->update(['expires_at' => now()->subMinute()]);
+        $challenge = bin2hex(random_bytes(32));
+        LoginVerificationCode::create([
+            'user_id' => $user->id,
+            'challenge_token' => $challenge,
+            'code_hash' => Hash::make('654321'),
+            'attempts' => 0,
+            'expires_at' => now()->subMinute(),
+        ]);
 
         $this->postJson('/api/login/verify', [
-            'challenge_token' => $step1->json('challenge_token'),
-            'code' => $sentCode,
+            'challenge_token' => $challenge,
+            'code' => '654321',
         ])->assertStatus(422);
     }
 
@@ -170,29 +137,33 @@ class AuthApiTest extends TestCase
     {
         Mail::fake();
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'email' => 'resend@gmail.com',
             'password' => Hash::make('secret1234'),
             'role' => 'secretary',
             'is_active' => true,
         ]);
 
-        $step1 = $this->postJson('/api/login', [
-            'email' => 'resend@gmail.com',
-            'password' => 'secret1234',
-        ])->assertStatus(200);
+        $challenge = bin2hex(random_bytes(32));
+        LoginVerificationCode::create([
+            'user_id' => $user->id,
+            'challenge_token' => $challenge,
+            'code_hash' => Hash::make('111111'),
+            'attempts' => 0,
+            'expires_at' => now()->addMinutes(10),
+        ]);
 
         // Cooldown actif immédiatement
         $this->postJson('/api/login/resend', [
-            'challenge_token' => $step1->json('challenge_token'),
+            'challenge_token' => $challenge,
         ])->assertStatus(429);
 
         // Simuler 31 secondes écoulées
-        LoginVerificationCode::where('challenge_token', $step1->json('challenge_token'))
+        LoginVerificationCode::where('challenge_token', $challenge)
             ->update(['created_at' => now()->subSeconds(31)]);
 
         $resend = $this->postJson('/api/login/resend', [
-            'challenge_token' => $step1->json('challenge_token'),
+            'challenge_token' => $challenge,
         ]);
 
         $resend->assertStatus(200)

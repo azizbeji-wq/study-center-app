@@ -208,22 +208,8 @@ class AccountCommandsTest extends TestCase
             'password' => $password,
         ])->assertOk();
 
-        $this->assertTrue($loginRes->json('requires_verification'));
-
-        $sentCode = null;
-        Mail::assertSent(LoginVerificationCodeMail::class, function (LoginVerificationCodeMail $mail) use (&$sentCode) {
-            $sentCode = $mail->code;
-            return true;
-        });
-
-        $this->assertNotNull($sentCode);
-
-        $verifyRes = $this->postJson('/api/login/verify', [
-            'challenge_token' => $loginRes->json('challenge_token'),
-            'code' => $sentCode,
-        ])->assertOk();
-
-        $this->assertSame('director', $verifyRes->json('user.role'));
-        $this->assertNotEmpty($verifyRes->json('token'));
+        $this->assertSame('director', $loginRes->json('user.role'));
+        $this->assertNotEmpty($loginRes->json('token'));
+        Mail::assertNothingSent();
     }
 }
