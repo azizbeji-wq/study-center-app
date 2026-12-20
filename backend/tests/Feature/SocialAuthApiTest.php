@@ -215,6 +215,28 @@ class SocialAuthApiTest extends TestCase
 
         $this->postJson('/api/auth/google', ['credential' => 'tok-inactive'])->assertStatus(403);
         $this->postJson('/api/auth/google', ['credential' => 'tok-dev'])->assertStatus(403);
+
+        // Director with active account & center IS allowed to login with Google
+        $center = \App\Models\Center::create([
+            'name' => 'Centre Test',
+            'slug' => 'centre-test-google',
+            'is_active' => true,
+        ]);
+        $director = $this->createUser('director', 'dir.social@gmail.com', ['center_id' => $center->id]);
+        $this->bindFakeVerifier('google', fn () => new SocialIdentity(
+            provider: 'google',
+            providerUserId: 'sub-director',
+            email: 'DIR.SOCIAL@gmail.com',
+            emailVerified: true,
+        ));
+
+        $res = $this->postJson('/api/auth/google', ['credential' => 'tok-director'])
+            ->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('user.id', $director->id)
+            ->assertJsonPath('user.role', 'director');
+
+        $this->assertNotEmpty($res->json('token'));
     }
 
     public function test_facebook_rejects_token_from_another_app(): void
