@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\SessionNoteController;
 use App\Http\Controllers\Api\ScheduleRequestController;
 use App\Http\Controllers\Api\ParentContactController;
 use App\Http\Controllers\Api\Dev\DevAuditController;
+use App\Http\Controllers\Api\Dev\DevCenterController;
 use App\Http\Controllers\Api\Dev\DevHealthController;
 use App\Http\Controllers\Api\Dev\DevIntegrityController;
 use App\Http\Controllers\Api\Dev\DevMaintenanceController;
@@ -60,6 +61,7 @@ Route::post('/auth/facebook', [SocialAuthController::class, 'facebook'])->middle
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/auth/me', [AuthController::class, 'me']);
 
     // Liaison / déliaison de comptes sociaux (Google / Facebook)
     Route::get('/auth/links', [SocialAuthController::class, 'links']);
@@ -231,4 +233,8 @@ Route::prefix('dev')
         Route::get('/maintenance', [DevMaintenanceController::class, 'show']);
         Route::put('/maintenance', [DevMaintenanceController::class, 'update']);
         Route::put('/backup-date', [DevMaintenanceController::class, 'updateBackupDate']);
+
+        Route::get('/centers', [DevCenterController::class, 'index']);
+        Route::post('/centers', [DevCenterController::class, 'store']);
+        Route::patch('/centers/{center}', [DevCenterController::class, 'update']);
     });

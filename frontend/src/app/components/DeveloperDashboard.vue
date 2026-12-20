@@ -499,6 +499,99 @@
           </form>
         </div>
       </section>
+
+      <!-- ================================================================ -->
+      <!-- ONGLET 5 : CENTRES (MULTI-CENTRES SAAS)                           -->
+      <!-- ================================================================ -->
+      <section v-if="activeTab === 'centers'" class="space-y-6" aria-label="Gestion des centres">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">Centres</h2>
+            <p class="text-xs text-gray-500">Gestion des établissements et de leurs comptes directeurs.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="loadingCenters"
+              @click="loadCenters"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-50 text-gray-700 text-xs font-bold transition-colors cursor-pointer"
+            >
+              <RefreshCw :class="['w-3.5 h-3.5', loadingCenters ? 'animate-spin' : '']" />
+              <span>Actualiser</span>
+            </button>
+            <button
+              type="button"
+              @click="openCreateCenterModal"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              <Plus class="w-3.5 h-3.5" />
+              <span>Nouveau Centre &amp; Directeur</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <div v-if="loadingCenters && centersList.length === 0" class="p-8 text-center text-xs text-gray-500">
+            Chargement des centres...
+          </div>
+          <div v-else-if="centersList.length === 0" class="p-8 text-center text-xs text-gray-500">
+            Aucun centre enregistré pour le moment.
+          </div>
+          <div v-else class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200 text-gray-600">
+                  <th class="px-4 py-3 font-bold">Nom</th>
+                  <th class="px-4 py-3 font-bold">Ville</th>
+                  <th class="px-4 py-3 font-bold">Directeur</th>
+                  <th class="px-4 py-3 font-bold text-center">Élèves</th>
+                  <th class="px-4 py-3 font-bold text-center">Statut</th>
+                  <th class="px-4 py-3 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr v-for="center in centersList" :key="center.id" class="hover:bg-gray-50/70">
+                  <td class="px-4 py-3">
+                    <div class="font-bold text-gray-900">{{ center.name }}</div>
+                    <div v-if="center.phone" class="text-[11px] text-gray-500">{{ center.phone }}</div>
+                  </td>
+                  <td class="px-4 py-3 text-gray-700">{{ center.city || '—' }}</td>
+                  <td class="px-4 py-3">
+                    <template v-if="center.director">
+                      <div class="font-semibold text-gray-900">{{ center.director.name }}</div>
+                      <div class="text-[11px] text-gray-500">{{ center.director.email }}</div>
+                    </template>
+                    <span v-else class="text-gray-400">Aucun directeur</span>
+                  </td>
+                  <td class="px-4 py-3 text-center font-mono font-bold text-gray-800">
+                    {{ center.students_count ?? 0 }}
+                  </td>
+                  <td class="px-4 py-3 text-center">
+                    <span
+                      :class="center.is_active
+                        ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200'"
+                    >
+                      {{ center.is_active ? 'Actif' : 'Suspendu' }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      @click="askToggleCenterStatus(center)"
+                      :class="center.is_active
+                        ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold transition-colors cursor-pointer'
+                        : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition-colors cursor-pointer'"
+                    >
+                      <span>{{ center.is_active ? 'Suspendre' : 'Activer' }}</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Modale échantillon d'intégrité -->
@@ -567,6 +660,200 @@
         </div>
       </div>
     </div>
+    <!-- Modale Nouveau Centre & Directeur -->
+    <div
+      v-if="showCreateCenterModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Nouveau Centre & Directeur"
+      @click.self="showCreateCenterModal = false"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-gray-900">Nouveau Centre &amp; Directeur</h3>
+            <p class="text-[11px] text-gray-500">Création atomique du centre et du compte directeur associé.</p>
+          </div>
+          <button type="button" @click="showCreateCenterModal = false" aria-label="Fermer" class="p-1 text-gray-400 hover:text-gray-700 cursor-pointer">
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <form @submit.prevent="submitCreateCenter" class="p-5 overflow-y-auto space-y-5 text-xs">
+          <div v-if="createCenterError" role="alert" class="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl font-semibold">
+            {{ createCenterError }}
+          </div>
+
+          <!-- Section 1 : Informations du centre -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-[#4F3F7A] uppercase tracking-wider border-b border-gray-100 pb-1.5">
+              Informations du centre
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Nom du centre *</label>
+                <input
+                  v-model="centerForm.name"
+                  type="text"
+                  required
+                  placeholder="Ex : Centre El Najah"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Ville</label>
+                <input
+                  v-model="centerForm.city"
+                  type="text"
+                  placeholder="Ex : Tunis"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Téléphone</label>
+                <input
+                  v-model="centerForm.phone"
+                  type="text"
+                  placeholder="Ex : +216 71 000 000"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Adresse</label>
+                <input
+                  v-model="centerForm.address"
+                  type="text"
+                  placeholder="Ex : Avenue Habib Bourguiba"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2 : Compte Directeur -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-[#4F3F7A] uppercase tracking-wider border-b border-gray-100 pb-1.5">
+              Compte Directeur
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Nom complet *</label>
+                <input
+                  v-model="centerForm.director_name"
+                  type="text"
+                  required
+                  placeholder="Ex : Ahmed Ben Ali"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Email *</label>
+                <input
+                  v-model="centerForm.director_email"
+                  type="email"
+                  required
+                  placeholder="directeur@centre.tn"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Téléphone</label>
+                <input
+                  v-model="centerForm.director_phone"
+                  type="text"
+                  placeholder="Ex : +216 98 000 000"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Mot de passe initial *</label>
+                <div class="flex gap-2">
+                  <input
+                    v-model="centerForm.director_password"
+                    type="text"
+                    required
+                    minlength="8"
+                    placeholder="Minimum 8 caractères"
+                    class="flex-1 px-3 py-2 rounded-xl border border-gray-300 font-mono focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+                  />
+                  <button
+                    type="button"
+                    @click="generateDirectorPassword"
+                    class="px-3 py-2 rounded-xl border border-[#4F3F7A]/30 bg-[#ECE8F5] hover:bg-[#e1daf0] text-[#4F3F7A] text-xs font-bold whitespace-nowrap cursor-pointer"
+                  >
+                    Générer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2 border-t border-gray-100">
+            <button
+              type="button"
+              @click="showCreateCenterModal = false"
+              class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 cursor-pointer"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              :disabled="creatingCenter"
+              class="px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-xs font-bold text-white cursor-pointer"
+            >
+              {{ creatingCenter ? 'Création...' : 'Créer le centre' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modale de confirmation Activer / Suspendre centre -->
+    <div
+      v-if="centerToToggle"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Confirmation de statut du centre"
+      @click.self="centerToToggle = null"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center gap-2" :class="centerToToggle.is_active ? 'text-red-700' : 'text-emerald-700'">
+          <AlertTriangle class="w-5 h-5 shrink-0" />
+          <h3 class="text-sm font-bold">
+            {{ centerToToggle.is_active ? 'Suspendre ce centre ?' : 'Réactiver ce centre ?' }}
+          </h3>
+        </div>
+        <p class="text-xs text-gray-700 leading-relaxed">
+          <template v-if="centerToToggle.is_active">
+            Les utilisateurs du centre <strong>{{ centerToToggle.name }}</strong> ne pourront plus se connecter jusqu'à sa réactivation.
+          </template>
+          <template v-else>
+            Les utilisateurs du centre <strong>{{ centerToToggle.name }}</strong> pourront de nouveau accéder à leur espace.
+          </template>
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            @click="centerToToggle = null"
+            class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            :disabled="togglingCenter"
+            @click="confirmToggleCenterStatus"
+            :class="centerToToggle.is_active
+              ? 'px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-xs font-bold text-white cursor-pointer'
+              : 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-xs font-bold text-white cursor-pointer'"
+          >
+            {{ centerToToggle.is_active ? 'Confirmer la suspension' : 'Confirmer l\'activation' }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -576,10 +863,12 @@ import {
   Activity,
   AlertCircle,
   AlertTriangle,
+  Building2,
   CheckCircle2,
   DatabaseZap,
   FileText,
   LogOut,
+  Plus,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -588,7 +877,7 @@ import {
 } from 'lucide-vue-next';
 import api from '../utils/api';
 
-type DevTab = 'health' | 'integrity' | 'audit' | 'maintenance';
+type DevTab = 'health' | 'integrity' | 'audit' | 'maintenance' | 'centers';
 
 defineProps<{
   userName: string;
@@ -603,6 +892,7 @@ const tabs = [
   { id: 'integrity' as DevTab, label: 'Intégrité', icon: DatabaseZap },
   { id: 'audit' as DevTab, label: 'Journal', icon: FileText },
   { id: 'maintenance' as DevTab, label: 'Maintenance', icon: Wrench },
+  { id: 'centers' as DevTab, label: 'Centres', icon: Building2 },
 ];
 
 const activeTab = ref<DevTab>('health');
@@ -648,10 +938,31 @@ const savingMaintenance = ref(false);
 const savingBackup = ref(false);
 const showConfirmMaintenance = ref(false);
 
+// Centres
+const loadingCenters = ref(false);
+const centersList = ref<any[]>([]);
+const showCreateCenterModal = ref(false);
+const creatingCenter = ref(false);
+const createCenterError = ref('');
+const centerToToggle = ref<any | null>(null);
+const togglingCenter = ref(false);
+const centerForm = ref({
+  name: '',
+  city: '',
+  phone: '',
+  address: '',
+  director_name: '',
+  director_email: '',
+  director_phone: '',
+  director_password: '',
+});
+
 function handleKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') {
     selectedCheck.value = null;
     showConfirmMaintenance.value = false;
+    showCreateCenterModal.value = false;
+    centerToToggle.value = null;
   }
 }
 
@@ -668,6 +979,8 @@ function selectTab(tab: DevTab) {
     loadAudit(1);
   } else if (tab === 'maintenance') {
     loadMaintenance();
+  } else if (tab === 'centers') {
+    loadCenters();
   }
 }
 
@@ -852,6 +1165,96 @@ async function saveBackupDate() {
     errorMessage.value = err.response?.data?.message || 'Impossible d\'enregistrer la date de sauvegarde.';
   } finally {
     savingBackup.value = false;
+  }
+}
+
+async function loadCenters() {
+  loadingCenters.value = true;
+  errorMessage.value = '';
+  try {
+    const res = await api.get('/api/dev/centers');
+    centersList.value = Array.isArray(res.data?.data) ? res.data.data : [];
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger la liste des centres.';
+  } finally {
+    loadingCenters.value = false;
+  }
+}
+
+function openCreateCenterModal() {
+  createCenterError.value = '';
+  centerForm.value = {
+    name: '',
+    city: '',
+    phone: '',
+    address: '',
+    director_name: '',
+    director_email: '',
+    director_phone: '',
+    director_password: '',
+  };
+  showCreateCenterModal.value = true;
+}
+
+function generateDirectorPassword() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+  let pwd = '';
+  const values = new Uint32Array(12);
+  window.crypto.getRandomValues(values);
+  for (let i = 0; i < values.length; i++) {
+    pwd += chars[values[i] % chars.length];
+  }
+  centerForm.value.director_password = pwd;
+}
+
+async function submitCreateCenter() {
+  creatingCenter.value = true;
+  createCenterError.value = '';
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const res = await api.post('/api/dev/centers', {
+      name: centerForm.value.name,
+      city: centerForm.value.city || null,
+      phone: centerForm.value.phone || null,
+      address: centerForm.value.address || null,
+      director_name: centerForm.value.director_name,
+      director_email: centerForm.value.director_email,
+      director_phone: centerForm.value.director_phone || null,
+      director_password: centerForm.value.director_password,
+    });
+    showCreateCenterModal.value = false;
+    successMessage.value = res.data?.message || 'Centre et compte directeur créés avec succès.';
+    await loadCenters();
+  } catch (err: any) {
+    createCenterError.value = err.response?.data?.message || 'Impossible de créer le centre.';
+  } finally {
+    creatingCenter.value = false;
+  }
+}
+
+function askToggleCenterStatus(center: any) {
+  centerToToggle.value = center;
+}
+
+async function confirmToggleCenterStatus() {
+  if (!centerToToggle.value) return;
+  const target = centerToToggle.value;
+  togglingCenter.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const nextStatus = !target.is_active;
+    await api.patch(`/api/dev/centers/${target.id}`, { is_active: nextStatus });
+    successMessage.value = nextStatus
+      ? `Le centre ${target.name} a été réactivé.`
+      : `Le centre ${target.name} a été suspendu.`;
+    centerToToggle.value = null;
+    await loadCenters();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de modifier le statut du centre.';
+  } finally {
+    togglingCenter.value = false;
   }
 }
 

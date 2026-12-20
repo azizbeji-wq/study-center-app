@@ -20,7 +20,7 @@
           <img src="/logo.png" alt="Logo" class="w-full h-full object-contain" />
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold text-[#1E1A2B] leading-tight truncate">Centre d'Études</h1>
+          <h1 class="text-base font-bold text-[#1E1A2B] leading-tight truncate">{{ centerName }}</h1>
           <p class="text-xs text-[#5A5470] flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[#E8B828] inline-block" aria-hidden="true"></span>
             <span>Espace Directeur</span>
@@ -238,6 +238,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch, computed } from 'vue';
+import { getCenterName } from '../utils/session';
+
+const centerName = computed(() => getCenterName());
 import {
   LogOut, Users, DollarSign, Calendar, BookOpen, BarChart3, UserPlus,
   LayoutDashboard, Baby, UserCheck, UserCog, Menu, Search, GraduationCap

@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCenter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 
 class ActivityLog extends Model
 {
+    use BelongsToCenter;
+
     protected $fillable = [
+        'center_id',
         'user_id',
         'user_name',
         'user_role',

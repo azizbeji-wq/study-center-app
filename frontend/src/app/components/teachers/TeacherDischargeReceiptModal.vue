@@ -14,7 +14,7 @@
               <GraduationCap class="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 class="text-base font-black text-gray-900 tracking-tight uppercase">Centre d'Études & de Formation</h2>
+              <h2 class="text-base font-black text-gray-900 tracking-tight uppercase">{{ centerName }}</h2>
               <p class="text-xs text-gray-500 font-medium">Direction Générale • Service Comptabilité</p>
             </div>
           </div>
@@ -119,9 +119,13 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Printer, GraduationCap } from 'lucide-vue-next';
 import type { Teacher } from '../../types/teachers';
 import { useTeachers } from '../../composables/useTeachers';
+import { getCenterName } from '../../utils/session';
+
+const centerName = computed(() => getCenterName("Centre d'Études & de Formation"));
 
 defineProps<{
   isOpen: boolean;
