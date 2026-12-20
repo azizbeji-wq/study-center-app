@@ -94,10 +94,67 @@ export function loadFacebookScript(appId: string): Promise<void> {
   return facebookScriptPromise;
 }
 
+export async function renderGoogleButton(
+  container: HTMLElement,
+  clientId: string,
+  onCredential: (credential: string) => void,
+  onError?: (err: Error) => void
+): Promise<boolean> {
+  try {
+    await loadGoogleScript();
+  } catch (err: any) {
+    console.error('[Google GSI] Failed to load script:', err);
+    onError?.(err instanceof Error ? err : new Error('Échec de chargement du SDK Google.'));
+    return false;
+  }
+
+  const google = (window as any).google;
+  if (!google?.accounts?.id || typeof google.accounts.id.renderButton !== 'function') {
+    console.error('[Google GSI] google.accounts.id.renderButton unavailable.');
+    onError?.(new Error('Service Google indisponible. Utilisez la connexion par e-mail.'));
+    return false;
+  }
+
+  try {
+    google.accounts.id.initialize({
+      client_id: clientId,
+      callback: (response: { credential?: string }) => {
+        if (response?.credential) {
+          onCredential(response.credential);
+        } else {
+          console.error('[Google GSI] Callback invoked without credential:', response);
+          onError?.(new Error('Aucun jeton Google reçu.'));
+        }
+      },
+      ux_mode: 'popup',
+      auto_select: false,
+      cancel_on_tap_outside: true,
+    });
+
+    container.innerHTML = '';
+    const width = Math.min(360, Math.max(240, container.clientWidth || 320));
+    google.accounts.id.renderButton(container, {
+      theme: 'outline',
+      size: 'large',
+      type: 'standard',
+      shape: 'rectangular',
+      text: 'continue_with',
+      logo_alignment: 'left',
+      width,
+    });
+    return true;
+  } catch (err: any) {
+    console.error('[Google GSI] renderButton error:', err);
+    onError?.(err instanceof Error ? err : new Error('Impossible d\'afficher le bouton Google.'));
+    return false;
+  }
+}
+
 export async function requestGoogleCredential(clientId: string): Promise<string> {
   await loadGoogleScript();
   const google = (window as any).google;
   if (!google?.accounts?.id) {
+    console.error('[Google GSI] google.accounts.id unavailable.');
     throw new Error('Service Google indisponible. Utilisez la connexion par e-mail.');
   }
 
@@ -106,6 +163,7 @@ export async function requestGoogleCredential(clientId: string): Promise<string>
     const timeout = window.setTimeout(() => {
       if (!settled) {
         settled = true;
+        console.error('[Google GSI] Credential request timed out.');
         reject(new Error('Délai dépassé pour la connexion Google. Réessayez ou utilisez l\'e-mail.'));
       }
     }, 60_000);
@@ -119,6 +177,7 @@ export async function requestGoogleCredential(clientId: string): Promise<string>
         if (response?.credential) {
           resolve(response.credential);
         } else {
+          console.error('[Google GSI] Callback invoked without credential:', response);
           reject(new Error('Aucun jeton Google reçu.'));
         }
       },
@@ -129,6 +188,12 @@ export async function requestGoogleCredential(clientId: string): Promise<string>
       if (notification?.isNotDisplayed?.() || notification?.isSkippedMoment?.()) {
         settled = true;
         window.clearTimeout(timeout);
+        console.error('[Google GSI] One Tap prompt blocked:', {
+          notDisplayed: notification?.isNotDisplayed?.(),
+          notDisplayedReason: notification?.getNotDisplayedReason?.(),
+          skipped: notification?.isSkippedMoment?.(),
+          skippedReason: notification?.getSkippedReason?.(),
+        });
         reject(new Error('La fenêtre Google n\'a pas pu s\'afficher. Autorisez les pop-ups ou utilisez la connexion par e-mail.'));
       }
     });
