@@ -23,6 +23,7 @@ use App\Http\Controllers\Api\ScheduleRequestController;
 use App\Http\Controllers\Api\ParentContactController;
 use App\Http\Controllers\Api\Dev\DevAuditController;
 use App\Http\Controllers\Api\Dev\DevCenterController;
+use App\Http\Controllers\Api\Dev\DevUserController;
 use App\Http\Controllers\Api\Dev\DevHealthController;
 use App\Http\Controllers\Api\Dev\DevIntegrityController;
 use App\Http\Controllers\Api\Dev\DevMaintenanceController;
@@ -244,4 +245,8 @@ Route::prefix('dev')
         Route::get('/centers', [DevCenterController::class, 'index']);
         Route::post('/centers', [DevCenterController::class, 'store']);
         Route::patch('/centers/{center}', [DevCenterController::class, 'update']);
+
+        Route::get('/users', [DevUserController::class, 'index']);
+        Route::post('/users', [DevUserController::class, 'store']);
+        Route::patch('/users/{user}', [DevUserController::class, 'update']);
     });
