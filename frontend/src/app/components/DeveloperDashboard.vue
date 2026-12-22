@@ -592,6 +592,199 @@
           </div>
         </div>
       </section>
+      <!-- ================================================================ -->
+      <!-- ONGLET 6 : ACCÈS & EMAILS (GMAIL / COMPTES)                      -->
+      <!-- ================================================================ -->
+      <section v-if="activeTab === 'users'" class="space-y-6" aria-label="Gestion des accès et emails">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">Accès &amp; Emails</h2>
+            <p class="text-xs text-gray-500">Ajoutez un compte email (notamment Gmail) pour autoriser l'accès à l'application via Google ou mot de passe.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              :disabled="loadingUsers"
+              @click="loadUsers"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-50 text-gray-700 text-xs font-bold transition-colors cursor-pointer"
+            >
+              <RefreshCw :class="['w-3.5 h-3.5', loadingUsers ? 'animate-spin' : '']" />
+              <span>Actualiser</span>
+            </button>
+            <button
+              type="button"
+              @click="showCreateUserForm = !showCreateUserForm"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              <Plus class="w-3.5 h-3.5" />
+              <span>{{ showCreateUserForm ? 'Fermer' : 'Ajouter un email' }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulaire d'ajout -->
+        <form
+          v-if="showCreateUserForm"
+          @submit.prevent="createUser"
+          class="bg-white rounded-2xl border border-gray-200 p-5 space-y-4"
+        >
+          <h3 class="text-sm font-bold text-gray-900">Nouvel accès email / Gmail</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Nom complet *</label>
+              <input
+                v-model="newUserForm.name"
+                type="text"
+                required
+                placeholder="Ex: Ahmed Benali"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Email (Gmail ou autre) *</label>
+              <input
+                v-model="newUserForm.email"
+                type="email"
+                required
+                placeholder="exemple@gmail.com"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Rôle *</label>
+              <select
+                v-model="newUserForm.role"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              >
+                <option value="director">Directeur</option>
+                <option value="secretary">Secrétaire</option>
+                <option value="teacher">Enseignant</option>
+                <option value="developer">Développeur (Support)</option>
+              </select>
+            </div>
+            <div v-if="newUserForm.role !== 'developer'">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Centre *</label>
+              <select
+                v-model="newUserForm.center_id"
+                required
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              >
+                <option value="">Sélectionner un centre...</option>
+                <option v-for="center in centersList" :key="center.id" :value="center.id">
+                  {{ center.name }}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Téléphone (optionnel)</label>
+              <input
+                v-model="newUserForm.phone"
+                type="text"
+                placeholder="+212..."
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Mot de passe (optionnel pour Gmail)</label>
+              <input
+                v-model="newUserForm.password"
+                type="password"
+                minlength="8"
+                placeholder="Vide = accès Google uniquement"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              @click="showCreateUserForm = false"
+              class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-bold cursor-pointer"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              :disabled="creatingUser"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+            >
+              <RefreshCw v-if="creatingUser" class="w-3.5 h-3.5 animate-spin" />
+              <span>Autoriser cet email</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Liste des emails autorisés -->
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <div v-if="loadingUsers && usersList.length === 0" class="p-8 text-center text-xs text-gray-500">
+            Chargement des comptes...
+          </div>
+          <div v-else-if="usersList.length === 0" class="p-8 text-center text-xs text-gray-500">
+            Aucun compte trouvé.
+          </div>
+          <div v-else class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200 text-[11px] font-bold text-gray-600 uppercase">
+                  <th class="px-4 py-3">Nom</th>
+                  <th class="px-4 py-3">Email</th>
+                  <th class="px-4 py-3">Rôle</th>
+                  <th class="px-4 py-3">Centre</th>
+                  <th class="px-4 py-3">Google</th>
+                  <th class="px-4 py-3">Statut</th>
+                  <th class="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 text-xs">
+                <tr v-for="u in usersList" :key="u.id" class="hover:bg-gray-50/70">
+                  <td class="px-4 py-3 font-semibold text-gray-900">{{ u.name }}</td>
+                  <td class="px-4 py-3 text-gray-700 font-mono text-[11px]">{{ u.email }}</td>
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/20">
+                      {{ u.role }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-gray-600">{{ u.center_name || '—' }}</td>
+                  <td class="px-4 py-3">
+                    <span
+                      :class="[
+                        'px-2 py-0.5 rounded-full text-[10px] font-bold border',
+                        u.has_google_link
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          : 'bg-gray-50 text-gray-500 border-gray-200',
+                      ]"
+                    >
+                      {{ u.has_google_link ? 'Lié' : 'Non lié' }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span
+                      :class="[
+                        'px-2 py-0.5 rounded-full text-[10px] font-bold border',
+                        u.is_active
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          : 'bg-red-50 text-red-700 border-red-200',
+                      ]"
+                    >
+                      {{ u.is_active ? 'Actif' : 'Désactivé' }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      @click="toggleUserStatus(u)"
+                      class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer"
+                      :class="u.is_active ? 'border-red-200 text-red-700 hover:bg-red-50' : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'"
+                    >
+                      {{ u.is_active ? 'Désactiver' : 'Réactiver' }}
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Modale échantillon d'intégrité -->
@@ -872,12 +1065,13 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Users,
   Wrench,
   X,
 } from 'lucide-vue-next';
 import api from '../utils/api';
 
-type DevTab = 'health' | 'integrity' | 'audit' | 'maintenance' | 'centers';
+type DevTab = 'health' | 'integrity' | 'audit' | 'maintenance' | 'centers' | 'users';
 
 defineProps<{
   userName: string;
@@ -893,6 +1087,7 @@ const tabs = [
   { id: 'audit' as DevTab, label: 'Journal', icon: FileText },
   { id: 'maintenance' as DevTab, label: 'Maintenance', icon: Wrench },
   { id: 'centers' as DevTab, label: 'Centres', icon: Building2 },
+  { id: 'users' as DevTab, label: 'Accès', icon: Users },
 ];
 
 const activeTab = ref<DevTab>('health');
@@ -981,6 +1176,11 @@ function selectTab(tab: DevTab) {
     loadMaintenance();
   } else if (tab === 'centers') {
     loadCenters();
+  } else if (tab === 'users') {
+    loadUsers();
+    if (centersList.value.length === 0) {
+      loadCenters();
+    }
   }
 }
 
@@ -1255,6 +1455,77 @@ async function confirmToggleCenterStatus() {
     errorMessage.value = err.response?.data?.message || 'Impossible de modifier le statut du centre.';
   } finally {
     togglingCenter.value = false;
+  }
+}
+
+// Accès & Emails (Gmail / comptes)
+const loadingUsers = ref(false);
+const usersList = ref<any[]>([]);
+const showCreateUserForm = ref(false);
+const creatingUser = ref(false);
+const newUserForm = ref({
+  name: '',
+  email: '',
+  role: 'director',
+  center_id: '' as string | number,
+  phone: '',
+  password: '',
+});
+
+async function loadUsers() {
+  loadingUsers.value = true;
+  errorMessage.value = '';
+  try {
+    const res = await api.get('/api/dev/users');
+    usersList.value = Array.isArray(res.data?.data) ? res.data.data : [];
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de charger la liste des accès.';
+  } finally {
+    loadingUsers.value = false;
+  }
+}
+
+async function createUser() {
+  creatingUser.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const payload: Record<string, any> = {
+      name: newUserForm.value.name.trim(),
+      email: newUserForm.value.email.trim(),
+      role: newUserForm.value.role,
+      phone: newUserForm.value.phone.trim() || null,
+    };
+    if (newUserForm.value.role !== 'developer') {
+      payload.center_id = Number(newUserForm.value.center_id);
+    }
+    if (newUserForm.value.password) {
+      payload.password = newUserForm.value.password;
+    }
+    const res = await api.post('/api/dev/users', payload);
+    successMessage.value = res.data?.message || 'Email autorisé avec succès.';
+    newUserForm.value = { name: '', email: '', role: 'director', center_id: '', phone: '', password: '' };
+    showCreateUserForm.value = false;
+    await loadUsers();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible d\'ajouter cet email.';
+  } finally {
+    creatingUser.value = false;
+  }
+}
+
+async function toggleUserStatus(user: any) {
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const nextStatus = !user.is_active;
+    await api.patch(`/api/dev/users/${user.id}`, { is_active: nextStatus });
+    successMessage.value = nextStatus
+      ? `Le compte ${user.email} a été réactivé.`
+      : `Le compte ${user.email} a été désactivé.`;
+    await loadUsers();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de modifier le statut de ce compte.';
   }
 }
 
