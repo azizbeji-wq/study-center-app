@@ -135,18 +135,43 @@ class DevUserController extends Controller
 
     /**
      * PATCH /api/dev/users/{user}
-     * Active/désactive un compte ou modifie son rôle / centre.
+     * Met à jour un compte (nom, email, téléphone, rôle, centre, mot de passe optionnel, statut actif).
      */
     public function update(Request $request, int $userId): JsonResponse
     {
         $user = User::withoutGlobalScope('center')->findOrFail($userId);
 
+        $targetRole = $request->input('role', $user->role);
+
         $validated = $request->validate([
             'is_active' => 'sometimes|boolean',
             'role' => ['sometimes', Rule::in(['developer', 'director', 'secretary', 'teacher'])],
-            'center_id' => 'sometimes|nullable|integer|exists:centers,id',
+            'center_id' => [
+                Rule::requiredIf(fn () => $targetRole !== 'developer' && $request->has('role')),
+                'sometimes',
+                'nullable',
+                'integer',
+                'exists:centers,id',
+            ],
             'name' => 'sometimes|required|string|max:255',
+            'email' => [
+                'sometimes',
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
             'phone' => 'sometimes|nullable|string|max:40',
+            'password' => 'sometimes|nullable|string|min:8|max:128',
+        ], [
+            'name.required' => 'Le nom est obligatoire.',
+            'email.required' => 'L\'adresse email est obligatoire.',
+            'email.email' => 'Veuillez saisir une adresse email valide.',
+            'email.unique' => 'Cette adresse email est déjà enregistrée.',
+            'role.in' => 'Le rôle sélectionné est invalide.',
+            'center_id.required' => 'Le centre est obligatoire pour ce rôle.',
+            'center_id.exists' => 'Le centre sélectionné est introuvable.',
+            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
         ]);
 
         if (isset($validated['is_active']) && ! $validated['is_active'] && $user->id === $request->user()->id) {
@@ -155,14 +180,38 @@ class DevUserController extends Controller
             ], 422);
         }
 
-        $user->update($validated);
+        if (isset($validated['role']) && $validated['role'] !== 'developer' && $user->id === $request->user()->id) {
+            return response()->json([
+                'message' => 'Vous ne pouvez pas retirer le rôle developer de votre propre compte.',
+            ], 422);
+        }
+
+        $data = $validated;
+        if (array_key_exists('name', $data)) {
+            $data['name'] = trim($data['name']);
+        }
+        if (array_key_exists('email', $data)) {
+            $data['email'] = strtolower(trim($data['email']));
+        }
+        if (isset($data['role']) && $data['role'] === 'developer') {
+            $data['center_id'] = null;
+        }
+        if (array_key_exists('password', $data)) {
+            if (! empty($data['password'])) {
+                $data['password'] = Hash::make($data['password']);
+            } else {
+                unset($data['password']);
+            }
+        }
+
+        $user->update($data);
 
         ActivityLog::record(
             $request->user(),
             'account',
             'dev_user_updated',
             "Mise à jour de l'accès {$user->email} depuis le Support technique",
-            ['updated_user_id' => $user->id, 'changes' => array_keys($validated)],
+            ['updated_user_id' => $user->id, 'changes' => array_values(array_diff(array_keys($data), ['password']))],
             $request->ip()
         );
 
@@ -180,6 +229,41 @@ class DevUserController extends Controller
                 'has_google_link' => $user->socialAccounts()->where('provider', 'google')->exists(),
                 'created_at' => $user->created_at?->toISOString(),
             ],
+        ]);
+    }
+
+    /**
+     * DELETE /api/dev/users/{user}
+     * Supprime définitivement un compte utilisateur depuis le Support technique.
+     */
+    public function destroy(Request $request, int $userId): JsonResponse
+    {
+        $user = User::withoutGlobalScope('center')->findOrFail($userId);
+
+        if ($user->id === $request->user()->id) {
+            return response()->json([
+                'message' => 'Vous ne pouvez pas supprimer votre propre compte.',
+            ], 422);
+        }
+
+        $email = $user->email;
+        $role = $user->role;
+
+        $user->tokens()->delete();
+        $user->socialAccounts()->delete();
+        $user->delete();
+
+        ActivityLog::record(
+            $request->user(),
+            'account',
+            'dev_user_deleted',
+            "Suppression de l'accès {$email} (rôle : {$role}) depuis le Support technique",
+            ['deleted_user_id' => $userId, 'role' => $role],
+            $request->ip()
+        );
+
+        return response()->json([
+            'message' => "Le compte {$email} a été supprimé avec succès.",
         ]);
     }
 }
