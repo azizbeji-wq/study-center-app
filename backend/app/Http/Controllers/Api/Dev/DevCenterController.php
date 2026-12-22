@@ -179,4 +179,30 @@ class DevCenterController extends Controller
             'center' => $center->fresh()->load('director:id,center_id,name,email,phone,is_active'),
         ]);
     }
+
+    /**
+     * DELETE /api/dev/centers/{center}
+     * Supprime (soft delete) un centre depuis le Support technique.
+     */
+    public function destroy(Request $request, Center $center): JsonResponse
+    {
+        $centerId = $center->id;
+        $centerName = $center->name;
+
+        $center->update(['is_active' => false]);
+        $center->delete();
+
+        ActivityLog::record(
+            $request->user(),
+            'account',
+            'center_deleted',
+            "Suppression du centre {$centerName} depuis le Support technique",
+            ['center_id' => $centerId],
+            $request->ip()
+        );
+
+        return response()->json([
+            'message' => "Le centre {$centerName} a été supprimé avec succès.",
+        ]);
+    }
 }

@@ -245,8 +245,10 @@ Route::prefix('dev')
         Route::get('/centers', [DevCenterController::class, 'index']);
         Route::post('/centers', [DevCenterController::class, 'store']);
         Route::patch('/centers/{center}', [DevCenterController::class, 'update']);
+        Route::delete('/centers/{center}', [DevCenterController::class, 'destroy']);
 
         Route::get('/users', [DevUserController::class, 'index']);
         Route::post('/users', [DevUserController::class, 'store']);
         Route::patch('/users/{user}', [DevUserController::class, 'update']);
+        Route::delete('/users/{user}', [DevUserController::class, 'destroy']);
     });

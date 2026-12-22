@@ -530,6 +530,89 @@
           </div>
         </div>
 
+        <!-- Formulaire de modification du centre -->
+        <form
+          v-if="editingCenter"
+          @submit.prevent="updateCenter"
+          class="bg-white rounded-2xl border border-[#4F3F7A]/30 p-5 space-y-4 shadow-sm"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-gray-900">Modifier le centre : {{ editingCenter.name }}</h3>
+            <button type="button" @click="editingCenter = null" aria-label="Fermer" class="p-1 text-gray-400 hover:text-gray-700 cursor-pointer">
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Nom du centre *</label>
+              <input
+                v-model="editCenterForm.name"
+                type="text"
+                required
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Ville</label>
+              <input
+                v-model="editCenterForm.city"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Téléphone</label>
+              <input
+                v-model="editCenterForm.phone"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Adresse</label>
+              <input
+                v-model="editCenterForm.address"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Fin d'abonnement</label>
+              <input
+                v-model="editCenterForm.subscription_ends_at"
+                type="date"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">URL du logo</label>
+              <input
+                v-model="editCenterForm.logo_url"
+                type="url"
+                placeholder="https://..."
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              @click="editingCenter = null"
+              class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-bold cursor-pointer"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              :disabled="updatingCenter"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+            >
+              <RefreshCw v-if="updatingCenter" class="w-3.5 h-3.5 animate-spin" />
+              <span>Enregistrer</span>
+            </button>
+          </div>
+        </form>
+
         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           <div v-if="loadingCenters && centersList.length === 0" class="p-8 text-center text-xs text-gray-500">
             Chargement des centres...
@@ -576,15 +659,35 @@
                     </span>
                   </td>
                   <td class="px-4 py-3 text-right">
-                    <button
-                      type="button"
-                      @click="askToggleCenterStatus(center)"
-                      :class="center.is_active
-                        ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold transition-colors cursor-pointer'
-                        : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition-colors cursor-pointer'"
-                    >
-                      <span>{{ center.is_active ? 'Suspendre' : 'Activer' }}</span>
-                    </button>
+                    <div class="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        @click="startEditCenter(center)"
+                        title="Modifier"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 text-[11px] font-bold transition-colors cursor-pointer"
+                      >
+                        <Pencil class="w-3 h-3" />
+                        <span>Modifier</span>
+                      </button>
+                      <button
+                        type="button"
+                        @click="askToggleCenterStatus(center)"
+                        :class="center.is_active
+                          ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition-colors cursor-pointer'
+                          : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition-colors cursor-pointer'"
+                      >
+                        <span>{{ center.is_active ? 'Suspendre' : 'Activer' }}</span>
+                      </button>
+                      <button
+                        type="button"
+                        @click="centerToDelete = center"
+                        title="Supprimer"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold transition-colors cursor-pointer"
+                      >
+                        <Trash2 class="w-3 h-3" />
+                        <span>Supprimer</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               </tbody>
@@ -620,6 +723,38 @@
               <span>{{ showCreateUserForm ? 'Fermer' : 'Ajouter un email' }}</span>
             </button>
           </div>
+        </div>
+
+        <!-- Filtres (recherche + rôle) -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <Search class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              v-model="usersSearch"
+              @keyup.enter="loadUsers"
+              type="text"
+              placeholder="Rechercher par nom ou email..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+            />
+          </div>
+          <select
+            v-model="usersRoleFilter"
+            @change="loadUsers"
+            class="px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+          >
+            <option value="">Tous les rôles</option>
+            <option value="developer">Développeur (Support)</option>
+            <option value="director">Directeur</option>
+            <option value="secretary">Secrétaire</option>
+            <option value="teacher">Enseignant</option>
+          </select>
+          <button
+            type="button"
+            @click="loadUsers"
+            class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold cursor-pointer"
+          >
+            Filtrer
+          </button>
         </div>
 
         <!-- Formulaire d'ajout -->
@@ -714,6 +849,100 @@
           </div>
         </form>
 
+        <!-- Formulaire de modification -->
+        <form
+          v-if="editingUser"
+          @submit.prevent="updateUser"
+          class="bg-white rounded-2xl border border-[#4F3F7A]/30 p-5 space-y-4 shadow-sm"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-gray-900">Modifier le compte : {{ editingUser.email }}</h3>
+            <button type="button" @click="cancelEditUser" aria-label="Fermer" class="p-1 text-gray-400 hover:text-gray-700 cursor-pointer">
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Nom complet *</label>
+              <input
+                v-model="editUserForm.name"
+                type="text"
+                required
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Email (Gmail ou autre) *</label>
+              <input
+                v-model="editUserForm.email"
+                type="email"
+                required
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Rôle *</label>
+              <select
+                v-model="editUserForm.role"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              >
+                <option value="director">Directeur</option>
+                <option value="secretary">Secrétaire</option>
+                <option value="teacher">Enseignant</option>
+                <option value="developer">Développeur (Support)</option>
+              </select>
+            </div>
+            <div v-if="editUserForm.role !== 'developer'">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Centre *</label>
+              <select
+                v-model="editUserForm.center_id"
+                required
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              >
+                <option value="">Sélectionner un centre...</option>
+                <option v-for="center in centersList" :key="center.id" :value="center.id">
+                  {{ center.name }}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Téléphone (optionnel)</label>
+              <input
+                v-model="editUserForm.phone"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Nouveau mot de passe (laisser vide pour conserver)</label>
+              <input
+                v-model="editUserForm.password"
+                type="password"
+                minlength="8"
+                placeholder="Vide = inchangé"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]/30 focus:border-[#4F3F7A]"
+              />
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              @click="cancelEditUser"
+              class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-bold cursor-pointer"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              :disabled="updatingUser"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+            >
+              <RefreshCw v-if="updatingUser" class="w-3.5 h-3.5 animate-spin" />
+              <span>Enregistrer</span>
+            </button>
+          </div>
+        </form>
+
         <!-- Liste des emails autorisés -->
         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           <div v-if="loadingUsers && usersList.length === 0" class="p-8 text-center text-xs text-gray-500">
@@ -770,14 +999,34 @@
                     </span>
                   </td>
                   <td class="px-4 py-3 text-right">
-                    <button
-                      type="button"
-                      @click="toggleUserStatus(u)"
-                      class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer"
-                      :class="u.is_active ? 'border-red-200 text-red-700 hover:bg-red-50' : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'"
-                    >
-                      {{ u.is_active ? 'Désactiver' : 'Réactiver' }}
-                    </button>
+                    <div class="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        @click="startEditUser(u)"
+                        title="Modifier"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 text-[11px] font-bold transition-colors cursor-pointer"
+                      >
+                        <Pencil class="w-3 h-3" />
+                        <span>Modifier</span>
+                      </button>
+                      <button
+                        type="button"
+                        @click="toggleUserStatus(u)"
+                        class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer"
+                        :class="u.is_active ? 'border-amber-200 text-amber-800 hover:bg-amber-50' : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'"
+                      >
+                        {{ u.is_active ? 'Désactiver' : 'Réactiver' }}
+                      </button>
+                      <button
+                        type="button"
+                        @click="userToDelete = u"
+                        title="Supprimer"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-[11px] font-bold transition-colors cursor-pointer"
+                      >
+                        <Trash2 class="w-3 h-3" />
+                        <span>Supprimer</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               </tbody>
@@ -786,6 +1035,90 @@
         </div>
       </section>
     </main>
+
+    <!-- Modale de confirmation de suppression d'utilisateur -->
+    <div
+      v-if="userToDelete"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Confirmer la suppression"
+      @click.self="userToDelete = null"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <Trash2 class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-gray-900">Supprimer ce compte ?</h3>
+            <p class="text-xs text-gray-600 mt-1">
+              L'accès <strong>{{ userToDelete.email }}</strong> ({{ userToDelete.role }}) sera supprimé définitivement, ainsi que ses sessions actives et liens Google.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            @click="userToDelete = null"
+            class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-bold cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            :disabled="deletingUser"
+            @click="confirmDeleteUser"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+          >
+            <RefreshCw v-if="deletingUser" class="w-3.5 h-3.5 animate-spin" />
+            <span>Supprimer définitivement</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale de confirmation de suppression de centre -->
+    <div
+      v-if="centerToDelete"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Confirmer la suppression du centre"
+      @click.self="centerToDelete = null"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <Trash2 class="w-4 h-4" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-gray-900">Supprimer ce centre ?</h3>
+            <p class="text-xs text-gray-600 mt-1">
+              Le centre <strong>{{ centerToDelete.name }}</strong> sera désactivé et archivé (suppression douce).
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            @click="centerToDelete = null"
+            class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-bold cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            :disabled="deletingCenter"
+            @click="confirmDeleteCenter"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+          >
+            <RefreshCw v-if="deletingCenter" class="w-3.5 h-3.5 animate-spin" />
+            <span>Supprimer</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Modale échantillon d'intégrité -->
     <div
@@ -1061,10 +1394,13 @@ import {
   DatabaseZap,
   FileText,
   LogOut,
+  Pencil,
   Plus,
   RefreshCw,
+  Search,
   ShieldCheck,
   Sparkles,
+  Trash2,
   Users,
   Wrench,
   X,
@@ -1458,9 +1794,82 @@ async function confirmToggleCenterStatus() {
   }
 }
 
-// Accès & Emails (Gmail / comptes)
+const editingCenter = ref<any | null>(null);
+const updatingCenter = ref(false);
+const editCenterForm = ref({
+  name: '',
+  city: '',
+  address: '',
+  phone: '',
+  logo_url: '',
+  subscription_ends_at: '',
+});
+
+const centerToDelete = ref<any | null>(null);
+const deletingCenter = ref(false);
+
+function startEditCenter(center: any) {
+  editingCenter.value = center;
+  editCenterForm.value = {
+    name: center.name || '',
+    city: center.city || '',
+    address: center.address || '',
+    phone: center.phone || '',
+    logo_url: center.logo_url || '',
+    subscription_ends_at: center.subscription_ends_at ? String(center.subscription_ends_at).slice(0, 10) : '',
+  };
+}
+
+async function updateCenter() {
+  if (!editingCenter.value) return;
+  updatingCenter.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const payload: Record<string, any> = {
+      name: editCenterForm.value.name.trim(),
+      city: editCenterForm.value.city.trim() || null,
+      address: editCenterForm.value.address.trim() || null,
+      phone: editCenterForm.value.phone.trim() || null,
+      logo_url: editCenterForm.value.logo_url.trim() || null,
+      subscription_ends_at: editCenterForm.value.subscription_ends_at || null,
+    };
+    const res = await api.patch(`/api/dev/centers/${editingCenter.value.id}`, payload);
+    successMessage.value = res.data?.message || 'Centre mis à jour avec succès.';
+    editingCenter.value = null;
+    await loadCenters();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de modifier ce centre.';
+  } finally {
+    updatingCenter.value = false;
+  }
+}
+
+async function confirmDeleteCenter() {
+  if (!centerToDelete.value) return;
+  deletingCenter.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const res = await api.delete(`/api/dev/centers/${centerToDelete.value.id}`);
+    successMessage.value = res.data?.message || 'Centre supprimé avec succès.';
+    if (editingCenter.value?.id === centerToDelete.value.id) {
+      editingCenter.value = null;
+    }
+    centerToDelete.value = null;
+    await loadCenters();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de supprimer ce centre.';
+  } finally {
+    deletingCenter.value = false;
+  }
+}
+
+// Accès & Emails (Gmail / comptes) — CRUD complet
 const loadingUsers = ref(false);
 const usersList = ref<any[]>([]);
+const usersSearch = ref('');
+const usersRoleFilter = ref('');
 const showCreateUserForm = ref(false);
 const creatingUser = ref(false);
 const newUserForm = ref({
@@ -1472,16 +1881,97 @@ const newUserForm = ref({
   password: '',
 });
 
+const editingUser = ref<any | null>(null);
+const updatingUser = ref(false);
+const editUserForm = ref({
+  name: '',
+  email: '',
+  role: 'director',
+  center_id: '' as string | number,
+  phone: '',
+  password: '',
+});
+
+const userToDelete = ref<any | null>(null);
+const deletingUser = ref(false);
+
 async function loadUsers() {
   loadingUsers.value = true;
   errorMessage.value = '';
   try {
-    const res = await api.get('/api/dev/users');
+    const params: Record<string, string> = {};
+    if (usersSearch.value.trim()) params.search = usersSearch.value.trim();
+    if (usersRoleFilter.value) params.role = usersRoleFilter.value;
+    const res = await api.get('/api/dev/users', { params });
     usersList.value = Array.isArray(res.data?.data) ? res.data.data : [];
   } catch (err: any) {
     errorMessage.value = err.response?.data?.message || 'Impossible de charger la liste des accès.';
   } finally {
     loadingUsers.value = false;
+  }
+}
+
+function startEditUser(user: any) {
+  showCreateUserForm.value = false;
+  editingUser.value = user;
+  editUserForm.value = {
+    name: user.name || '',
+    email: user.email || '',
+    role: user.role || 'director',
+    center_id: user.center_id ?? '',
+    phone: user.phone || '',
+    password: '',
+  };
+}
+
+function cancelEditUser() {
+  editingUser.value = null;
+}
+
+async function updateUser() {
+  if (!editingUser.value) return;
+  updatingUser.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const payload: Record<string, any> = {
+      name: editUserForm.value.name.trim(),
+      email: editUserForm.value.email.trim(),
+      role: editUserForm.value.role,
+      phone: editUserForm.value.phone.trim() || null,
+      center_id: editUserForm.value.role === 'developer' ? null : Number(editUserForm.value.center_id),
+    };
+    if (editUserForm.value.password) {
+      payload.password = editUserForm.value.password;
+    }
+    const res = await api.patch(`/api/dev/users/${editingUser.value.id}`, payload);
+    successMessage.value = res.data?.message || 'Compte mis à jour avec succès.';
+    editingUser.value = null;
+    await loadUsers();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de modifier ce compte.';
+  } finally {
+    updatingUser.value = false;
+  }
+}
+
+async function confirmDeleteUser() {
+  if (!userToDelete.value) return;
+  deletingUser.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+  try {
+    const res = await api.delete(`/api/dev/users/${userToDelete.value.id}`);
+    successMessage.value = res.data?.message || 'Compte supprimé avec succès.';
+    if (editingUser.value?.id === userToDelete.value.id) {
+      editingUser.value = null;
+    }
+    userToDelete.value = null;
+    await loadUsers();
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Impossible de supprimer ce compte.';
+  } finally {
+    deletingUser.value = false;
   }
 }
 
