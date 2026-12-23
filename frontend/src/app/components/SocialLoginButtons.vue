@@ -12,7 +12,7 @@
           type="button"
           :disabled="disabled || loadingProvider !== null"
           @click="$emit('google')"
-          class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+          class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
         >
           <span class="absolute left-4 flex items-center justify-center" aria-hidden="true">
             <svg v-if="loadingProvider !== 'google'" class="w-4 h-4" viewBox="0 0 24 24">
@@ -21,7 +21,7 @@
               <path fill="#FBBC05" d="M5.29 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78l4.01-3.1z" />
               <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z" />
             </svg>
-            <span v-else class="w-4 h-4 border-2 border-[#4F46E5] border-t-transparent rounded-full animate-spin" />
+            <span v-else class="w-4 h-4 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin" />
           </span>
           <span>Continuer avec Google</span>
         </button>
@@ -32,7 +32,7 @@
         type="button"
         :disabled="disabled || loadingProvider !== null"
         @click="$emit('facebook')"
-        class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+        class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
       >
         <span class="absolute left-4 flex items-center justify-center" aria-hidden="true">
           <svg v-if="loadingProvider !== 'facebook'" class="w-4 h-4" viewBox="0 0 24 24" fill="#1877F2">

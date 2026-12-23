@@ -11,7 +11,7 @@
             @input="$emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
             type="text"
             placeholder="Rechercher par école ou fichier..."
-            class="w-full pl-9 pr-8 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
+            class="w-full pl-9 pr-8 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
           />
           <button
             v-if="searchQuery"
@@ -26,7 +26,7 @@
         <select
           :value="filterSchoolId"
           @change="$emit('update:filterSchoolId', ($event.target as HTMLSelectElement).value ? Number(($event.target as HTMLSelectElement).value) : null)"
-          class="px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none min-w-[200px]"
+          class="px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none min-w-[200px]"
         >
           <option :value="null">Toutes les écoles ({{ schools.length }})</option>
           <option v-for="school in schools" :key="school.id" :value="school.id">
@@ -38,7 +38,7 @@
         <select
           :value="filterLevel"
           @change="$emit('update:filterLevel', ($event.target as HTMLSelectElement).value ? Number(($event.target as HTMLSelectElement).value) : null)"
-          class="px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none min-w-[150px]"
+          class="px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none min-w-[150px]"
         >
           <option :value="null">Tous les niveaux</option>
           <option v-for="lvl in levels" :key="lvl" :value="lvl">
@@ -50,7 +50,7 @@
         <select
           :value="filterSection"
           @change="$emit('update:filterSection', ($event.target as HTMLSelectElement).value || null)"
-          class="px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none min-w-[150px]"
+          class="px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none min-w-[150px]"
         >
           <option :value="null">Toutes les classes</option>
           <option v-for="sec in sectionOptions" :key="sec.value" :value="sec.value">
@@ -74,7 +74,7 @@
     <!-- Chargement -->
     <div v-if="loadingList" class="flex justify-center py-16">
       <div class="flex flex-col items-center gap-3">
-        <div class="w-9 h-9 border-4 border-[#4F46E5]/25 border-t-transparent rounded-full animate-spin"></div>
+        <div class="w-9 h-9 border-4 border-[#2563EB]/25 border-t-transparent rounded-full animate-spin"></div>
         <span class="text-xs font-medium text-gray-500">Chargement des emplois du temps...</span>
       </div>
     </div>
@@ -84,7 +84,7 @@
       v-else-if="imports.length === 0"
       class="bg-white border border-dashed border-gray-300 rounded-2xl p-12 text-center"
     >
-      <div class="w-14 h-14 rounded-2xl bg-[#EEF2FF] border border-[#4F46E5]/25 text-[#4F46E5] mx-auto flex items-center justify-center mb-3">
+      <div class="w-14 h-14 rounded-2xl bg-[#EFF6FF] border border-[#2563EB]/25 text-[#2563EB] mx-auto flex items-center justify-center mb-3">
         <FileText class="w-7 h-7" />
       </div>
       <h3 class="text-base font-bold text-gray-900">Aucun emploi du temps trouvé</h3>
@@ -103,7 +103,7 @@
         </button>
         <button
           @click="$emit('openImport')"
-          class="px-4 py-2 bg-[#4F46E5] text-white text-sm font-semibold rounded-lg hover:bg-[#4F46E5] transition-colors shadow-xs flex items-center gap-2 cursor-pointer"
+          class="px-4 py-2 bg-[#2563EB] text-white text-sm font-semibold rounded-lg hover:bg-[#2563EB] transition-colors shadow-xs flex items-center gap-2 cursor-pointer"
         >
           <Upload class="w-4 h-4" />
           <span>Importer maintenant</span>
@@ -116,7 +116,7 @@
       <article
         v-for="item in imports"
         :key="item.id"
-        class="bg-white rounded-xl border border-gray-200 hover:border-[#4F46E5]/25 hover:shadow-md transition-all p-5 flex flex-col justify-between group"
+        class="bg-white rounded-xl border border-gray-200 hover:border-[#2563EB]/25 hover:shadow-md transition-all p-5 flex flex-col justify-between group"
       >
         <div>
           <!-- Ligne supérieure avec icône type de fichier et badges -->
@@ -138,7 +138,7 @@
                 <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
                   <span>{{ formatLevel(item.level) }}</span>
                   <span class="text-gray-300">•</span>
-                  <span class="text-[#4F46E5] font-extrabold">{{ formatSectionDisplay(item.section) }}</span>
+                  <span class="text-[#2563EB] font-extrabold">{{ formatSectionDisplay(item.section) }}</span>
                 </h3>
                 <p class="text-xs text-gray-600 flex items-center gap-1 mt-0.5 truncate">
                   <Building2 class="w-3.5 h-3.5 text-gray-400 shrink-0" />
@@ -175,7 +175,7 @@
         <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
           <button
             @click="$emit('openViewer', item)"
-            class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-[#EEF2FF] hover:bg-[#EEF2FF] text-[#4F46E5] font-semibold text-xs rounded-lg border border-[#4F46E5]/25 transition-colors cursor-pointer"
+            class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-[#EFF6FF] hover:bg-[#EFF6FF] text-[#2563EB] font-semibold text-xs rounded-lg border border-[#2563EB]/25 transition-colors cursor-pointer"
             title="Prévisualiser le document"
           >
             <Eye class="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@
 
           <button
             @click="$emit('openEdit', item)"
-            class="p-2 border border-gray-200 text-gray-600 hover:text-[#4F46E5] hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+            class="p-2 border border-gray-200 text-gray-600 hover:text-[#2563EB] hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
             title="Modifier l'affectation ou le fichier"
             aria-label="Modifier"
           >

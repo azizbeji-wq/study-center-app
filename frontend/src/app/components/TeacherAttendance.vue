@@ -17,7 +17,7 @@
           type="button"
           @click="openPdfModal"
           :disabled="!selectedGroup || studentsList.length === 0"
-          class="px-3.5 py-1.5 bg-[#4F46E5] hover:bg-[#4F46E5] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#4F46E5]/20 cursor-pointer disabled:cursor-not-allowed shrink-0"
+          class="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#2563EB]/20 cursor-pointer disabled:cursor-not-allowed shrink-0"
           title="Exporter la feuille de présence officielle en PDF"
         >
           <Printer class="w-3.5 h-3.5" />
@@ -112,14 +112,14 @@
           <!-- Sélecteur de Groupe -->
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
-              <Users class="w-3.5 h-3.5 text-[#4F46E5]" />
+              <Users class="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Groupe d'Élèves</span>
             </label>
             <select
               v-model="selectedGroup"
               @change="onGroupChange"
               data-tour="teacher-attendance-group"
-              class="w-full text-xs font-semibold px-3 py-2.5 min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none cursor-pointer"
+              class="w-full text-xs font-semibold px-3 py-2.5 min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none cursor-pointer"
             >
               <option value="" disabled>-- Choisir un groupe --</option>
               <option v-for="g in groupsList" :key="g.group_name" :value="g.group_name">
@@ -131,13 +131,13 @@
           <!-- Sélecteur de Matière -->
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
-              <BookOpen class="w-3.5 h-3.5 text-[#4F46E5]" />
+              <BookOpen class="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Matière Enseignée</span>
             </label>
             <select
               v-model="selectedSubject"
               @change="fetchStudents"
-              class="w-full text-xs font-semibold px-3 py-2.5 min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none cursor-pointer"
+              class="w-full text-xs font-semibold px-3 py-2.5 min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none cursor-pointer"
             >
               <option value="" disabled>-- Choisir une matière --</option>
               <option v-for="subj in availableSubjects" :key="subj" :value="subj">
@@ -149,14 +149,14 @@
           <!-- Sélecteur de Date -->
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
-              <Calendar class="w-3.5 h-3.5 text-[#4F46E5]" />
+              <Calendar class="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Date de la Séance</span>
             </label>
             <input
               v-model="sessionDate"
               type="date"
               @change="fetchStudents"
-              class="w-full text-xs font-semibold px-3 py-2.5 min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
+              class="w-full text-xs font-semibold px-3 py-2.5 min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
             />
           </div>
         </div>
@@ -166,7 +166,7 @@
       <div
         v-if="selectedGroup && studentsList.length > 0"
         aria-live="polite"
-        class="bg-white rounded-2xl p-4 border border-[#4F46E5]/25 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+        class="bg-white rounded-2xl p-4 border border-[#2563EB]/25 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
       >
         <!-- Compteurs et Synthèse dynamique -->
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-gray-800">
@@ -197,10 +197,10 @@
           <button
             type="button"
             @click="openPdfModal"
-            class="min-h-[44px] px-3.5 py-1.5 bg-[#EEF2FF] hover:bg-[#EEF2FF] text-[#4F46E5] rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 border border-[#4F46E5]/25/70 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+            class="min-h-[44px] px-3.5 py-1.5 bg-[#EFF6FF] hover:bg-[#EFF6FF] text-[#2563EB] rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 border border-[#2563EB]/25/70 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             title="Aperçu et impression de la fiche d'appel en PDF"
           >
-            <Printer class="w-3.5 h-3.5 text-[#4F46E5]" />
+            <Printer class="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Imprimer / PDF</span>
           </button>
           <button
@@ -216,7 +216,7 @@
 
       <!-- Chargement des élèves -->
       <div v-if="loadingStudents" class="flex flex-col items-center justify-center py-16 bg-white rounded-2xl border border-gray-200">
-        <div class="w-10 h-10 border-4 border-[#4F46E5]/25 border-t-transparent rounded-full animate-spin mb-3"></div>
+        <div class="w-10 h-10 border-4 border-[#2563EB]/25 border-t-transparent rounded-full animate-spin mb-3"></div>
         <p class="text-xs font-semibold text-gray-500">Chargement de la liste des élèves...</p>
       </div>
 
@@ -225,7 +225,7 @@
         v-else-if="!selectedGroup"
         class="bg-white rounded-2xl border border-gray-200 p-12 text-center max-w-lg mx-auto space-y-3"
       >
-        <div class="w-14 h-14 bg-[#EEF2FF] text-[#4F46E5] rounded-2xl flex items-center justify-center mx-auto">
+        <div class="w-14 h-14 bg-[#EFF6FF] text-[#2563EB] rounded-2xl flex items-center justify-center mx-auto">
           <Users class="w-7 h-7" />
         </div>
         <h3 class="text-base font-bold text-gray-900">Sélectionnez un groupe</h3>
@@ -259,7 +259,7 @@
             >
               <!-- Info Élève -->
               <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center font-black text-sm shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-black text-sm shrink-0">
                   {{ student.name.charAt(0).toUpperCase() }}
                 </div>
                 <div class="min-w-0">
@@ -305,7 +305,7 @@
                     v-model="student.current_notes"
                     type="text"
                     placeholder="Motif / observation..."
-                    class="w-full min-h-[44px] text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
+                    class="w-full min-h-[44px] text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
                     :aria-label="`Observation pour ${student.name}`"
                   />
                 </div>
@@ -317,13 +317,13 @@
         <!-- Barre fixe en bas : Enregistrer la feuille d'appel -->
         <div class="sticky bottom-0 bg-white/95 backdrop-blur-xs p-4 rounded-2xl border border-gray-200 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 z-20">
           <div class="text-xs text-gray-600">
-            Séance du <span class="font-bold text-gray-900">{{ sessionDate }}</span> pour <span class="font-bold text-[#4F46E5]">{{ selectedGroup }}</span> ({{ selectedSubject }})
+            Séance du <span class="font-bold text-gray-900">{{ sessionDate }}</span> pour <span class="font-bold text-[#2563EB]">{{ selectedGroup }}</span> ({{ selectedSubject }})
           </div>
           <button
             type="button"
             @click="submitAttendance"
             :disabled="saving"
-            class="min-h-[44px] px-6 py-2.5 bg-[#4F46E5] hover:bg-[#4F46E5] active:bg-[#4F46E5] disabled:opacity-50 text-white font-extrabold rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-md shadow-[#4F46E5]/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4F46E5]"
+            class="min-h-[44px] px-6 py-2.5 bg-[#2563EB] hover:bg-[#2563EB] active:bg-[#2563EB] disabled:opacity-50 text-white font-extrabold rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-md shadow-[#2563EB]/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2563EB]"
             aria-label="Enregistrer la feuille d'appel"
           >
             <span v-if="saving" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
@@ -352,7 +352,7 @@
       </div>
 
       <div v-if="loadingHistory" class="flex justify-center py-12">
-        <div class="w-8 h-8 border-4 border-[#4F46E5]/25 border-t-transparent rounded-full animate-spin"></div>
+        <div class="w-8 h-8 border-4 border-[#2563EB]/25 border-t-transparent rounded-full animate-spin"></div>
       </div>
 
       <div
@@ -386,7 +386,7 @@
                 <td class="py-3 px-4 font-bold text-gray-900">{{ att.session_date }}</td>
                 <td class="py-3 px-4 font-semibold text-gray-800">{{ att.student?.name || 'Élève #' + att.student_id }}</td>
                 <td class="py-3 px-4">
-                  <span class="inline-block bg-[#EEF2FF] text-[#4F46E5] px-2 py-0.5 rounded font-bold text-[10px]">
+                  <span class="inline-block bg-[#EFF6FF] text-[#2563EB] px-2 py-0.5 rounded font-bold text-[10px]">
                     {{ att.group_name || 'N/A' }}
                   </span>
                 </td>
@@ -422,7 +422,7 @@
         class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl my-6 flex flex-col border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]"
       >
         <!-- Header de la modale -->
-        <div class="px-6 py-4 bg-[#4F46E5] text-white flex items-center justify-between shrink-0 shadow-sm">
+        <div class="px-6 py-4 bg-[#2563EB] text-white flex items-center justify-between shrink-0 shadow-sm">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center font-bold text-lg border border-white/20 shadow-inner">
               <Printer class="w-5 h-5 text-white" />
@@ -472,7 +472,7 @@
                 pdfFormat === 'blank' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-600 hover:text-gray-900'
               ]"
             >
-              <FileText class="w-3.5 h-3.5 text-[#4F46E5]" />
+              <FileText class="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Fiche Vierge (Émargement en classe)</span>
             </button>
           </div>
@@ -489,7 +489,7 @@
             <button
               type="button"
               @click="triggerPrintAttendance"
-              class="px-5 py-2 bg-[#4F46E5] hover:bg-[#4F46E5] text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2 shadow-md shadow-[#4F46E5]/20 cursor-pointer"
+              class="px-5 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2 shadow-md shadow-[#2563EB]/20 cursor-pointer"
             >
               <Printer class="w-4 h-4" />
               <span>Imprimer / Télécharger en PDF (A4)</span>
@@ -508,11 +508,11 @@
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div>
                   <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center font-black text-xl shadow-xs">
+                    <div class="w-11 h-11 rounded-xl bg-[#2563EB] text-white flex items-center justify-center font-black text-xl shadow-xs">
                       SC
                     </div>
                     <div>
-                      <h1 class="text-lg font-black text-[#4F46E5] uppercase tracking-tight">
+                      <h1 class="text-lg font-black text-[#2563EB] uppercase tracking-tight">
                         Centre d'Études & de Formation
                       </h1>
                       <p class="text-[11px] font-semibold text-gray-600">
@@ -526,7 +526,7 @@
                 </div>
 
                 <div class="text-right sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-100">
-                  <span class="inline-block px-3 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25">
+                  <span class="inline-block px-3 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB]/25">
                     FICHE OFFICIELLE D'APPEL & D'ÉMARGEMENT
                   </span>
                   <p class="text-[11px] font-semibold text-gray-500 mt-1">
@@ -544,7 +544,7 @@
               </div>
               <div>
                 <span class="text-[10px] font-bold text-gray-500 uppercase block">Groupe</span>
-                <strong class="text-[#4F46E5] text-xs">{{ selectedGroup }}</strong>
+                <strong class="text-[#2563EB] text-xs">{{ selectedGroup }}</strong>
               </div>
               <div>
                 <span class="text-[10px] font-bold text-gray-500 uppercase block">Niveau Scolaire</span>
@@ -557,14 +557,14 @@
             </div>
 
             <!-- Synthèse statistique si format rempli -->
-            <div v-if="pdfFormat === 'filled'" class="flex flex-wrap items-center justify-between gap-3 bg-[#EEF2FF]/60 p-3 rounded-xl border border-[#4F46E5]/25 text-xs">
-              <span class="font-bold text-[#4F46E5]">Statistiques de Séance :</span>
+            <div v-if="pdfFormat === 'filled'" class="flex flex-wrap items-center justify-between gap-3 bg-[#EFF6FF]/60 p-3 rounded-xl border border-[#2563EB]/25 text-xs">
+              <span class="font-bold text-[#2563EB]">Statistiques de Séance :</span>
               <div class="flex items-center gap-4 text-[11px]">
                 <span>Inscrits : <strong>{{ studentsList.length }}</strong></span>
                 <span class="text-emerald-700">Présents : <strong>{{ countStatus('present') }}</strong></span>
                 <span class="text-red-700">Absents : <strong>{{ countStatus('absent') }}</strong></span>
                 <span class="text-amber-700">Retards : <strong>{{ countStatus('late') }}</strong></span>
-                <span class="text-[#4F46E5] font-bold">Assiduité : <strong>{{ attendanceRate }}%</strong></span>
+                <span class="text-[#2563EB] font-bold">Assiduité : <strong>{{ attendanceRate }}%</strong></span>
               </div>
             </div>
 

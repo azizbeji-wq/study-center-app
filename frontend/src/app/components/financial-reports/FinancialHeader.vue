@@ -41,7 +41,7 @@ const accountingTabs = computed(() => [
       <div>
         <div class="flex items-center gap-2">
           <h2 class="text-2xl font-bold text-gray-900">Comptabilité & Pilotage Financier</h2>
-          <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25">
+          <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB]/25">
             Direction
           </span>
           <span v-if="summaryData?.monthlyClosing?.isClosed" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
@@ -59,19 +59,19 @@ const accountingTabs = computed(() => [
         <div class="flex items-center bg-gray-100 p-1 rounded-xl text-xs font-medium">
           <button
             @click="$emit('changePeriod', '12months')"
-            :class="['px-3 py-1.5 rounded-lg transition-all cursor-pointer', selectedPeriod === '12months' ? 'bg-white text-[#4F46E5] shadow-xs font-semibold' : 'text-gray-600 hover:text-gray-900']"
+            :class="['px-3 py-1.5 rounded-lg transition-all cursor-pointer', selectedPeriod === '12months' ? 'bg-white text-[#2563EB] shadow-xs font-semibold' : 'text-gray-600 hover:text-gray-900']"
           >
             12 Mois
           </button>
           <button
             @click="$emit('changePeriod', 'school_year')"
-            :class="['px-3 py-1.5 rounded-lg transition-all cursor-pointer', selectedPeriod === 'school_year' ? 'bg-white text-[#4F46E5] shadow-xs font-semibold' : 'text-gray-600 hover:text-gray-900']"
+            :class="['px-3 py-1.5 rounded-lg transition-all cursor-pointer', selectedPeriod === 'school_year' ? 'bg-white text-[#2563EB] shadow-xs font-semibold' : 'text-gray-600 hover:text-gray-900']"
           >
             Année Scolaire
           </button>
           <button
             @click="$emit('changePeriod', 'current_month')"
-            :class="['px-3 py-1.5 rounded-lg transition-all cursor-pointer', selectedPeriod === 'current_month' ? 'bg-white text-[#4F46E5] shadow-xs font-semibold' : 'text-gray-600 hover:text-gray-900']"
+            :class="['px-3 py-1.5 rounded-lg transition-all cursor-pointer', selectedPeriod === 'current_month' ? 'bg-white text-[#2563EB] shadow-xs font-semibold' : 'text-gray-600 hover:text-gray-900']"
           >
             Mois Précis
           </button>
@@ -82,7 +82,7 @@ const accountingTabs = computed(() => [
           v-if="selectedPeriod === 'school_year'"
           :value="selectedSchoolYear"
           @change="$emit('update:selectedSchoolYear', ($event.target as HTMLSelectElement).value); $emit('periodChanged')"
-          class="text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+          class="text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
         >
           <option value="2025-2026">Sept 2025 – Juin 2026</option>
           <option value="2026-2027">Sept 2026 – Juin 2027</option>
@@ -94,13 +94,13 @@ const accountingTabs = computed(() => [
           :value="selectedMonth"
           type="month"
           @change="$emit('update:selectedMonth', ($event.target as HTMLInputElement).value); $emit('periodChanged')"
-          class="text-xs bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+          class="text-xs bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
         />
 
         <!-- Boutons d'Action -->
         <button
           @click="$emit('openExpenseModal')"
-          class="inline-flex items-center gap-1.5 px-3 py-2 bg-[#4F46E5] hover:bg-[#4F46E5] text-white rounded-xl text-xs font-medium transition-colors shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-white rounded-xl text-xs font-medium transition-colors shadow-xs cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Dépense</span>
@@ -135,7 +135,7 @@ const accountingTabs = computed(() => [
         :class="[
           'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-medium whitespace-nowrap transition-all cursor-pointer',
           activeSubTab === tab.id
-            ? 'bg-[#4F46E5] text-white shadow-xs'
+            ? 'bg-[#2563EB] text-white shadow-xs'
             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
         ]"
       >
@@ -145,7 +145,7 @@ const accountingTabs = computed(() => [
           v-if="tab.badge"
           :class="[
             'text-[10px] px-1.5 py-0.2 rounded-full font-bold',
-            activeSubTab === tab.id ? 'bg-[#4F46E5] text-white' : 'bg-gray-200 text-gray-700'
+            activeSubTab === tab.id ? 'bg-[#2563EB] text-white' : 'bg-gray-200 text-gray-700'
           ]"
         >
           {{ tab.badge }}

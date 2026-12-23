@@ -14,7 +14,7 @@
           <h3 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
             <span>{{ formatLevel(item.level) }}</span>
             <span>•</span>
-            <span class="text-[#4F46E5]">{{ formatSectionDisplay(item.section) }}</span>
+            <span class="text-[#2563EB]">{{ formatSectionDisplay(item.section) }}</span>
           </h3>
           <p class="text-xs text-gray-500 truncate mt-0.5">
             {{ item.school_name }} — {{ item.file_name }}
@@ -36,7 +36,7 @@
             v-if="viewerUrl"
             :href="viewerUrl"
             :download="item.file_name"
-            class="flex items-center gap-1.5 px-3 py-1.5 bg-[#4F46E5] text-white text-xs font-semibold rounded-lg hover:bg-[#4F46E5] transition-colors shadow-xs"
+            class="flex items-center gap-1.5 px-3 py-1.5 bg-[#2563EB] text-white text-xs font-semibold rounded-lg hover:bg-[#2563EB] transition-colors shadow-xs"
           >
             <Download class="w-3.5 h-3.5" />
             <span>Télécharger</span>
@@ -54,7 +54,7 @@
       <!-- Corps d'aperçu -->
       <div class="flex-1 overflow-auto p-4 bg-gray-100 flex items-center justify-center min-h-[420px]">
         <div v-if="loading" class="flex flex-col items-center gap-2 py-16">
-          <div class="w-8 h-8 border-4 border-[#4F46E5]/25 border-t-transparent rounded-full animate-spin"></div>
+          <div class="w-8 h-8 border-4 border-[#2563EB]/25 border-t-transparent rounded-full animate-spin"></div>
           <p class="text-xs text-gray-500">Chargement du document...</p>
         </div>
 
