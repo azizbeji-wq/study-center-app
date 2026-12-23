@@ -22,7 +22,7 @@
         <div class="min-w-0">
           <h1 class="text-base font-bold text-[#1E1A2B] leading-tight truncate">{{ centerName }}</h1>
           <p class="text-xs text-[#5A5470] flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#F97316] inline-block" aria-hidden="true"></span>
+            <span class="w-2 h-2 rounded-full bg-[#D97706] inline-block" aria-hidden="true"></span>
             <span>Espace Directeur</span>
           </p>
         </div>
@@ -32,7 +32,7 @@
       <div class="px-3 pt-3 pb-1 shrink-0 flex items-center gap-1.5">
         <button
           @click="isSearchOpen = true"
-          class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200/90 border border-gray-200 text-gray-600 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer group shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200/90 border border-gray-200 text-gray-600 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer group shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
           aria-label="Recherche globale rapide (Touche /)"
         >
           <div class="flex items-center gap-2">
@@ -43,12 +43,12 @@
         </button>
         <button
           @click="isGuideOpen = true"
-          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#2563EB]/10 hover:bg-[#2563EB]/20 border border-[#2563EB]/20 text-[#2563EB] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#0D9488]/10 hover:bg-[#0D9488]/20 border border-[#0D9488]/20 text-[#0D9488] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
           aria-label="Guide d'utilisation (Touche ?)"
           title="Guide d'utilisation (Touche ?)"
         >
           <BookOpen class="w-4 h-4" />
-          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#2563EB] text-white">?</span>
+          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#0D9488] text-white">?</span>
         </button>
       </div>
 
@@ -60,12 +60,12 @@
           :class="[
             'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px] cursor-pointer',
             activeTab === tab.id
-              ? 'bg-[#EFF6FF] text-[#2563EB] font-bold'
+              ? 'bg-[#F0FDFA] text-[#0D9488] font-bold'
               : 'text-[#5A5470] hover:bg-[#F5F5F7] hover:text-[#1E1A2B]'
           ]"
         >
-          <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#F97316] shrink-0" aria-hidden="true"></span>
-          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#2563EB]' : 'text-[#5A5470]']" aria-hidden="true" />
+          <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#D97706] shrink-0" aria-hidden="true"></span>
+          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#0D9488]' : 'text-[#5A5470]']" aria-hidden="true" />
           {{ tab.label }}
         </button>
       </nav>
@@ -74,19 +74,19 @@
       <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#7A6AA8] border border-white/20 text-white transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0F766E] hover:bg-[#7A6AA8] border border-white/20 text-white transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-[#2563EB] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#0D9488] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               <GraduationCap class="w-4 h-4" />
             </div>
             <div class="text-left min-w-0">
-              <p class="text-xs font-bold text-gray-900 group-hover:text-[#2563EB] leading-tight truncate">Espace Enseignant</p>
-              <p class="text-[10px] text-[#2563EB] font-medium truncate">Mes cours & groupes</p>
+              <p class="text-xs font-bold text-gray-900 group-hover:text-[#0D9488] leading-tight truncate">Espace Enseignant</p>
+              <p class="text-[10px] text-[#0D9488] font-medium truncate">Mes cours & groupes</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-[#2563EB] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+          <span class="text-xs font-bold text-[#0D9488] group-hover:text-[#0D9488] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
         </button>
       </div>
 
@@ -96,14 +96,14 @@
           @click="showAccountModal = true; isMobileMenuOpen = false"
           class="flex items-center gap-2.5 p-2 rounded-xl border border-transparent hover:bg-gray-50 transition-all text-left group min-h-[44px]"
         >
-          <div class="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold text-xs shrink-0">
+          <div class="w-8 h-8 rounded-lg bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center font-bold text-xs shrink-0">
             {{ currentDisplayName ? currentDisplayName.charAt(0).toUpperCase() : 'D' }}
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-gray-900 truncate group-hover:text-[#2563EB]">{{ currentDisplayName }}</p>
+            <p class="text-sm font-bold text-gray-900 truncate group-hover:text-[#0D9488]">{{ currentDisplayName }}</p>
             <p class="text-[10px] text-gray-500 truncate">Mon Compte</p>
           </div>
-          <UserCog class="w-4 h-4 text-gray-400 group-hover:text-[#2563EB]" />
+          <UserCog class="w-4 h-4 text-gray-400 group-hover:text-[#0D9488]" />
         </button>
         <button
           @click="$emit('logout')"
@@ -145,7 +145,7 @@
 
           <button
             @click="$emit('switch-portal', 'teacher')"
-            class="px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#2563EB]/25 text-[#2563EB] text-xs font-bold flex items-center gap-1.5 hover:bg-[#EFF6FF] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
+            class="px-2.5 py-1.5 rounded-lg bg-[#F0FDFA] border border-[#0D9488]/25 text-[#0D9488] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F0FDFA] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
             title="Basculer vers l'espace enseignant"
           >
             <GraduationCap class="w-3.5 h-3.5" />

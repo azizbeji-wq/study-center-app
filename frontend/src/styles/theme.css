@@ -2,19 +2,19 @@
 
 :root {
   --font-size: 16px;
-  --background: #F8FAFC;
+  --background: #F8FAFA;
   --foreground: #1E1A2B;
   --card: #FFFFFF;
   --card-foreground: #1E1A2B;
   --popover: #FFFFFF;
   --popover-foreground: #1E1A2B;
-  --primary: #2563EB;
+  --primary: #0D9488;
   --primary-foreground: #FFFFFF;
   --secondary: #F3F2F6;
   --secondary-foreground: #1E1A2B;
   --muted: #F5F5F7;
   --muted-foreground: #5A5470;
-  --accent: #F97316;
+  --accent: #D97706;
   --accent-foreground: #1E1A2B;
   --destructive: #8A271B;
   --destructive-foreground: #FFFFFF;
@@ -24,16 +24,16 @@
   --switch-background: #E5E7EB;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #2563EB;
+  --ring: #0D9488;
   --radius: 0.75rem;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #1E1A2B;
-  --sidebar-primary: #EFF6FF;
-  --sidebar-primary-foreground: #2563EB;
+  --sidebar-primary: #F0FDFA;
+  --sidebar-primary-foreground: #0D9488;
   --sidebar-accent: #F5F5F7;
   --sidebar-accent-foreground: #1E1A2B;
   --sidebar-border: #E5E7EB;
-  --sidebar-ring: #2563EB;
+  --sidebar-ring: #0D9488;
 }
 
 .dark {
@@ -75,16 +75,16 @@
 
 @theme inline {
   --color-violet-logo: #8878A8;
-  --color-violet-fort: #2563EB;
-  --color-violet-moyen: #1D4ED8;
-  --color-violet-pale: #EFF6FF;
-  --color-or: #F97316;
-  --color-fond: #F8FAFC;
+  --color-violet-fort: #0D9488;
+  --color-violet-moyen: #0F766E;
+  --color-violet-pale: #F0FDFA;
+  --color-or: #D97706;
+  --color-fond: #F8FAFA;
   --color-surface: #FFFFFF;
   --color-bordure: #E5E7EB;
   --color-texte: #1E1A2B;
   --color-texte-secondaire: #5A5470;
-  --color-focus: #2563EB;
+  --color-focus: #0D9488;
 
   --color-success-text: #14573C;
   --color-success-bg: #DDF1E6;
@@ -95,7 +95,7 @@
   --color-info-text: #1F4568;
   --color-info-bg: #DDE8F3;
 
-  --color-role-director: #F97316;
+  --color-role-director: #D97706;
   --color-role-secretary: #7FB3D5;
   --color-role-teacher: #E0705A;
 
@@ -151,7 +151,7 @@
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     color: #1E1A2B;
-    background-color: #F8FAFC;
+    background-color: #F8FAFA;
     overflow-x: hidden;
   }
 
@@ -160,7 +160,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid #2563EB;
+    outline: 3px solid #0D9488;
     outline-offset: 2px;
   }
 

@@ -50,7 +50,7 @@
           </div>
           <div class="flex justify-between py-1.5 border-b border-gray-200/60">
             <span class="text-gray-500 font-medium">Période concernée :</span>
-            <span class="font-semibold text-[#2563EB]">{{ teacher.payout_month || 'Mois en cours' }}</span>
+            <span class="font-semibold text-[#0D9488]">{{ teacher.payout_month || 'Mois en cours' }}</span>
           </div>
           <div class="flex justify-between py-1.5 border-b border-gray-200/60">
             <span class="text-gray-500 font-medium">Formule appliquée :</span>

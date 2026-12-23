@@ -10,7 +10,7 @@
         <button
           @click="openAddModal"
           data-tour="schedule-add-btn"
-          class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white font-medium rounded-lg hover:bg-[#2563EB] transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2 bg-[#0D9488] text-white font-medium rounded-lg hover:bg-[#0D9488] transition-colors shadow-sm"
         >
           <Plus class="w-4 h-4" />
           Planifier un cours
@@ -27,7 +27,7 @@
         :class="[
           'px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-xs',
           selectedLevel === level
-            ? 'bg-[#2563EB] text-white'
+            ? 'bg-[#0D9488] text-white'
             : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
         ]"
       >
@@ -40,7 +40,7 @@
       <label class="text-xs font-semibold text-gray-700 uppercase tracking-wider">Groupe</label>
       <select
         v-model="selectedGroup"
-        class="px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+        class="px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
       >
         <option value="">Tous les groupes</option>
         <option v-for="g in groupOptions" :key="g" :value="g">{{ g }}</option>
@@ -49,7 +49,7 @@
 
     <!-- Loading -->
     <div v-if="loading" class="flex justify-center py-12">
-      <div class="w-8 h-8 border-4 border-[#2563EB]/25 border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-8 h-8 border-4 border-[#0D9488]/25 border-t-transparent rounded-full animate-spin"></div>
     </div>
 
     <!-- Schedule Grid -->
@@ -59,7 +59,7 @@
         :key="daySchedule.day"
         class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col"
       >
-        <div class="bg-[#2563EB] px-4 py-3 flex items-center justify-between">
+        <div class="bg-[#0D9488] px-4 py-3 flex items-center justify-between">
           <h3 class="text-sm font-bold text-white tracking-wide">{{ daySchedule.day }}</h3>
           <span class="text-xs text-indigo-200 font-medium">{{ daySchedule.items.length }} cours</span>
         </div>
@@ -68,10 +68,10 @@
             <div
               v-for="item in daySchedule.items"
               :key="item.id"
-              class="border-l-4 border-[#2563EB]/25 pl-3.5 pr-2 py-2.5 bg-white rounded-lg border border-gray-200/80 shadow-xs relative group"
+              class="border-l-4 border-[#0D9488]/25 pl-3.5 pr-2 py-2.5 bg-white rounded-lg border border-gray-200/80 shadow-xs relative group"
             >
               <div class="flex items-start justify-between">
-                <div class="text-xs font-semibold text-[#2563EB]">{{ item.time }}</div>
+                <div class="text-xs font-semibold text-[#0D9488]">{{ item.time }}</div>
                 <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     @click="openEditModal(item)"
@@ -96,7 +96,7 @@
                   <span class="bg-gray-100 px-2 py-0.5 rounded font-medium">{{ item.level }}</span>
                   <span
                     v-if="item.group_name"
-                    class="bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB]/25 px-2 py-0.5 rounded font-semibold"
+                    class="bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/25 px-2 py-0.5 rounded font-semibold"
                   >
                     {{ item.group_name }}
                   </span>
@@ -124,7 +124,7 @@
               <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Jour *</label>
               <select
                 v-model="formData.day"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
               >
                 <option v-for="d in days" :key="d" :value="d">{{ d }}</option>
               </select>
@@ -136,7 +136,7 @@
                 type="text"
                 required
                 placeholder="Ex: 08:00 - 10:00"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
               />
             </div>
           </div>
@@ -146,7 +146,7 @@
               <select
                 v-model="formData.subject"
                 required
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none font-medium text-gray-900"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0D9488] focus:outline-none font-medium text-gray-900"
               >
                 <option value="" disabled>Sélectionner une matière</option>
                 <option v-for="sub in subjectOptions" :key="sub" :value="sub">
@@ -161,7 +161,7 @@
               v-model="formData.teacher"
               required
               :disabled="!formData.subject || (teacherSuggestions.length === 0 && !formData.teacher)"
-              class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none disabled:bg-gray-100 disabled:text-gray-400 font-medium"
+              class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0D9488] focus:outline-none disabled:bg-gray-100 disabled:text-gray-400 font-medium"
             >
               <option value="" disabled>
                 {{ !formData.subject
@@ -200,7 +200,7 @@
                 type="text"
                 required
                 placeholder="Ex: 7ème"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
               />
             </div>
             <div>
@@ -210,7 +210,7 @@
                 type="text"
                 required
                 placeholder="Ex: Salle 101"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
               />
             </div>
           </div>
@@ -219,7 +219,7 @@
             <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Groupe</label>
             <select
               v-model="formData.group_name"
-              class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#2563EB] focus:outline-none font-medium"
+              class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0D9488] focus:outline-none font-medium"
             >
               <option value="">-- Aucun groupe spécifique / Tout le niveau --</option>
               <option v-for="g in groupSuggestions" :key="g" :value="g">
@@ -259,7 +259,7 @@
             <button
               type="submit"
               :disabled="submitting"
-              class="px-4 py-2 bg-[#2563EB] text-white text-sm font-medium rounded-lg hover:bg-[#2563EB] disabled:opacity-50 transition-colors shadow-sm"
+              class="px-4 py-2 bg-[#0D9488] text-white text-sm font-medium rounded-lg hover:bg-[#0D9488] disabled:opacity-50 transition-colors shadow-sm"
             >
               {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
             </button>
