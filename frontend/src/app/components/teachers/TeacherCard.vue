@@ -2,15 +2,15 @@
   <div class="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-all space-y-4">
     <div class="flex items-start justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 bg-[#EFF6FF] border border-[#2563EB]/25 rounded-full flex items-center justify-center">
-          <span class="text-base font-bold text-[#2563EB]">{{ getInitial(teacher.name) }}</span>
+        <div class="w-12 h-12 bg-[#F0FDFA] border border-[#0D9488]/25 rounded-full flex items-center justify-center">
+          <span class="text-base font-bold text-[#0D9488]">{{ getInitial(teacher.name) }}</span>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h3 class="text-sm font-semibold text-gray-900">{{ teacher.name }}</h3>
             <span
               v-if="teacher.user_role === 'director'"
-              class="px-1.5 py-0.5 bg-[#EFF6FF] text-[#2563EB] text-[10px] font-bold rounded shadow-2xs"
+              class="px-1.5 py-0.5 bg-[#F0FDFA] text-[#0D9488] text-[10px] font-bold rounded shadow-2xs"
               title="Directeur assurant des cours"
             >
               Directeur & Prof
@@ -27,7 +27,7 @@
             <span
               v-for="sub in getTeacherSubjects(teacher)"
               :key="sub"
-              class="px-2 py-0.5 bg-[#EFF6FF] text-[#2563EB] font-semibold text-[11px] rounded-md border border-[#2563EB]/25"
+              class="px-2 py-0.5 bg-[#F0FDFA] text-[#0D9488] font-semibold text-[11px] rounded-md border border-[#0D9488]/25"
             >
               {{ sub }}
             </span>
@@ -71,7 +71,7 @@
           <p class="text-[10px] uppercase font-semibold text-gray-500">Élèves</p>
           <p class="text-sm font-bold text-gray-900">{{ teacher.studentCount }}</p>
         </div>
-        <div class="bg-[#EFF6FF]/70 p-2 rounded-lg border border-[#2563EB]/25">
+        <div class="bg-[#F0FDFA]/70 p-2 rounded-lg border border-[#0D9488]/25">
           <p class="text-[10px] uppercase font-semibold text-gray-500">Leçons/sem</p>
           <p class="text-sm font-bold text-gray-900">{{ teacher.weeklyLessons }}</p>
         </div>
@@ -119,7 +119,7 @@
             </template>
           </strong>
         </span>
-        <span class="text-[#2563EB] font-bold bg-white/80 px-2 py-0.5 rounded text-[11px] border border-[#2563EB]/25" title="Part conservée par le centre d'études">
+        <span class="text-[#0D9488] font-bold bg-white/80 px-2 py-0.5 rounded text-[11px] border border-[#0D9488]/25" title="Part conservée par le centre d'études">
           Centre : +{{ getCenterShare(teacher) }} TND
         </span>
       </div>

@@ -12,26 +12,26 @@
       v-if="visible"
       role="region"
       aria-label="Découvrir cet écran"
-      class="rounded-2xl border border-[#2563EB]/20 bg-[#2563EB]/5 px-4 py-3 flex flex-wrap items-center gap-3 mb-5"
+      class="rounded-2xl border border-[#0D9488]/20 bg-[#0D9488]/5 px-4 py-3 flex flex-wrap items-center gap-3 mb-5"
     >
       <div class="flex items-center gap-2 flex-1 min-w-0">
-        <div class="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center shrink-0">
-          <Lightbulb class="w-4 h-4 text-[#EFF6FF]" />
+        <div class="w-7 h-7 rounded-lg bg-[#0D9488] flex items-center justify-center shrink-0">
+          <Lightbulb class="w-4 h-4 text-[#F0FDFA]" />
         </div>
-        <p class="text-sm font-medium text-[#2563EB]">
+        <p class="text-sm font-medium text-[#0D9488]">
           Nouveau ici ? Faites la visite guidée de cet écran.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button
           @click="startTour"
-          class="min-h-[44px] px-4 py-2 bg-[#2563EB] text-white font-bold text-sm rounded-xl hover:bg-[#2563EB]/90 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2"
+          class="min-h-[44px] px-4 py-2 bg-[#0D9488] text-white font-bold text-sm rounded-xl hover:bg-[#0D9488]/90 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
         >
           Commencer la visite
         </button>
         <button
           @click="dismiss"
-          class="min-h-[44px] px-4 py-2 border border-[#2563EB]/30 text-[#2563EB] font-semibold text-sm rounded-xl hover:bg-[#2563EB]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          class="min-h-[44px] px-4 py-2 border border-[#0D9488]/30 text-[#0D9488] font-semibold text-sm rounded-xl hover:bg-[#0D9488]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
         >
           Plus tard
         </button>
