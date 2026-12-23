@@ -1,7 +1,7 @@
 <template>
   <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
     <div class="bg-white rounded-xl p-4 border border-gray-200/80 shadow-xs flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-[#ECE8F5] border border-[#4F3F7A]/25 flex items-center justify-center text-[#4F3F7A] shrink-0">
+      <div class="w-10 h-10 rounded-xl bg-[#F3F0FF] border border-[#7C3AED]/25 flex items-center justify-center text-[#7C3AED] shrink-0">
         <FileText class="w-5 h-5" />
       </div>
       <div>
@@ -21,7 +21,7 @@
     </div>
 
     <div class="bg-white rounded-xl p-4 border border-gray-200/80 shadow-xs flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-[#ECE8F5] border border-[#4F3F7A]/25 flex items-center justify-center text-[#4F3F7A] shrink-0">
+      <div class="w-10 h-10 rounded-xl bg-[#F3F0FF] border border-[#7C3AED]/25 flex items-center justify-center text-[#7C3AED] shrink-0">
         <Calendar class="w-5 h-5" />
       </div>
       <div>

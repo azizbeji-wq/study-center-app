@@ -23,7 +23,7 @@
           <button
             type="button"
             @click="retryAfterMaintenance"
-            class="px-4 py-2 rounded-xl bg-[#4F3F7A] hover:bg-[#403264] text-white text-xs font-bold cursor-pointer"
+            class="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] text-white text-xs font-bold cursor-pointer"
           >
             Réessayer
           </button>

@@ -27,7 +27,7 @@
           </div>
           <div>
             <h3 class="text-sm font-bold text-gray-900">Demande d'accès {{ providerLabel }}</h3>
-            <p class="text-[11px] font-medium" :class="isGoogle ? 'text-[#4F3F7A]' : 'text-[#1877F2]'">Complétez votre inscription</p>
+            <p class="text-[11px] font-medium" :class="isGoogle ? 'text-[#7C3AED]' : 'text-[#1877F2]'">Complétez votre inscription</p>
           </div>
         </div>
         <button
@@ -139,7 +139,7 @@
           <button
             type="button"
             @click="$emit('close')"
-            class="w-full min-h-[40px] py-2 px-4 bg-[#4F3F7A] hover:bg-[#403264] text-white text-xs font-bold rounded-xl cursor-pointer"
+            class="w-full min-h-[40px] py-2 px-4 bg-[#7C3AED] hover:bg-[#403264] text-white text-xs font-bold rounded-xl cursor-pointer"
           >
             Fermer
           </button>

@@ -32,10 +32,10 @@
         <p class="text-[10px] text-emerald-200">À reverser aux professeurs</p>
       </div>
 
-      <div class="bg-white/80 backdrop-blur-xs p-3 rounded-xl border border-[#4F3F7A]/25/60">
-        <p class="text-[11px] font-bold text-[#4F3F7A] uppercase tracking-wider">Part Nette Centre</p>
-        <p class="text-lg font-extrabold text-[#4F3F7A] mt-0.5">{{ totalCenterShare.toLocaleString('fr-FR') }} TND</p>
-        <p class="text-[10px] text-[#4F3F7A]">Marge conservée</p>
+      <div class="bg-white/80 backdrop-blur-xs p-3 rounded-xl border border-[#7C3AED]/25/60">
+        <p class="text-[11px] font-bold text-[#7C3AED] uppercase tracking-wider">Part Nette Centre</p>
+        <p class="text-lg font-extrabold text-[#7C3AED] mt-0.5">{{ totalCenterShare.toLocaleString('fr-FR') }} TND</p>
+        <p class="text-[10px] text-[#7C3AED]">Marge conservée</p>
       </div>
 
       <div class="bg-white/80 backdrop-blur-xs p-3 rounded-xl border border-teal-200/60">

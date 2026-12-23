@@ -34,10 +34,10 @@ defineProps<{
         <p class="text-lg font-black text-amber-900 mt-0.5">{{ totalDaycare.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
         <p class="text-[10px] text-amber-600 mt-0.5">Services de garde</p>
       </div>
-      <div class="p-3 bg-[#ECE8F5]/70 rounded-xl border border-[#4F3F7A]/25">
-        <span class="text-[#4F3F7A] uppercase text-[10px] tracking-wider font-semibold">Règlements Espèces</span>
-        <p class="text-lg font-black text-[#4F3F7A] mt-0.5">{{ totalCash.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
-        <p class="text-[10px] text-[#4F3F7A] mt-0.5">Caisse directe</p>
+      <div class="p-3 bg-[#F3F0FF]/70 rounded-xl border border-[#7C3AED]/25">
+        <span class="text-[#7C3AED] uppercase text-[10px] tracking-wider font-semibold">Règlements Espèces</span>
+        <p class="text-lg font-black text-[#7C3AED] mt-0.5">{{ totalCash.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
+        <p class="text-[10px] text-[#7C3AED] mt-0.5">Caisse directe</p>
       </div>
     </div>
 

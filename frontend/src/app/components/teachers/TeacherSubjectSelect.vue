@@ -4,7 +4,7 @@
       <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
         Matière(s) enseignée(s) *
       </label>
-      <span class="text-[11px] text-[#4F3F7A] font-medium">Un prof peut enseigner plusieurs matières</span>
+      <span class="text-[11px] text-[#7C3AED] font-medium">Un prof peut enseigner plusieurs matières</span>
     </div>
 
     <!-- Selected Subjects Chips -->
@@ -12,7 +12,7 @@
       <span
         v-for="sub in modelValue"
         :key="sub"
-        class="inline-flex items-center gap-1 px-2.5 py-1 bg-[#4F3F7A] text-white text-xs font-medium rounded-md shadow-2xs"
+        class="inline-flex items-center gap-1 px-2.5 py-1 bg-[#7C3AED] text-white text-xs font-medium rounded-md shadow-2xs"
       >
         <span>{{ sub }}</span>
         <button
@@ -35,7 +35,7 @@
       <select
         v-model="newSubjectSelect"
         @change="onAddSubjectFromSelect"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
       >
         <option value="">+ Ajouter une matière du programme...</option>
         <option
@@ -59,7 +59,7 @@
         :class="[
           'text-[11px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer',
           modelValue.includes(quick)
-            ? 'bg-[#ECE8F5] text-[#4F3F7A] border-[#4F3F7A]/25 font-semibold'
+            ? 'bg-[#F3F0FF] text-[#7C3AED] border-[#7C3AED]/25 font-semibold'
             : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
         ]"
       >

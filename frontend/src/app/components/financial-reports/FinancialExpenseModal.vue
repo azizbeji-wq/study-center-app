@@ -86,7 +86,7 @@ function handleSubmit() {
             type="text"
             required
             placeholder="ex: Loyer local, Facture STEG, Rames de papier..."
-            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] font-medium"
+            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] font-medium"
           />
         </div>
 
@@ -97,7 +97,7 @@ function handleSubmit() {
             <select
               v-model="form.category"
               required
-              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             >
               <option value="loyer">Loyer</option>
               <option value="électricité">Électricité / Eau</option>
@@ -120,7 +120,7 @@ function handleSubmit() {
               min="0.01"
               required
               placeholder="0.00"
-              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] font-black text-base"
+              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] font-black text-base"
             />
           </div>
         </div>
@@ -133,7 +133,7 @@ function handleSubmit() {
               v-model="form.date"
               type="date"
               required
-              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] font-medium"
+              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] font-medium"
             />
           </div>
 
@@ -143,7 +143,7 @@ function handleSubmit() {
             <select
               v-model="form.payment_method"
               required
-              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             >
               <option value="especes">Espèces</option>
               <option value="cheque">Chèque</option>
@@ -161,7 +161,7 @@ function handleSubmit() {
             v-model="form.receipt_reference"
             type="text"
             placeholder="ex: FACT-2026-089, Quittance n°45..."
-            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] font-mono"
+            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] font-mono"
           />
         </div>
 
@@ -174,7 +174,7 @@ function handleSubmit() {
           <input
             v-model="form.is_recurring"
             type="checkbox"
-            class="w-4 h-4 text-[#4F3F7A] rounded border-gray-300 focus:ring-[#4F3F7A]"
+            class="w-4 h-4 text-[#7C3AED] rounded border-gray-300 focus:ring-[#7C3AED]"
           />
         </div>
 
@@ -185,7 +185,7 @@ function handleSubmit() {
             v-model="form.notes"
             rows="2"
             placeholder="Détails complémentaires..."
-            class="w-full bg-gray-50 border border-gray-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+            class="w-full bg-gray-50 border border-gray-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
           ></textarea>
         </div>
 
@@ -200,7 +200,7 @@ function handleSubmit() {
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="px-4 py-2 bg-[#4F3F7A] hover:bg-[#4F3F7A] text-white rounded-xl font-bold transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+            class="px-4 py-2 bg-[#7C3AED] hover:bg-[#7C3AED] text-white rounded-xl font-bold transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
           >
             {{ isSubmitting ? 'Enregistrement...' : (editingExpenseId ? 'Mettre à jour' : 'Enregistrer la Dépense') }}
           </button>

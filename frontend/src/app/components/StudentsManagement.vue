@@ -20,7 +20,7 @@
         <button
           @click="openAddModal"
           data-tour="students-add-btn"
-          class="flex items-center gap-2 px-4 py-2 bg-[#4F3F7A] text-white font-medium rounded-lg hover:bg-[#4F3F7A] transition-colors shadow-sm"
+          class="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-white font-medium rounded-lg hover:bg-[#7C3AED] transition-colors shadow-sm"
         >
           <Plus class="w-4 h-4" />
           Ajouter un élève
@@ -36,140 +36,165 @@
         placeholder="Rechercher par nom ou niveau..."
         v-model="searchTerm"
         data-tour="students-filter"
-        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4F3F7A] text-base shadow-sm"
+        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-base shadow-sm"
       />
     </div>
 
     <!-- Loading State -->
-    <div v-if="loading" role="status" aria-live="polite" class="flex items-center justify-center gap-3 py-12 text-sm font-semibold text-[#4F3F7A]">
-      <div class="w-6 h-6 border-2 border-[#4F3F7A] border-t-transparent rounded-full animate-spin" aria-hidden="true"></div>
+    <div v-if="loading" role="status" aria-live="polite" class="flex items-center justify-center gap-3 py-12 text-sm font-semibold text-[#7C3AED]">
+      <div class="w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" aria-hidden="true"></div>
       <span>Chargement des élèves…</span>
     </div>
 
-    <!-- Students Table -->
-    <div v-else data-tour="students-table" class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-      <div class="w-full overflow-x-auto pb-4"><table class="w-full whitespace-nowrap">
-        <thead class="bg-gray-50/75 border-b border-gray-200">
-          <tr>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Nom</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Niveau</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Groupe</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Matières</th>
-            <th class="px-6 py-3.5 text-left text-sm font-semibold text-[#1E1A2B]">Frais mensuels</th>
-            <th class="px-6 py-3.5 text-right text-sm font-semibold text-[#1E1A2B]">Actions</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-200">
-          <tr v-for="student in filteredStudents" :key="student.id" class="hover:bg-gray-50/80 transition-colors">
-            <td class="px-6 py-4">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-full bg-[#ECE8F5] text-[#4F3F7A] flex items-center justify-center text-sm font-bold">
-                  {{ student.name.charAt(0) }}
+    <!-- Students Cards Grid -->
+    <div v-else data-tour="students-table" class="space-y-4">
+      <div v-if="filteredStudents.length > 0" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div
+          v-for="student in filteredStudents"
+          :key="student.id"
+          class="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-[#7C3AED]/30 transition-all flex flex-col gap-4"
+        >
+          <!-- Header: Avatar, Name, Remise & Actions -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-full bg-[#F3F0FF] border border-[#7C3AED]/20 text-[#7C3AED] flex items-center justify-center text-base font-bold shrink-0">
+                {{ student.name.charAt(0).toUpperCase() }}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="text-sm font-bold text-[#1E1A2B] truncate">{{ student.name }}</h3>
+                  <span
+                    v-if="student.is_remise && Number(student.remise) > 0"
+                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0"
+                  >
+                    Remise {{ student.remise }}{{ student.discount_type === 'percentage' ? '%' : ' TND' }}
+                  </span>
                 </div>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm font-semibold text-gray-900">{{ student.name }}</span>
+                <p class="text-xs text-[#5A5470] truncate mt-0.5">{{ student.level || 'Niveau non défini' }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button
+                v-if="isDirector"
+                type="button"
+                @click="openExtractModal(student.id)"
+                class="min-h-[36px] min-w-[36px] inline-flex items-center justify-center hover:bg-[#DDF1E6] text-[#14573C] rounded-lg transition-colors cursor-pointer"
+                :title="`Générer l'extrait de ${student.name}`"
+                :aria-label="`Générer l'extrait de ${student.name}`"
+              >
+                <FileText class="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                @click="selectedStudent = student"
+                class="min-h-[36px] min-w-[36px] inline-flex items-center justify-center hover:bg-[#F3F0FF] text-[#1E1A2B] hover:text-[#7C3AED] rounded-lg transition-colors cursor-pointer"
+                :title="`Voir la fiche de ${student.name}`"
+                :aria-label="`Voir la fiche de ${student.name}`"
+              >
+                <Eye class="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                @click="openEditModal(student)"
+                class="min-h-[36px] min-w-[36px] inline-flex items-center justify-center hover:bg-[#DDE8F3] text-[#1E1A2B] hover:text-[#1F4568] rounded-lg transition-colors cursor-pointer"
+                :title="`Modifier ${student.name}`"
+                :aria-label="`Modifier ${student.name}`"
+              >
+                <Edit2 class="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                v-if="isDirector || hasPermission('can_delete')"
+                type="button"
+                @click="deleteStudent(student.id)"
+                class="min-h-[36px] min-w-[36px] inline-flex items-center justify-center hover:bg-[#F9DDD7] text-[#1E1A2B] hover:text-[#8A271B] rounded-lg transition-colors cursor-pointer"
+                :title="`Supprimer ${student.name}`"
+                :aria-label="`Supprimer ${student.name}`"
+              >
+                <Trash2 class="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact & Présences -->
+          <div class="flex items-center justify-between gap-2 text-xs text-[#5A5470] bg-gray-50/80 px-3 py-2 rounded-lg border border-gray-100">
+            <span class="flex items-center gap-1.5 truncate">
+              <Phone class="w-3.5 h-3.5 text-gray-400 shrink-0" aria-hidden="true" />
+              <span class="font-medium text-gray-700">{{ student.phone || '—' }}</span>
+            </span>
+            <span class="text-[11px] font-medium text-gray-500 shrink-0">
+              {{ student.attendance_stats?.present || 0 }}/{{ student.attendance_stats?.total || 0 }} prés.
+            </span>
+          </div>
+
+          <!-- Groupes (multiples) -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-1">
+              <Users class="w-3 h-3 text-[#1F4568]" aria-hidden="true" />
+              <span>Groupes ({{ getStudentGroupNames(student).length }})</span>
+            </p>
+            <div v-if="getStudentGroupNames(student).length > 0" class="flex flex-wrap gap-1.5">
+              <span
+                v-for="grpName in getStudentGroupNames(student)"
+                :key="grpName"
+                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-[#DDE8F3] text-[#1F4568] border-[#1F4568]/20"
+              >
+                {{ grpName }}
+              </span>
+            </div>
+            <p v-else class="text-xs text-gray-400 italic">Sans groupe</p>
+          </div>
+
+          <!-- Matières & Enseignants (multiples) -->
+          <div class="space-y-1.5 flex-1">
+            <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-1">
+              <BookOpen class="w-3 h-3 text-[#7C3AED]" aria-hidden="true" />
+              <span>Matières & Professeurs ({{ (student.subjects || []).length }})</span>
+            </p>
+            <div v-if="student.subjects && student.subjects.length > 0" class="space-y-1.5">
+              <div
+                v-for="(sub, idx) in student.subjects"
+                :key="sub.id || idx"
+                class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#F6F4FA] border border-[#E3DDF0] text-xs"
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-semibold text-[#1E1A2B]">{{ sub.subject }}</span>
                     <span
-                      v-if="student.is_remise && Number(student.remise) > 0"
-                      class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800"
+                      v-if="sub.group_name"
+                      class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#DDE8F3] text-[#1F4568]"
                     >
-                      Remise {{ student.remise }}{{ student.discount_type === 'percentage' ? '%' : ' TND' }}
+                      {{ sub.group_name }}
                     </span>
                   </div>
-                  <p class="text-xs text-gray-500">Tél: {{ student.phone }}</p>
+                  <p class="text-[11px] text-[#5A5470] truncate mt-0.5">
+                    Prof : {{ sub.teacher || 'N/A' }}
+                  </p>
                 </div>
-              </div>
-            </td>
-            <td class="px-6 py-4">
-              <span class="text-sm font-medium text-[#1E1A2B]">{{ student.level || '—' }}</span>
-            </td>
-            <td class="px-6 py-4">
-              <span
-                :class="[
-                  'inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-semibold border',
-                  student.group_name
-                    ? 'bg-[#DDE8F3] text-[#1F4568] border-[#1F4568]/20'
-                    : 'bg-[#F6F4FA] text-[#5A5470] border-[#E3DDF0]'
-                ]"
-              >
-                {{ student.group_name || 'Sans groupe' }}
-              </span>
-            </td>
-            <td class="px-6 py-4">
-              <div class="flex flex-wrap gap-1.5">
-                <span
-                  v-for="(sub, idx) in (student.subjects || []).slice(0, 2)"
-                  :key="idx"
-                  class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded-md border border-gray-200"
-                >
-                  <BookOpen class="w-3 h-3 text-[#4F3F7A]" />
-                  {{ sub.subject }}
-                </span>
-                <span v-if="(student.subjects || []).length > 2" class="inline-flex px-2 py-0.5 text-xs font-medium text-gray-500 bg-gray-100 rounded-md">
-                  +{{ (student.subjects || []).length - 2 }}
-                </span>
-                <span v-if="!student.subjects || student.subjects.length === 0" class="text-xs text-gray-400">
-                  Aucune
+                <span v-if="sub.price_per_month" class="text-[11px] font-bold text-[#7C3AED] shrink-0">
+                  {{ sub.price_per_month }} TND
                 </span>
               </div>
-            </td>
-            <td class="px-6 py-4">
-              <div class="text-xs space-y-0.5">
-                <p :class="['text-sm font-bold', feeValue(student) > 0 ? 'text-gray-900' : 'text-gray-400']">
-                  {{ feeValue(student) > 0 ? feeValue(student) + ' TND' : 'À définir' }}
-                </p>
-                <p v-if="student.is_remise && feeValue(student) > 0" class="text-emerald-600 text-[11px] font-medium">
-                  Après remise (Brut: {{ student.calculated_fee?.gross ?? 0 }} TND)
-                </p>
-              </div>
-            </td>
-            <td class="px-6 py-4 text-right">
-              <div class="flex items-center justify-end gap-1.5">
-                <button
-                  v-if="isDirector"
-                  type="button"
-                  @click="openExtractModal(student.id)"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#DDF1E6] text-[#14573C] rounded-lg transition-colors cursor-pointer"
-                  :title="`Générer l'extrait de ${student.name}`"
-                  :aria-label="`Générer l'extrait de ${student.name}`"
-                >
-                  <FileText class="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  @click="selectedStudent = student"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#ECE8F5] text-[#1E1A2B] hover:text-[#4F3F7A] rounded-lg transition-colors cursor-pointer"
-                  :title="`Voir la fiche de ${student.name}`"
-                  :aria-label="`Voir la fiche de ${student.name}`"
-                >
-                  <Eye class="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  @click="openEditModal(student)"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#DDE8F3] text-[#1E1A2B] hover:text-[#1F4568] rounded-lg transition-colors cursor-pointer"
-                  :title="`Modifier ${student.name}`"
-                  :aria-label="`Modifier ${student.name}`"
-                >
-                  <Edit2 class="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  v-if="isDirector || hasPermission('can_delete')"
-                  type="button"
-                  @click="deleteStudent(student.id)"
-                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center hover:bg-[#F9DDD7] text-[#1E1A2B] hover:text-[#8A271B] rounded-lg transition-colors cursor-pointer"
-                  :title="`Supprimer ${student.name}`"
-                  :aria-label="`Supprimer ${student.name}`"
-                >
-                  <Trash2 class="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table></div>
+            </div>
+            <p v-else class="text-xs text-gray-400 italic">Aucune matière assignée</p>
+          </div>
 
-      <div v-if="filteredStudents.length === 0" class="text-center py-12">
+          <!-- Footer: Frais mensuels -->
+          <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2 mt-auto">
+            <div>
+              <p class="text-[11px] font-medium text-gray-500 uppercase tracking-wider">Frais mensuels</p>
+              <p v-if="student.is_remise && feeValue(student) > 0" class="text-emerald-600 text-[11px] font-medium">
+                Brut: {{ student.calculated_fee?.gross ?? 0 }} TND
+              </p>
+            </div>
+            <p :class="['text-base font-extrabold', feeValue(student) > 0 ? 'text-[#7C3AED]' : 'text-gray-400 text-sm font-semibold']">
+              {{ feeValue(student) > 0 ? feeValue(student) + ' TND' : 'À définir' }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="bg-white rounded-xl border border-gray-200 text-center py-12 shadow-sm">
         <p class="text-gray-500 text-sm">Aucun élève trouvé</p>
       </div>
     </div>
@@ -180,14 +205,16 @@
         <div class="flex items-center justify-between border-b pb-3 border-gray-100">
           <div>
             <h3 class="text-xl font-bold text-gray-900">{{ selectedStudent.name }}</h3>
-            <p class="text-xs text-gray-500">Groupe: {{ selectedStudent.group_name || 'Non assigné' }} • {{ selectedStudent.level }}</p>
+            <p class="text-xs text-gray-500">
+              Groupes: {{ getStudentGroupNames(selectedStudent).length > 0 ? getStudentGroupNames(selectedStudent).join(', ') : 'Non assigné' }} • {{ selectedStudent.level }}
+            </p>
           </div>
           <button @click="selectedStudent = null" class="text-gray-400 hover:text-gray-600 text-lg leading-none">×</button>
         </div>
 
         <div class="space-y-4">
           <!-- Discount & Calculation Card -->
-          <div class="bg-[#4F3F7A] p-4 rounded-xl border border-[#4F3F7A]/25 space-y-2">
+          <div class="bg-[#7C3AED] p-4 rounded-xl border border-[#7C3AED]/25 space-y-2">
             <div class="flex justify-between items-center text-xs">
               <span class="text-gray-600">Tarif brut:</span>
               <span class="font-semibold text-gray-900">{{ selectedStudent.calculated_fee?.gross ?? selectedStudent.base_fee ?? 0 }} TND</span>
@@ -196,9 +223,9 @@
               <span>Remise accordée ({{ selectedStudent.remise }}{{ selectedStudent.discount_type === 'percentage' ? '%' : ' TND' }}):</span>
               <span class="font-bold">-{{ selectedStudent.calculated_fee?.discount ?? 0 }} TND</span>
             </div>
-            <div class="pt-2 border-t border-[#4F3F7A]/25/60 flex justify-between items-center">
+            <div class="pt-2 border-t border-[#7C3AED]/25/60 flex justify-between items-center">
               <span class="text-sm font-bold text-gray-900">Total Mensuel à Payer:</span>
-              <span class="text-lg font-black text-[#4F3F7A]">{{ feeValue(selectedStudent) }} TND</span>
+              <span class="text-lg font-black text-[#7C3AED]">{{ feeValue(selectedStudent) }} TND</span>
             </div>
           </div>
 
@@ -224,7 +251,7 @@
                 class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200"
               >
                 <div class="flex items-center gap-2">
-                  <BookOpen class="w-4 h-4 text-[#4F3F7A]" />
+                  <BookOpen class="w-4 h-4 text-[#7C3AED]" />
                   <span class="text-sm font-medium text-gray-900">{{ sub.subject }}</span>
                 </div>
                 <span class="text-xs text-gray-600 bg-white px-2 py-1 rounded border">{{ sub.teacher }}</span>
@@ -264,7 +291,7 @@
                 v-model="formData.name"
                 type="text"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none text-base"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#7C3AED] focus:outline-none text-base"
                 placeholder="Ex: Yassine Trabelsi"
               />
             </div>
@@ -274,7 +301,7 @@
                 v-model="formData.phone"
                 type="text"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none text-base"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#7C3AED] focus:outline-none text-base"
                 placeholder="Ex: 21 345 678"
               />
             </div>
@@ -290,7 +317,7 @@
                 v-model="formData.level"
                 @change="onLevelChange"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
               >
                 <option value="" disabled>Sélectionner un niveau</option>
                 <optgroup label="Collège (Base)">
@@ -321,14 +348,14 @@
               <select
                 v-model="formData.group_name"
                 @change="onGroupChange"
-                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none uppercase font-semibold"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none uppercase font-semibold"
               >
                 <option value="">-- Aucun groupe (Non assigné) --</option>
                 <option v-for="grp in groupOptions" :key="grp" :value="grp">
                   {{ grp }}
                 </option>
               </select>
-              <p v-if="selectedGroupMeta" class="text-[11px] text-[#4F3F7A] font-medium mt-1">
+              <p v-if="selectedGroupMeta" class="text-[11px] text-[#7C3AED] font-medium mt-1">
                 Inscription auto : {{ selectedGroupMeta.subjectName }} • {{ selectedGroupMeta.teacherName }} ({{ selectedGroupMeta.pricePerSession }} TND/séance)
               </p>
             </div>
@@ -342,7 +369,7 @@
                   id="has-remise"
                   v-model="formData.is_remise"
                   type="checkbox"
-                  class="w-4 h-4 text-[#4F3F7A] rounded border-gray-300 focus:ring-[#4F3F7A]"
+                  class="w-4 h-4 text-[#7C3AED] rounded border-gray-300 focus:ring-[#7C3AED]"
                 />
                 <label for="has-remise" class="text-xs font-bold text-amber-900 uppercase tracking-wider cursor-pointer">
                   Accorder une remise
@@ -358,7 +385,7 @@
                 <label class="block text-xs font-semibold text-gray-700 mb-1">Type de remise</label>
                 <select
                   v-model="formData.discount_type"
-                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A]"
+                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED]"
                 >
                   <option value="fixed">Montant Fixe (TND)</option>
                   <option value="percentage">Pourcentage (%)</option>
@@ -382,7 +409,7 @@
                   step="0.5"
                   required
                   placeholder="Ex: 20"
-                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F3F7A]"
+                  class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED]"
                 />
               </div>
             </div>
@@ -397,9 +424,9 @@
                 <span>Déduction remise ({{ formData.remise }}{{ formData.discount_type === 'percentage' ? '%' : ' TND' }}) :</span>
                 <span class="font-bold">-{{ calculatedDiscountValue }} TND</span>
               </div>
-              <div class="flex items-center justify-between pt-1 border-t border-amber-200/70 text-[#4F3F7A] font-bold">
-                <span class="text-xs uppercase tracking-wide text-[#4F3F7A]">Total net mensuel élève :</span>
-                <span class="text-base font-black text-[#4F3F7A]">{{ calculatedNetPreview }} TND / mois</span>
+              <div class="flex items-center justify-between pt-1 border-t border-amber-200/70 text-[#7C3AED] font-bold">
+                <span class="text-xs uppercase tracking-wide text-[#7C3AED]">Total net mensuel élève :</span>
+                <span class="text-base font-black text-[#7C3AED]">{{ calculatedNetPreview }} TND / mois</span>
               </div>
               <div v-if="formData.is_remise && calculatedDiscountValue > 0" class="mt-1 p-2 rounded-lg bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-1.5">
                 <span class="font-black text-amber-600">ℹ️</span>
@@ -420,7 +447,7 @@
               <button
                 type="button"
                 @click="addSubjectRow"
-                class="text-xs text-[#4F3F7A] hover:text-[#4F3F7A] font-semibold flex items-center gap-1 cursor-pointer"
+                class="text-xs text-[#7C3AED] hover:text-[#7C3AED] font-semibold flex items-center gap-1 cursor-pointer"
               >
                 <Plus class="w-3 h-3" /> Ajouter matière
               </button>
@@ -433,7 +460,7 @@
               <button
                 type="button"
                 @click="addSubjectRow"
-                class="mt-1 inline-flex items-center gap-1 px-3 py-1 bg-white hover:bg-gray-100 text-[#4F3F7A] border border-[#4F3F7A]/25 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                class="mt-1 inline-flex items-center gap-1 px-3 py-1 bg-white hover:bg-gray-100 text-[#7C3AED] border border-[#7C3AED]/25 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Plus class="w-3 h-3" />
                 <span>Assigner une matière maintenant</span>
@@ -450,7 +477,7 @@
                       v-model="sub.teacher_id"
                       @change="onTeacherChange(sub)"
                       required
-                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#4F3F7A] font-medium"
+                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#7C3AED] font-medium"
                     >
                       <option :value="undefined" disabled>Choisir l'enseignant...</option>
                       <option v-for="t in teachers" :key="t.id" :value="t.id">
@@ -466,7 +493,7 @@
                       v-model="sub.subject_name"
                       required
                       :disabled="!sub.teacher_id"
-                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none disabled:bg-gray-100 disabled:text-gray-400 font-medium"
+                      class="w-full px-2.5 py-2 min-h-[44px] border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none disabled:bg-gray-100 disabled:text-gray-400 font-medium"
                     >
                       <option value="" disabled>
                         {{ !sub.teacher_id ? 'Choisir le prof d\'abord' : 'Sélectionner la matière...' }}
@@ -499,7 +526,7 @@
                           min="0"
                           step="1"
                           placeholder="0"
-                          class="w-full pl-2 pr-6 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white focus:ring-2 focus:ring-[#4F3F7A]"
+                          class="w-full pl-2 pr-6 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white focus:ring-2 focus:ring-[#7C3AED]"
                         />
                         <span class="absolute right-1.5 top-1 text-[10px] text-gray-400 font-bold">TND</span>
                       </div>
@@ -513,13 +540,13 @@
                         min="1"
                         max="30"
                         placeholder="4"
-                        class="w-14 px-1.5 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white text-center focus:ring-2 focus:ring-[#4F3F7A]"
+                        class="w-14 px-1.5 py-1 border border-gray-300 rounded-md text-xs font-bold text-gray-800 bg-white text-center focus:ring-2 focus:ring-[#7C3AED]"
                       />
                     </div>
                   </div>
 
-                  <div class="px-2.5 py-1 bg-[#ECE8F5] border border-[#4F3F7A]/25 rounded-lg text-xs font-bold text-[#4F3F7A] whitespace-nowrap flex items-center gap-1">
-                    <span class="text-[10px] text-[#4F3F7A] uppercase font-semibold">Total matière :</span>
+                  <div class="px-2.5 py-1 bg-[#F3F0FF] border border-[#7C3AED]/25 rounded-lg text-xs font-bold text-[#7C3AED] whitespace-nowrap flex items-center gap-1">
+                    <span class="text-[10px] text-[#7C3AED] uppercase font-semibold">Total matière :</span>
                     <span>{{ Math.round((sub.sessions_per_month || 4) * (sub.price_per_session || 0)) }} TND / mois</span>
                   </div>
                 </div>
@@ -542,7 +569,7 @@
             <button
               type="submit"
               :disabled="submitting"
-              class="px-4 py-2 bg-[#4F3F7A] text-white text-sm font-medium rounded-lg hover:bg-[#4F3F7A] disabled:opacity-50 transition-colors shadow-sm"
+              class="px-4 py-2 bg-[#7C3AED] text-white text-sm font-medium rounded-lg hover:bg-[#7C3AED] disabled:opacity-50 transition-colors shadow-sm"
             >
               {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
             </button>
@@ -563,7 +590,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted,watch } from 'vue';
-import { Plus, Search, Edit2, Trash2, Eye, BookOpen, Tag, Users, FileText } from 'lucide-vue-next';
+import { Plus, Search, Edit2, Trash2, Eye, BookOpen, Tag, Users, FileText, Phone } from 'lucide-vue-next';
 import api from '../utils/api';
 import PaymentExtractModal from './PaymentExtractModal.vue';
 import HintButton from './HintButton.vue';
@@ -586,11 +613,20 @@ interface SubjectEnrollment {
   price_per_session?: number;
 }
 
+interface StudentGroup {
+  id: number;
+  name: string;
+  level?: string;
+  subject?: string;
+  teacher_id?: number;
+}
+
 interface Student {
   id: number;
   name: string;
   level: string;
   group_name?: string;
+  groups?: StudentGroup[];
   phone: string;
   parent_phone?: string;
   status?: string;
@@ -816,6 +852,24 @@ const calculatedNetPreview = computed(() => {
   return Math.max(0, Math.round((gross - discount) * 100) / 100);
 });
 
+function getStudentGroupNames(student: Student): string[] {
+  const set = new Set<string>();
+  if (student.groups && student.groups.length > 0) {
+    for (const g of student.groups) {
+      if (g?.name) set.add(g.name);
+    }
+  }
+  if (student.group_name) {
+    set.add(student.group_name);
+  }
+  if (student.subjects && student.subjects.length > 0) {
+    for (const sub of student.subjects) {
+      if (sub.group_name) set.add(sub.group_name);
+    }
+  }
+  return Array.from(set);
+}
+
 const filteredStudents = computed(() => {
   if (!searchTerm.value) return students.value;
   const term = searchTerm.value.toLowerCase();
@@ -823,6 +877,11 @@ const filteredStudents = computed(() => {
     s.name.toLowerCase().includes(term) ||
     s.level.toLowerCase().includes(term) ||
     (s.group_name && s.group_name.toLowerCase().includes(term)) ||
+    getStudentGroupNames(s).some(g => g.toLowerCase().includes(term)) ||
+    (s.subjects || []).some(sub =>
+      (sub.subject && sub.subject.toLowerCase().includes(term)) ||
+      (sub.teacher && sub.teacher.toLowerCase().includes(term))
+    ) ||
     s.phone.toLowerCase().includes(term)
   );
 });

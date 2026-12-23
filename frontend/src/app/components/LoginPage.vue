@@ -64,7 +64,7 @@
               type="email"
               required
               placeholder="nom@exemple.com"
-              class="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 transition-all font-medium"
+              class="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#7C3AED] focus:border-[#7C3AED]/25 transition-all font-medium"
             />
           </div>
         </div>
@@ -84,7 +84,7 @@
               :type="showPassword ? 'text' : 'password'"
               required
               placeholder="••••••••"
-              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 transition-all font-medium"
+              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#7C3AED] focus:border-[#7C3AED]/25 transition-all font-medium"
             />
             <button
               type="button"
@@ -102,7 +102,7 @@
         <button
           type="submit"
           :disabled="loading"
-          class="w-full min-h-[44px] py-3 px-4 bg-[#4F3F7A] hover:bg-[#4F3F7A] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#4F3F7A]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#7C3AED] hover:bg-[#7C3AED] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#7C3AED]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
         >
           <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           <LogIn v-else class="w-4 h-4" />
@@ -113,12 +113,12 @@
 
       <!-- Étape 2 : Code de vérification à 6 chiffres envoyé par e-mail -->
       <form v-else @submit.prevent="handleVerifySubmit" class="space-y-4">
-        <div class="p-3.5 bg-[#ECE8F5]/70 border border-[#4F3F7A]/20 rounded-xl text-xs text-[#4F3F7A] space-y-1">
+        <div class="p-3.5 bg-[#F3F0FF]/70 border border-[#7C3AED]/20 rounded-xl text-xs text-[#7C3AED] space-y-1">
           <p class="font-bold flex items-center gap-1.5">
             <MailCheck class="w-4 h-4 shrink-0" />
             <span>Vérification par e-mail</span>
           </p>
-          <p class="text-[#4F3F7A]/90">
+          <p class="text-[#7C3AED]/90">
             Saisissez le code à 6 chiffres envoyé à <strong>{{ maskedEmail }}</strong> (valable 10 minutes).
           </p>
         </div>
@@ -136,14 +136,14 @@
             maxlength="6"
             required
             placeholder="000000"
-            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-2xl tracking-[0.5em] font-mono font-bold text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#4F3F7A] focus:border-[#4F3F7A]/25 transition-all"
+            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-2xl tracking-[0.5em] font-mono font-bold text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#7C3AED] focus:border-[#7C3AED]/25 transition-all"
           />
         </div>
 
         <button
           type="submit"
           :disabled="loading || verificationCode.length !== 6"
-          class="w-full min-h-[44px] py-3 px-4 bg-[#4F3F7A] hover:bg-[#4F3F7A] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#4F3F7A]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#4F3F7A] focus:outline-none"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#7C3AED] hover:bg-[#7C3AED] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#7C3AED]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
         >
           <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           <ShieldCheck v-else class="w-4 h-4" />
@@ -165,7 +165,7 @@
             type="button"
             @click="handleResendCode"
             :disabled="loading || resending || resendCooldown > 0"
-            class="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#4F3F7A] hover:bg-[#ECE8F5] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            class="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#7C3AED] hover:bg-[#F3F0FF] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RotateCw :class="['w-3.5 h-3.5', resending ? 'animate-spin' : '']" />
             <span>
@@ -195,7 +195,7 @@
           <a
             href="/guide_utilisation.html"
             target="_blank"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F3F7A] hover:text-[#4F3F7A] transition-colors hover:underline"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7C3AED] hover:text-[#7C3AED] transition-colors hover:underline"
           >
             <BookOpen class="w-3.5 h-3.5" />
             <span>Consulter le Guide d'Utilisation Officiel</span>
