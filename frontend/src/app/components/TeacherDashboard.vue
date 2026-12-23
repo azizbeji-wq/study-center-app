@@ -90,19 +90,19 @@
         <button
           v-if="primaryRole !== 'teacher'"
           @click="$emit('switch-back'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0D9488] hover:from-indigo-100 hover:to-blue-100 border border-[#0D9488]/25 text-[#0D9488] transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#0D9488]/30 text-[#0F766E] transition-all shadow-2xs group cursor-pointer"
           :title="primaryRole === 'director' ? 'Retourner à l\'espace Direction' : 'Retourner à l\'espace Personnel'"
         >
           <div class="flex items-center gap-2 min-w-0">
             <component :is="primaryRole === 'director' ? Building2 : ClipboardList" class="w-4 h-4 text-[#0D9488] shrink-0" />
             <div class="text-left min-w-0">
-              <p class="text-xs font-bold leading-tight truncate">
+              <p class="text-xs font-bold text-[#0F766E] leading-tight truncate">
                 {{ primaryRole === 'director' ? 'Retour Direction' : 'Retour Secrétariat' }}
               </p>
               <p class="text-[10px] text-[#0D9488] font-medium truncate">Quitter mode enseignant</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-[#0D9488] group-hover:text-[#0D9488] group-hover:-translate-x-0.5 transition-transform shrink-0">←</span>
+          <span class="text-xs font-bold text-[#0D9488] group-hover:-translate-x-0.5 transition-transform shrink-0">←</span>
         </button>
 
         <!-- Carte Enseignant -->
