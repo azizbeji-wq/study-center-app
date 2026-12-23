@@ -47,7 +47,7 @@ function handlePrint() {
         <div class="flex items-center gap-2">
           <button
             @click="handlePrint"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#4F46E5] hover:bg-[#4F46E5] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Printer class="w-3.5 h-3.5" />
             <span>Imprimer / PDF</span>
@@ -103,10 +103,10 @@ function handlePrint() {
               <p class="text-[10px] text-red-600 mt-0.5">Charges d'exploitation</p>
             </div>
 
-            <div class="p-3 bg-[#EEF2FF]/70 rounded-xl border border-[#4F46E5]/25">
-              <span class="text-[#4F46E5] uppercase text-[10px] tracking-wider font-semibold">Parts Enseignants</span>
-              <p class="text-lg font-black text-[#4F46E5] mt-0.5">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
-              <p class="text-[10px] text-[#4F46E5] mt-0.5">Honoraires sur séances</p>
+            <div class="p-3 bg-[#EFF6FF]/70 rounded-xl border border-[#2563EB]/25">
+              <span class="text-[#2563EB] uppercase text-[10px] tracking-wider font-semibold">Parts Enseignants</span>
+              <p class="text-lg font-black text-[#2563EB] mt-0.5">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
+              <p class="text-[10px] text-[#2563EB] mt-0.5">Honoraires sur séances</p>
             </div>
 
             <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-300">
@@ -127,7 +127,7 @@ function handlePrint() {
                   <th class="py-2 px-3 text-right">Garderie</th>
                   <th class="py-2 px-3 text-right font-bold">Total Recettes</th>
                   <th class="py-2 px-3 text-right text-red-600">Dépenses</th>
-                  <th class="py-2 px-3 text-right text-[#4F46E5]">Parts Profs</th>
+                  <th class="py-2 px-3 text-right text-[#2563EB]">Parts Profs</th>
                   <th class="py-2 px-3 text-right font-black text-emerald-700">Bénéfice Net</th>
                 </tr>
               </thead>
@@ -138,7 +138,7 @@ function handlePrint() {
                   <td class="py-2 px-3 text-right text-gray-600">{{ Number(m.daycare).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right font-bold text-gray-900">{{ Number(m.totalRevenue).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right text-red-600 font-medium">{{ Number(m.expenses).toFixed(2) }} TND</td>
-                  <td class="py-2 px-3 text-right text-[#4F46E5] font-medium">{{ Number(m.teacherPayouts).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right text-[#2563EB] font-medium">{{ Number(m.teacherPayouts).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right font-black" :class="m.netProfit >= 0 ? 'text-emerald-700' : 'text-red-600'">
                     {{ Number(m.netProfit).toFixed(2) }} TND
                   </td>
@@ -183,7 +183,7 @@ function handlePrint() {
                   <td class="py-2 px-3 text-gray-600">{{ t.subject || 'Général' }}</td>
                   <td class="py-2 px-2 text-center font-bold">{{ t.sessionsCount }}</td>
                   <td class="py-2 px-3 text-right text-gray-600">{{ Number(t.revenueCollected).toFixed(2) }} TND</td>
-                  <td class="py-2 px-3 text-right font-bold text-[#4F46E5]">{{ Number(t.teacherShare).toFixed(2) }} TND</td>
+                  <td class="py-2 px-3 text-right font-bold text-[#2563EB]">{{ Number(t.teacherShare).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right text-emerald-700">{{ Number(t.paidAmount).toFixed(2) }} TND</td>
                   <td class="py-2 px-3 text-right font-black" :class="t.remainingToPay > 0 ? 'text-red-600' : 'text-gray-400'">
                     {{ Number(t.remainingToPay).toFixed(2) }} TND

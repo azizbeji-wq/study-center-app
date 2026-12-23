@@ -155,7 +155,7 @@ onMounted(async () => {
 
       <!-- État de Chargement -->
       <div v-if="isLoading" class="bg-white border border-gray-200 rounded-2xl p-12 text-center">
-        <div class="w-8 h-8 border-3 border-[#4F46E5]/25 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+        <div class="w-8 h-8 border-3 border-[#2563EB]/25 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
         <p class="text-sm text-gray-600 font-medium">Calcul des soldes et synthèse comptable en cours...</p>
       </div>
 

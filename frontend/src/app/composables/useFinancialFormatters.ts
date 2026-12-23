@@ -1,6 +1,6 @@
 export const categoryColors: Record<string, string> = {
-  loyer: '#4F46E5',        // Indigo
-  électricité: '#0EA5E9',  // Amber
+  loyer: '#2563EB',        // Indigo
+  électricité: '#F97316',  // Amber
   fournitures: '#10B981',  // Emerald
   entretien: '#06B6D4',    // Cyan
   publicité: '#EC4899',    // Pink
