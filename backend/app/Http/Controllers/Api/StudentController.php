@@ -15,7 +15,7 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::with(['enrollments.teacher', 'attendances'])->get();
+        $students = Student::with(['enrollments.teacher', 'attendances', 'groups'])->get();
 
         $formatted = $students->map(function ($s) {
             return $this->formatStudent($s);
@@ -118,7 +118,7 @@ class StudentController extends Controller
 
     public function show($id)
     {
-        $student = Student::with(['enrollments.teacher', 'attendances'])->findOrFail($id);
+        $student = Student::with(['enrollments.teacher', 'attendances', 'groups'])->findOrFail($id);
         return response()->json($this->formatStudent($student));
     }
 
@@ -230,7 +230,7 @@ class StudentController extends Controller
 
     private function formatStudent(Student $s)
     {
-        $s->load(['enrollments.teacher', 'attendances']);
+        $s->loadMissing(['enrollments.teacher', 'attendances', 'groups']);
 
         // Calculate attendance stats
         $totalSessions = $s->attendances->count();
@@ -311,6 +311,13 @@ class StudentController extends Controller
                 'absent'  => $absentCount,
                 'excused' => $excusedCount,
             ],
+            'groups'        => $s->groups->map(fn ($g) => [
+                'id'         => $g->id,
+                'name'       => $g->name,
+                'level'      => $g->level,
+                'subject'    => $g->getAttributes()['subject'] ?? null,
+                'teacher_id' => $g->teacher_id,
+            ])->values(),
             'subjects'      => $s->enrollments->map(function ($e) {
                 $sessions = (int) ($e->sessions_per_month ?: 4);
                 $sessionRate = (float) ($e->price_per_session > 0 ? $e->price_per_session : (float) ($e->teacher?->salary_per_lesson ?? 35));

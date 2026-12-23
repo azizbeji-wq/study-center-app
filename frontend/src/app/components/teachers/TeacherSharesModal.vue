@@ -31,7 +31,7 @@
         <button
           type="button"
           @click="$emit('close')"
-          class="min-h-[44px] min-w-[44px] p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+          class="min-h-[44px] min-w-[44px] p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
           aria-label="Fermer la fenêtre"
         >
           <X class="w-5 h-5" />
@@ -52,10 +52,10 @@
           <p class="text-[11px] text-emerald-700 mt-0.5">Honoraires dus ce mois</p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-[#ECE8F5]/70 border border-[#4F3F7A]/25/80">
-          <span class="text-[11px] font-medium text-[#4F3F7A] uppercase tracking-wider block">Marge nette centre</span>
-          <p class="text-lg font-semibold text-[#4F3F7A] mt-1 tabular-nums">+{{ totalCenterShare.toLocaleString('fr-FR') }} TND</p>
-          <p class="text-[11px] text-[#4F3F7A] mt-0.5">Part conservée par l'administration</p>
+        <div class="p-3.5 rounded-xl bg-[#F3F0FF]/70 border border-[#7C3AED]/25/80">
+          <span class="text-[11px] font-medium text-[#7C3AED] uppercase tracking-wider block">Marge nette centre</span>
+          <p class="text-lg font-semibold text-[#7C3AED] mt-1 tabular-nums">+{{ totalCenterShare.toLocaleString('fr-FR') }} TND</p>
+          <p class="text-[11px] text-[#7C3AED] mt-0.5">Part conservée par l'administration</p>
         </div>
 
         <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200">
@@ -78,7 +78,7 @@
                 <th scope="col" class="py-3 px-3">Formule</th>
                 <th scope="col" class="py-3 px-3 text-right">C.A. brut</th>
                 <th scope="col" class="py-3 px-3 text-right text-emerald-800">Part prof</th>
-                <th scope="col" class="py-3 px-4 text-right text-[#4F3F7A]">Part centre</th>
+                <th scope="col" class="py-3 px-4 text-right text-[#7C3AED]">Part centre</th>
                 <th scope="col" class="py-3 px-4 text-center">Statut</th>
               </tr>
             </thead>
@@ -113,7 +113,7 @@
                   </span>
                   <span
                     v-else-if="t.remuneration_type === 'fixed_center'"
-                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#ECE8F5] text-[#4F3F7A] border border-[#4F3F7A]/25/70"
+                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/25/70"
                   >
                     Formule A · Fixe {{ t.center_fixed_per_student || 20 }} TND
                   </span>
@@ -130,7 +130,7 @@
                 <td class="py-3.5 px-3 text-right font-semibold text-emerald-800 tabular-nums">
                   {{ getTeacherShare(t).toLocaleString('fr-FR') }} TND
                 </td>
-                <td class="py-3.5 px-4 text-right font-semibold text-[#4F3F7A] tabular-nums">
+                <td class="py-3.5 px-4 text-right font-semibold text-[#7C3AED] tabular-nums">
                   +{{ getCenterShare(t).toLocaleString('fr-FR') }} TND
                 </td>
                 <td class="py-3.5 px-4 text-center">
@@ -139,7 +139,7 @@
                     @click="$emit('togglePayout', t)"
                     :disabled="togglingPayoutId === t.id"
                     :class="[
-                      'min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#4F3F7A] disabled:opacity-50',
+                      'min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#7C3AED] disabled:opacity-50',
                       t.payout_status === 'paid'
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
                         : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'
@@ -161,7 +161,7 @@
                 <td></td>
                 <td class="py-3.5 px-3 text-right tabular-nums font-semibold">{{ totalGrossRevenue.toLocaleString('fr-FR') }} TND</td>
                 <td class="py-3.5 px-3 text-right text-emerald-800 tabular-nums font-bold text-sm">{{ totalTeachersShare.toLocaleString('fr-FR') }} TND</td>
-                <td class="py-3.5 px-4 text-right text-[#4F3F7A] tabular-nums font-bold text-sm">+{{ totalCenterShare.toLocaleString('fr-FR') }} TND</td>
+                <td class="py-3.5 px-4 text-right text-[#7C3AED] tabular-nums font-bold text-sm">+{{ totalCenterShare.toLocaleString('fr-FR') }} TND</td>
                 <td class="py-3.5 px-4 text-center text-gray-600 font-medium">
                   {{ paidTeachersCount }}/{{ teachers.length }} réglé(s)
                 </td>
@@ -176,7 +176,7 @@
         <button
           type="button"
           @click="$emit('close')"
-          class="min-h-[44px] px-5 py-2 bg-white text-gray-700 text-xs font-semibold rounded-xl border border-gray-300 hover:bg-gray-50 hover:text-gray-900 transition-colors shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4F3F7A]"
+          class="min-h-[44px] px-5 py-2 bg-white text-gray-700 text-xs font-semibold rounded-xl border border-gray-300 hover:bg-gray-50 hover:text-gray-900 transition-colors shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
         >
           Fermer
         </button>
