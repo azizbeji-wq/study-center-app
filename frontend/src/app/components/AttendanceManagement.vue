@@ -13,7 +13,7 @@
         <button
           type="button"
           @click="activeSubTab = activeSubTab === 'groups' ? 'attendance' : 'groups'"
-          class="flex items-center gap-2 px-3.5 py-2.5 bg-[#F3F0FF] text-[#7C3AED] font-bold rounded-lg hover:bg-[#E1DAF0] transition-colors border border-[#7C3AED]/25 text-sm cursor-pointer"
+          class="flex items-center gap-2 px-3.5 py-2.5 bg-[#EEF2FF] text-[#4F46E5] font-bold rounded-lg hover:bg-[#E1DAF0] transition-colors border border-[#4F46E5]/25 text-sm cursor-pointer"
         >
           <Users class="w-4 h-4" />
           <span>{{ activeSubTab === 'groups' ? 'Voir les présences' : `Groupes (${groupsList.length})` }}</span>
@@ -22,7 +22,7 @@
         <button
           @click="openBatchModal"
           data-tour="attendance-take-btn"
-          class="flex items-center gap-2 px-4 py-2.5 bg-[#7C3AED] text-white font-medium rounded-lg hover:bg-[#7C3AED] transition-colors shadow-sm cursor-pointer"
+          class="flex items-center gap-2 px-4 py-2.5 bg-[#4F46E5] text-white font-medium rounded-lg hover:bg-[#4F46E5] transition-colors shadow-sm cursor-pointer"
         >
           <UserCheck class="w-4 h-4" />
           Faire l'appel de groupe
@@ -39,7 +39,7 @@
           :class="[
             'px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
             activeSubTab === 'attendance'
-              ? 'bg-[#7C3AED] text-white shadow-xs'
+              ? 'bg-[#4F46E5] text-white shadow-xs'
               : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
           ]"
         >
@@ -52,7 +52,7 @@
           :class="[
             'px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer',
             activeSubTab === 'groups'
-              ? 'bg-[#7C3AED] text-white shadow-xs'
+              ? 'bg-[#4F46E5] text-white shadow-xs'
               : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
           ]"
         >
@@ -68,13 +68,13 @@
           @click="showSubjectsPricingModal = true"
           class="px-3.5 py-2 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
         >
-          <BookOpen class="w-3.5 h-3.5 text-[#7C3AED]" />
+          <BookOpen class="w-3.5 h-3.5 text-[#4F46E5]" />
           <span>Tarifs par matière</span>
         </button>
         <button
           type="button"
           @click="showCreateGroupModal = true"
-          class="px-3.5 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+          class="px-3.5 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Créer un groupe</span>
@@ -115,10 +115,10 @@
 
     <!-- Sous-onglet : GROUPES & INSCRIPTIONS -->
     <div v-if="activeSubTab === 'groups'" class="space-y-4">
-      <div class="bg-[#F3F0FF]/60 border border-[#7C3AED]/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs text-[#7C3AED]">
+      <div class="bg-[#EEF2FF]/60 border border-[#4F46E5]/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-[#4F46E5]">
           <p class="font-bold">Inscription simplifiée par groupe</p>
-          <p class="text-[#7C3AED]/90 text-[11px] mt-0.5">
+          <p class="text-[#4F46E5]/90 text-[11px] mt-0.5">
             Lorsque vous ajoutez un élève dans un groupe, son inscription (matière, enseignant et tarif par défaut de la matière) est créée automatiquement.
           </p>
         </div>
@@ -128,7 +128,7 @@
           :disabled="loading"
           class="px-3 py-1.5 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
         >
-          <RotateCw :class="['w-3.5 h-3.5', loading ? 'animate-spin text-[#7C3AED]' : '']" />
+          <RotateCw :class="['w-3.5 h-3.5', loading ? 'animate-spin text-[#4F46E5]' : '']" />
           <span>Actualiser</span>
         </button>
       </div>
@@ -141,7 +141,7 @@
         v-else-if="groupsList.length === 0"
         class="bg-white rounded-2xl border border-gray-200 p-10 text-center space-y-3"
       >
-        <div class="w-12 h-12 rounded-xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center mx-auto">
+        <div class="w-12 h-12 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center mx-auto">
           <Users class="w-6 h-6" />
         </div>
         <p class="text-sm font-bold text-gray-900">Aucun groupe créé pour le moment</p>
@@ -151,7 +151,7 @@
         <button
           type="button"
           @click="showCreateGroupModal = true"
-          class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#7C3AED] text-white text-xs font-bold rounded-xl cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4F46E5] text-white text-xs font-bold rounded-xl cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Créer un groupe</span>
@@ -162,21 +162,21 @@
         <div
           v-for="grp in groupsList"
           :key="grp.id || grp.name"
-          class="bg-white rounded-2xl p-5 border border-gray-200 shadow-xs hover:border-[#7C3AED]/30 hover:shadow-md transition-all flex flex-col justify-between gap-4"
+          class="bg-white rounded-2xl p-5 border border-gray-200 shadow-xs hover:border-[#4F46E5]/30 hover:shadow-md transition-all flex flex-col justify-between gap-4"
         >
           <div>
             <div class="flex items-start justify-between gap-2 mb-3">
-              <div class="w-10 h-10 rounded-xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center font-bold shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center font-bold shrink-0">
                 <Users class="w-5 h-5" />
               </div>
               <div class="flex items-center gap-1">
-                <span class="text-xs font-extrabold text-[#7C3AED] bg-[#F3F0FF] px-2.5 py-1 rounded-full border border-[#7C3AED]/20">
+                <span class="text-xs font-extrabold text-[#4F46E5] bg-[#EEF2FF] px-2.5 py-1 rounded-full border border-[#4F46E5]/20">
                   {{ grp.students_count ?? 0 }} / {{ grp.max_capacity || 15 }} élève(s)
                 </span>
                 <button
                   type="button"
                   @click="openEditGroup(grp)"
-                  class="p-1.5 text-gray-400 hover:text-[#7C3AED] hover:bg-[#F3F0FF] rounded-lg transition-colors cursor-pointer"
+                  class="p-1.5 text-gray-400 hover:text-[#4F46E5] hover:bg-[#EEF2FF] rounded-lg transition-colors cursor-pointer"
                   title="Modifier le groupe"
                 >
                   <Pencil class="w-3.5 h-3.5" />
@@ -216,7 +216,7 @@
             <button
               type="button"
               @click="openGroupStudents(grp)"
-              class="px-3 py-2 bg-[#F3F0FF] hover:bg-[#E1DAF0] text-[#7C3AED] rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-2 bg-[#EEF2FF] hover:bg-[#E1DAF0] text-[#4F46E5] rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <UserPlus class="w-3.5 h-3.5" />
               <span>Élèves / Inscrire</span>
@@ -224,7 +224,7 @@
             <button
               type="button"
               @click="openBatchModalForGroup(grp)"
-              class="px-3 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <UserCheck class="w-3.5 h-3.5" />
               <span>Faire l'appel</span>
@@ -244,7 +244,7 @@
             <p class="text-xs font-semibold text-gray-500 uppercase">Total Séances</p>
             <p class="text-2xl font-bold text-gray-900 mt-1">{{ attendances.length }}</p>
           </div>
-          <div class="w-10 h-10 bg-[#F3F0FF] text-[#7C3AED] rounded-lg flex items-center justify-center">
+          <div class="w-10 h-10 bg-[#EEF2FF] text-[#4F46E5] rounded-lg flex items-center justify-center">
             <Calendar class="w-5 h-5" />
           </div>
         </div>
@@ -277,10 +277,10 @@
       <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-xs font-semibold text-[#7C3AED] uppercase">Groupes Actifs</p>
-            <p class="text-2xl font-bold text-[#7C3AED] mt-1">{{ uniqueGroups.length }}</p>
+            <p class="text-xs font-semibold text-[#4F46E5] uppercase">Groupes Actifs</p>
+            <p class="text-2xl font-bold text-[#4F46E5] mt-1">{{ uniqueGroups.length }}</p>
           </div>
-          <div class="w-10 h-10 bg-[#F3F0FF] text-[#7C3AED] rounded-lg flex items-center justify-center">
+          <div class="w-10 h-10 bg-[#EEF2FF] text-[#4F46E5] rounded-lg flex items-center justify-center">
             <Users class="w-5 h-5" />
           </div>
         </div>
@@ -295,7 +295,7 @@
           <label class="block text-xs font-semibold text-gray-700 mb-1">Filtrer par Groupe</label>
           <select
             v-model="filterGroup"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
           >
             <option value="">Tous les groupes</option>
             <option v-for="grp in allAvailableGroups" :key="grp" :value="grp">{{ grp }}</option>
@@ -308,7 +308,7 @@
           <input
             type="date"
             v-model="filterDate"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
           />
         </div>
 
@@ -317,7 +317,7 @@
           <label class="block text-xs font-semibold text-gray-700 mb-1">Enseignant</label>
           <select
             v-model="filterTeacherId"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
           >
             <option value="">Tous les enseignants</option>
             <option v-for="t in teachers" :key="t.id" :value="t.id">{{ t.name }} ({{ t.subject }})</option>
@@ -333,7 +333,7 @@
               type="text"
               placeholder="Nom de l'élève..."
               v-model="searchTerm"
-              class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+              class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
             />
           </div>
         </div>
@@ -344,7 +344,7 @@
         <button
           v-if="filterGroup || filterDate || filterTeacherId || searchTerm"
           @click="resetFilters"
-          class="text-[#7C3AED] hover:text-[#7C3AED] font-medium"
+          class="text-[#4F46E5] hover:text-[#4F46E5] font-medium"
         >
           Réinitialiser les filtres
         </button>
@@ -370,7 +370,7 @@
             <!-- Student -->
             <td class="px-6 py-4">
               <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-full bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center text-xs font-bold">
+                <div class="w-8 h-8 rounded-full bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center text-xs font-bold">
                   {{ att.student?.name?.charAt(0) || '?' }}
                 </div>
                 <div>
@@ -408,7 +408,7 @@
                   'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium',
                   att.status === 'present' ? 'bg-green-100 text-green-800' :
                   att.status === 'absent' ? 'bg-red-100 text-red-800' :
-                  att.status === 'excused' ? 'bg-yellow-100 text-yellow-800' : 'bg-[#F3F0FF] text-[#7C3AED]'
+                  att.status === 'excused' ? 'bg-yellow-100 text-yellow-800' : 'bg-[#EEF2FF] text-[#4F46E5]'
                 ]"
               >
                 <component :is="getStatusIcon(att.status)" class="w-3.5 h-3.5" />
@@ -418,7 +418,7 @@
 
             <!-- Sessions count (sans calcul) -->
             <td class="px-6 py-4">
-              <span v-if="att.student" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/25">
+              <span v-if="att.student" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25">
                 Présent {{ getStudentPresenceRate(att.student.id) }} séance(s)
               </span>
               <span v-else class="text-xs text-gray-400">-</span>
@@ -429,7 +429,7 @@
               <div class="flex items-center justify-end gap-1.5">
                 <button
                   @click="openStudentSummary(att.student)"
-                  class="p-1.5 text-[#7C3AED] hover:bg-[#F3F0FF] rounded-lg transition-colors"
+                  class="p-1.5 text-[#4F46E5] hover:bg-[#EEF2FF] rounded-lg transition-colors"
                   title="Fiche financière & présence"
                 >
                   <FileText class="w-4 h-4" />
@@ -506,7 +506,7 @@
                 type="date"
                 v-model="batchForm.session_date"
                 required
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED]"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5]"
               />
             </div>
 
@@ -516,7 +516,7 @@
                 v-model="batchForm.group_name"
                 @change="onBatchGroupChange"
                 required
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] font-medium"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] font-medium"
               >
                 <option value="" disabled>Choisir un groupe</option>
                 <option v-for="grp in allAvailableGroups" :key="grp" :value="grp">{{ grp }}</option>
@@ -529,7 +529,7 @@
                 v-model="batchForm.subject_name"
                 @change="onBatchSubjectChange"
                 required
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] font-medium"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] font-medium"
               >
                 <option value="" disabled>Choisir la matière</option>
                 <option v-for="sub in activeGroupSubjects" :key="sub" :value="sub">{{ sub }}</option>
@@ -541,7 +541,7 @@
               <select
                 v-model="batchForm.teacher_id"
                 :disabled="!batchForm.subject_name || batchTeacherOptions.list.length === 0"
-                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#7C3AED] disabled:bg-gray-100 disabled:text-gray-400 font-medium"
+                class="w-full px-3 py-2 min-h-[44px] border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#4F46E5] disabled:bg-gray-100 disabled:text-gray-400 font-medium"
               >
                 <option :value="undefined">
                   {{ !batchForm.subject_name
@@ -566,7 +566,7 @@
             <div
               v-if="studentsInSelectedGroup.length > 0"
               aria-live="polite"
-              class="mb-3 p-3 bg-[#F3F0FF]/80 border border-[#7C3AED]/25 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-gray-800"
+              class="mb-3 p-3 bg-[#EEF2FF]/80 border border-[#4F46E5]/25 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-gray-800"
             >
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-gray-500 font-semibold">{{ studentsInSelectedGroup.length }} élèves :</span>
@@ -648,7 +648,7 @@
             <button
               type="submit"
               :disabled="submitting || studentsInSelectedGroup.length === 0"
-              class="min-h-[44px] px-5 py-2.5 bg-[#7C3AED] hover:bg-[#7C3AED] active:bg-[#7C3AED] text-white text-xs font-bold rounded-xl disabled:opacity-50 transition-all shadow-md shadow-[#7C3AED]/20 cursor-pointer flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7C3AED]"
+              class="min-h-[44px] px-5 py-2.5 bg-[#4F46E5] hover:bg-[#4F46E5] active:bg-[#4F46E5] text-white text-xs font-bold rounded-xl disabled:opacity-50 transition-all shadow-md shadow-[#4F46E5]/20 cursor-pointer flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4F46E5]"
             >
               <CheckCircle2 class="w-4 h-4" />
               <span>{{ submitting ? 'Enregistrement...' : 'Enregistrer la feuille d\'appel' }}</span>
@@ -670,7 +670,7 @@
         </div>
 
         <!-- Financial & Attendance Card -->
-        <div class="bg-[#7C3AED] border border-[#7C3AED]/25 rounded-xl p-4 space-y-3">
+        <div class="bg-[#4F46E5] border border-[#4F46E5]/25 rounded-xl p-4 space-y-3">
           <div class="flex justify-between items-center text-sm">
             <span class="text-gray-600">Tarif Brut de base:</span>
             <span class="font-bold text-gray-900">{{ studentFeeDetails.gross }} TND</span>
@@ -681,9 +681,9 @@
             <span class="font-bold">-{{ studentFeeDetails.discount }} TND</span>
           </div>
 
-          <div class="pt-2 border-t border-[#7C3AED]/25/60 flex justify-between items-center">
+          <div class="pt-2 border-t border-[#4F46E5]/25/60 flex justify-between items-center">
             <span class="text-base font-bold text-gray-900">Total Net à Payer:</span>
-            <span class="text-xl font-black text-[#7C3AED]">{{ studentFeeDetails.net }} TND</span>
+            <span class="text-xl font-black text-[#4F46E5]">{{ studentFeeDetails.net }} TND</span>
           </div>
         </div>
 

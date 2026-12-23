@@ -23,7 +23,7 @@
               v-if="!isEditing && currentUser?.name"
               type="button"
               @click="fillWithMyAccount"
-              class="text-[11px] font-bold text-[#7C3AED] hover:text-[#7C3AED] underline cursor-pointer"
+              class="text-[11px] font-bold text-[#4F46E5] hover:text-[#4F46E5] underline cursor-pointer"
               title="Créer un profil enseignant pour vous-même"
             >
               + Remplir avec mon compte ({{ currentUser.name }})
@@ -34,7 +34,7 @@
             type="text"
             required
             placeholder="Ex: Prof. Karim Belhadj"
-            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
           />
         </div>
 
@@ -49,7 +49,7 @@
               type="text"
               required
               placeholder="Ex: 21 345 678"
-              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
             />
           </div>
           <div>
@@ -59,7 +59,7 @@
               type="number"
               min="0"
               placeholder="Ex: 4"
-              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
             />
           </div>
         </div>
@@ -71,7 +71,7 @@
             type="email"
             required
             placeholder="Ex: karim.belhadj@email.tn"
-            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#7C3AED] focus:outline-none"
+            class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
           />
         </div>
 
@@ -100,7 +100,7 @@
                   step="1"
                   placeholder="Ex: 20 TND"
                   required
-                  class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-[#7C3AED] focus:ring-2 focus:ring-emerald-500 pr-14"
+                  class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-[#4F46E5] focus:ring-2 focus:ring-emerald-500 pr-14"
                 />
                 <span class="absolute right-3 top-2.5 text-xs text-gray-400 font-bold">TND / élève</span>
               </div>
@@ -174,7 +174,7 @@
                     min="0"
                     step="1"
                     placeholder="Ex: 20 TND"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-[#7C3AED] focus:ring-2 focus:ring-emerald-500 pr-12"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-bold text-[#4F46E5] focus:ring-2 focus:ring-emerald-500 pr-12"
                   />
                   <span class="absolute right-3 top-2 text-xs text-gray-400 font-bold">TND / élève</span>
                 </div>
@@ -234,7 +234,7 @@
           <button
             type="submit"
             :disabled="submitting"
-            class="px-4 py-2 bg-[#7C3AED] text-white text-sm font-medium rounded-lg hover:bg-[#7C3AED] disabled:opacity-50 transition-colors shadow-sm cursor-pointer"
+            class="px-4 py-2 bg-[#4F46E5] text-white text-sm font-medium rounded-lg hover:bg-[#4F46E5] disabled:opacity-50 transition-colors shadow-sm cursor-pointer"
           >
             {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
           </button>

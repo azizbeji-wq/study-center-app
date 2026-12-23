@@ -27,10 +27,10 @@ defineProps<{
         <p class="text-lg font-black text-red-600 mt-0.5">{{ totalExpenses.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
         <p class="text-[10px] text-red-600 mt-0.5">{{ expensesList.length }} écritures</p>
       </div>
-      <div class="p-3 bg-[#F3F0FF]/70 rounded-xl border border-[#7C3AED]/25">
-        <span class="text-[#7C3AED] uppercase text-[10px] tracking-wider font-semibold">Charges Récurrentes</span>
-        <p class="text-lg font-black text-[#7C3AED] mt-0.5">{{ recurringAmount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
-        <p class="text-[10px] text-[#7C3AED] mt-0.5">Loyer, abonnements...</p>
+      <div class="p-3 bg-[#EEF2FF]/70 rounded-xl border border-[#4F46E5]/25">
+        <span class="text-[#4F46E5] uppercase text-[10px] tracking-wider font-semibold">Charges Récurrentes</span>
+        <p class="text-lg font-black text-[#4F46E5] mt-0.5">{{ recurringAmount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
+        <p class="text-[10px] text-[#4F46E5] mt-0.5">Loyer, abonnements...</p>
       </div>
       <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200">
         <span class="text-amber-700 uppercase text-[10px] tracking-wider font-semibold">Fournitures & Entretien</span>
@@ -70,7 +70,7 @@ defineProps<{
             <td class="py-2 px-3 font-mono text-[11px] text-gray-500">{{ e.receipt_reference || '—' }}</td>
             <td class="py-2 px-3 text-gray-600 capitalize">{{ e.payment_method || 'especes' }}</td>
             <td class="py-2 px-3 text-center">
-              <span v-if="e.is_recurring" class="text-[#7C3AED] font-bold">Oui</span>
+              <span v-if="e.is_recurring" class="text-[#4F46E5] font-bold">Oui</span>
               <span v-else class="text-gray-400">Non</span>
             </td>
             <td class="py-2 px-3 text-right font-black text-red-600">{{ Number(e.amount || 0).toFixed(2) }} TND</td>

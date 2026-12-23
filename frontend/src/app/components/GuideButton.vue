@@ -5,10 +5,10 @@
     class="px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 font-bold text-sm transition-colors min-h-[44px] focus:outline-none focus:ring-2 focus:ring-offset-1"
     :class="[
       colorScheme === 'indigo'
-        ? 'bg-[#F3F0FF] border-[#7C3AED]/25 text-[#7C3AED] hover:bg-[#F3F0FF] focus:ring-[#7C3AED]'
+        ? 'bg-[#EEF2FF] border-[#4F46E5]/25 text-[#4F46E5] hover:bg-[#EEF2FF] focus:ring-[#4F46E5]'
         : colorScheme === 'emerald'
         ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 focus:ring-emerald-500'
-        : 'bg-[#F3F0FF] border-[#7C3AED]/25 text-[#7C3AED] hover:bg-[#F3F0FF] focus:ring-[#7C3AED]'
+        : 'bg-[#EEF2FF] border-[#4F46E5]/25 text-[#4F46E5] hover:bg-[#EEF2FF] focus:ring-[#4F46E5]'
     ]"
     aria-label="Ouvrir le guide d'utilisation"
     :title="keyboardHint"
@@ -18,9 +18,9 @@
     <span
       class="inline-flex items-center justify-center w-4 h-4 text-[9px] font-black rounded-full"
       :class="[
-        colorScheme === 'indigo' ? 'bg-[#7C3AED] text-white'
+        colorScheme === 'indigo' ? 'bg-[#4F46E5] text-white'
         : colorScheme === 'emerald' ? 'bg-emerald-600 text-white'
-        : 'bg-[#7C3AED] text-white'
+        : 'bg-[#4F46E5] text-white'
       ]"
       aria-hidden="true"
     >?</span>
