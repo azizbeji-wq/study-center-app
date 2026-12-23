@@ -24,10 +24,10 @@ defineProps<{
         <p class="text-lg font-black text-gray-900 mt-0.5">{{ totalGross.toFixed(2) }} TND</p>
         <p class="text-[10px] text-gray-500 mt-0.5">{{ teachersList.length }} enseignants</p>
       </div>
-      <div class="p-3 bg-[#F3F0FF]/70 rounded-xl border border-[#7C3AED]/25">
-        <span class="text-[#7C3AED] uppercase text-[10px] tracking-wider font-semibold">Total Honoraires Dûs</span>
-        <p class="text-lg font-black text-[#7C3AED] mt-0.5">{{ Number(kpis?.totalTeacherPayouts || 0).toFixed(2) }} TND</p>
-        <p class="text-[10px] text-[#7C3AED] mt-0.5">Rémunération totale</p>
+      <div class="p-3 bg-[#EEF2FF]/70 rounded-xl border border-[#4F46E5]/25">
+        <span class="text-[#4F46E5] uppercase text-[10px] tracking-wider font-semibold">Total Honoraires Dûs</span>
+        <p class="text-lg font-black text-[#4F46E5] mt-0.5">{{ Number(kpis?.totalTeacherPayouts || 0).toFixed(2) }} TND</p>
+        <p class="text-[10px] text-[#4F46E5] mt-0.5">Rémunération totale</p>
       </div>
       <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200">
         <span class="text-emerald-700 uppercase text-[10px] tracking-wider font-semibold">Déjà Versé</span>
@@ -51,7 +51,7 @@ defineProps<{
             <th class="py-2.5 px-3">Formule Appliquée</th>
             <th class="py-2.5 px-2 text-center">Séances</th>
             <th class="py-2.5 px-3 text-right">CA Encaissé</th>
-            <th class="py-2.5 px-3 text-right font-bold text-[#7C3AED]">Part Due (TND)</th>
+            <th class="py-2.5 px-3 text-right font-bold text-[#4F46E5]">Part Due (TND)</th>
             <th class="py-2.5 px-3 text-right text-emerald-700">Déjà Versé</th>
             <th class="py-2.5 px-3 text-right font-bold">Reste à Payer</th>
             <th class="py-2.5 px-3 text-center">Statut</th>
@@ -62,13 +62,13 @@ defineProps<{
             <td class="py-2 px-3 font-bold text-gray-900">{{ t.name }}</td>
             <td class="py-2 px-3 text-gray-600">{{ t.subject || 'Général' }}</td>
             <td class="py-2 px-3 text-gray-600">
-              <span v-if="t.remunerationType === 'percentage'" class="text-[#7C3AED] font-medium">Formule C ({{ t.ratePercentage || 70 }}%)</span>
+              <span v-if="t.remunerationType === 'percentage'" class="text-[#4F46E5] font-medium">Formule C ({{ t.ratePercentage || 70 }}%)</span>
               <span v-else-if="t.remunerationType === 'fixed_center'" class="text-emerald-700 font-medium">Formule A (Idara {{ t.centerFixedPerStudent || 20 }} TND/él)</span>
-              <span v-else class="text-[#7C3AED] font-medium">Formule B (Fixe {{ t.fixedStudentRate || 15 }} TND/él)</span>
+              <span v-else class="text-[#4F46E5] font-medium">Formule B (Fixe {{ t.fixedStudentRate || 15 }} TND/él)</span>
             </td>
             <td class="py-2 px-2 text-center font-bold text-gray-800">{{ t.sessionsCount }}</td>
             <td class="py-2 px-3 text-right text-gray-600">{{ Number(t.revenueCollected || 0).toFixed(2) }} TND</td>
-            <td class="py-2 px-3 text-right font-black text-[#7C3AED]">{{ Number(t.teacherShare || 0).toFixed(2) }} TND</td>
+            <td class="py-2 px-3 text-right font-black text-[#4F46E5]">{{ Number(t.teacherShare || 0).toFixed(2) }} TND</td>
             <td class="py-2 px-3 text-right text-emerald-700 font-semibold">{{ Number(t.paidAmount || 0).toFixed(2) }} TND</td>
             <td class="py-2 px-3 text-right font-black" :class="t.remainingToPay > 0 ? 'text-red-600' : 'text-gray-400'">
               {{ Number(t.remainingToPay || 0).toFixed(2) }} TND
@@ -89,7 +89,7 @@ defineProps<{
         <tfoot v-if="teachersList.length > 0" class="bg-gray-100 font-bold border-t-2 border-gray-300">
           <tr>
             <td colspan="5" class="py-2.5 px-3 text-right uppercase text-[11px] text-gray-700">Totaux des Honoraires :</td>
-            <td class="py-2.5 px-3 text-right font-black text-[#7C3AED] text-sm">{{ Number(kpis?.totalTeacherPayouts || 0).toFixed(2) }} TND</td>
+            <td class="py-2.5 px-3 text-right font-black text-[#4F46E5] text-sm">{{ Number(kpis?.totalTeacherPayouts || 0).toFixed(2) }} TND</td>
             <td class="py-2.5 px-3 text-right text-emerald-700 text-sm">{{ totalPaid.toFixed(2) }} TND</td>
             <td class="py-2.5 px-3 text-right font-black text-red-600 text-sm">{{ totalRemaining.toFixed(2) }} TND</td>
             <td></td>

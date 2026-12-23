@@ -6,7 +6,7 @@
       @click="toggleOpen"
       :aria-expanded="isOpen"
       :aria-controls="bubbleId"
-      class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED] shrink-0"
+      class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F46E5] shrink-0"
       :aria-label="`Aide : ${label}`"
     >
       <span class="text-sm font-bold select-none">?</span>

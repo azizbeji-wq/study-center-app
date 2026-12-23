@@ -34,7 +34,7 @@ defineProps<{
       <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs">
         <div class="flex items-center justify-between text-gray-500 mb-1">
           <span class="text-xs font-semibold uppercase tracking-wider">Recettes Totales</span>
-          <div class="w-7 h-7 bg-[#F3F0FF] text-[#7C3AED] rounded-lg flex items-center justify-center">
+          <div class="w-7 h-7 bg-[#EEF2FF] text-[#4F46E5] rounded-lg flex items-center justify-center">
             <DollarSign class="w-4 h-4" />
           </div>
         </div>
@@ -62,11 +62,11 @@ defineProps<{
       <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs">
         <div class="flex items-center justify-between text-gray-500 mb-1">
           <span class="text-xs font-semibold uppercase tracking-wider">Parts Enseignants</span>
-          <div class="w-7 h-7 bg-[#F3F0FF] text-[#7C3AED] rounded-lg flex items-center justify-center">
+          <div class="w-7 h-7 bg-[#EEF2FF] text-[#4F46E5] rounded-lg flex items-center justify-center">
             <Users class="w-4 h-4" />
           </div>
         </div>
-        <p class="text-2xl font-black text-[#7C3AED]">{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">TND</span></p>
+        <p class="text-2xl font-black text-[#4F46E5]">{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} <span class="text-sm font-normal text-gray-500">TND</span></p>
         <p class="text-[11px] text-gray-500 mt-1">
           Honoraires calculés sur séances
         </p>
@@ -112,7 +112,7 @@ defineProps<{
         <!-- Légende Graphique -->
         <div class="flex items-center gap-4 text-xs font-medium">
           <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-full bg-[#7C3AED]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#4F46E5]"></span>
             <span class="text-gray-700">Recettes Encaissées</span>
           </div>
           <div class="flex items-center gap-1.5">
@@ -294,18 +294,18 @@ defineProps<{
             </div>
 
             <!-- Ligne 2: Moins Rémunération des Enseignants -->
-            <div class="flex items-center justify-between p-3 rounded-xl bg-[#F3F0FF]/70 border border-[#7C3AED]/25">
+            <div class="flex items-center justify-between p-3 rounded-xl bg-[#EEF2FF]/70 border border-[#4F46E5]/25">
               <div>
-                <p class="text-xs font-semibold text-[#7C3AED]">− Parts des Enseignants (Honoraires)</p>
-                <p class="text-[11px] text-[#7C3AED]">Calculées au prorata des séances ou forfaits</p>
+                <p class="text-xs font-semibold text-[#4F46E5]">− Parts des Enseignants (Honoraires)</p>
+                <p class="text-[11px] text-[#4F46E5]">Calculées au prorata des séances ou forfaits</p>
               </div>
-              <p class="text-sm font-black text-[#7C3AED]">−{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
+              <p class="text-sm font-black text-[#4F46E5]">−{{ (kpis.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
             </div>
 
             <!-- Ligne 3: Marge Brute Centre -->
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F3F0FF] border border-[#7C3AED]/25 font-bold text-[#7C3AED] text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#EEF2FF] border border-[#4F46E5]/25 font-bold text-[#4F46E5] text-xs">
               <span>= Marge Brute du Centre</span>
-              <span class="text-sm font-black text-[#7C3AED]">{{ ((kpis.totalRevenue || 0) - (kpis.totalTeacherPayouts || 0)).toLocaleString('fr-FR') }} TND</span>
+              <span class="text-sm font-black text-[#4F46E5]">{{ ((kpis.totalRevenue || 0) - (kpis.totalTeacherPayouts || 0)).toLocaleString('fr-FR') }} TND</span>
             </div>
 
             <!-- Ligne 4: Moins Dépenses Réelles d'Exploitation -->

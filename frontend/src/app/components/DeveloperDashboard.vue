@@ -4,7 +4,7 @@
     <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center shrink-0">
             <Wrench class="w-5 h-5" />
           </div>
           <div class="min-w-0">
@@ -14,7 +14,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/20">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/20">
             <ShieldCheck class="w-3.5 h-3.5" />
             <span>Rôle : developer</span>
           </span>
@@ -41,7 +41,7 @@
           :class="[
             'flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap cursor-pointer',
             activeTab === tab.id
-              ? 'border-[#7C3AED] text-[#7C3AED] bg-[#F3F0FF]/40'
+              ? 'border-[#4F46E5] text-[#4F46E5] bg-[#EEF2FF]/40'
               : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50'
           ]"
         >
@@ -97,7 +97,7 @@
               type="button"
               :disabled="geminiTesting"
               @click="runGeminiTest"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#7C3AED]/30 bg-[#F3F0FF] hover:bg-[#e1daf0] disabled:opacity-50 text-[#7C3AED] text-xs font-bold transition-colors cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#4F46E5]/30 bg-[#EEF2FF] hover:bg-[#e1daf0] disabled:opacity-50 text-[#4F46E5] text-xs font-bold transition-colors cursor-pointer"
             >
               <RefreshCw v-if="geminiTesting" class="w-3.5 h-3.5 animate-spin" />
               <Sparkles v-else class="w-3.5 h-3.5" />
@@ -107,7 +107,7 @@
               type="button"
               :disabled="loadingHealth"
               @click="loadHealth"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
             >
               <RefreshCw :class="['w-3.5 h-3.5', loadingHealth ? 'animate-spin' : '']" />
               <span>Actualiser</span>
@@ -208,7 +208,7 @@
         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
             <h3 class="text-sm font-bold text-gray-900">Erreurs récentes ({{ errorsTotal }})</h3>
-            <button type="button" @click="loadErrors(errorsPage)" class="text-xs font-bold text-[#7C3AED] hover:underline cursor-pointer">
+            <button type="button" @click="loadErrors(errorsPage)" class="text-xs font-bold text-[#4F46E5] hover:underline cursor-pointer">
               Recharger
             </button>
           </div>
@@ -227,7 +227,7 @@
                 <tr v-for="err in errorsList" :key="err.id" class="hover:bg-gray-50">
                   <td class="py-2.5 px-3 font-mono whitespace-nowrap">{{ formatDate(err.occurred_at) }}</td>
                   <td class="py-2.5 px-3 font-mono">{{ err.status_code ?? '—' }}</td>
-                  <td class="py-2.5 px-3 font-mono text-[#7C3AED]">{{ err.exception_class }}</td>
+                  <td class="py-2.5 px-3 font-mono text-[#4F46E5]">{{ err.exception_class }}</td>
                   <td class="py-2.5 px-3 font-mono">{{ err.route || '—' }}</td>
                   <td class="py-2.5 px-3 max-w-md truncate" :title="err.message">{{ err.message }}</td>
                 </tr>
@@ -254,13 +254,13 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-gray-900">Contrôles d'intégrité des données</h2>
-            <p class="text-xs font-bold text-[#7C3AED] mt-0.5">Lecture seule — aucune donnée n'est modifiée</p>
+            <p class="text-xs font-bold text-[#4F46E5] mt-0.5">Lecture seule — aucune donnée n'est modifiée</p>
           </div>
           <button
             type="button"
             :disabled="loadingIntegrity"
             @click="loadIntegrity"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <RefreshCw :class="['w-3.5 h-3.5', loadingIntegrity ? 'animate-spin' : '']" />
             <span>Relancer les contrôles</span>
@@ -284,7 +284,7 @@
                   v-for="check in integrityChecks"
                   :key="check.id"
                   @click="openIntegritySample(check)"
-                  class="hover:bg-[#F3F0FF]/30 cursor-pointer transition-colors"
+                  class="hover:bg-[#EEF2FF]/30 cursor-pointer transition-colors"
                 >
                   <td class="py-3 px-4">
                     <p class="font-bold text-gray-900">{{ check.title }}</p>
@@ -309,7 +309,7 @@
                     <button
                       type="button"
                       @click.stop="openIntegritySample(check)"
-                      class="text-[#7C3AED] hover:underline font-bold cursor-pointer"
+                      class="text-[#4F46E5] hover:underline font-bold cursor-pointer"
                     >
                       Voir échantillon
                     </button>
@@ -355,7 +355,7 @@
             <input v-model="auditFilters.module" type="text" placeholder="maintenance, payment..." class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" />
           </div>
           <div class="flex items-end gap-2">
-            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-[#7C3AED] text-white font-bold hover:bg-[#403264] cursor-pointer">
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-[#4F46E5] text-white font-bold hover:bg-[#403264] cursor-pointer">
               Filtrer
             </button>
             <button type="button" @click="resetAuditFilters" class="px-3 py-1.5 rounded-lg border border-gray-300 bg-white font-bold text-gray-700 hover:bg-gray-50 cursor-pointer">
@@ -426,7 +426,7 @@
               :aria-checked="maintenanceEnabled"
               @click="onToggleMaintenanceClick"
               :class="[
-                'relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2',
+                'relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F46E5] focus:ring-offset-2',
                 maintenanceEnabled ? 'bg-red-600' : 'bg-gray-300'
               ]"
             >
@@ -449,7 +449,7 @@
               maxlength="200"
               rows="2"
               placeholder="Ex : Intervention technique en cours jusqu'à 18h."
-              class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:ring-2 focus:ring-[#7C3AED] focus:border-[#7C3AED]"
+              class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:ring-2 focus:ring-[#4F46E5] focus:border-[#4F46E5]"
             />
             <p class="text-[11px] text-gray-400 text-right mt-1">{{ maintenanceMessage.length }} / 200</p>
           </div>
@@ -468,7 +468,7 @@
               type="button"
               :disabled="savingMaintenance"
               @click="saveMaintenanceMessageOnly"
-              class="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               Enregistrer le message
             </button>
@@ -492,7 +492,7 @@
             <button
               type="submit"
               :disabled="savingBackup"
-              class="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               Enregistrer la date
             </button>
@@ -522,7 +522,7 @@
             <button
               type="button"
               @click="openCreateCenterModal"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] text-white text-xs font-bold transition-colors cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] text-white text-xs font-bold transition-colors cursor-pointer"
             >
               <Plus class="w-3.5 h-3.5" />
               <span>Nouveau Centre &amp; Directeur</span>
@@ -534,7 +534,7 @@
         <form
           v-if="editingCenter"
           @submit.prevent="updateCenter"
-          class="bg-white rounded-2xl border border-[#7C3AED]/30 p-5 space-y-4 shadow-sm"
+          class="bg-white rounded-2xl border border-[#4F46E5]/30 p-5 space-y-4 shadow-sm"
         >
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-gray-900">Modifier le centre : {{ editingCenter.name }}</h3>
@@ -549,7 +549,7 @@
                 v-model="editCenterForm.name"
                 type="text"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -557,7 +557,7 @@
               <input
                 v-model="editCenterForm.city"
                 type="text"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -565,7 +565,7 @@
               <input
                 v-model="editCenterForm.phone"
                 type="text"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div class="sm:col-span-2">
@@ -573,7 +573,7 @@
               <input
                 v-model="editCenterForm.address"
                 type="text"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -581,7 +581,7 @@
               <input
                 v-model="editCenterForm.subscription_ends_at"
                 type="date"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div class="sm:col-span-2">
@@ -590,7 +590,7 @@
                 v-model="editCenterForm.logo_url"
                 type="url"
                 placeholder="https://..."
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
           </div>
@@ -605,7 +605,7 @@
             <button
               type="submit"
               :disabled="updatingCenter"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               <RefreshCw v-if="updatingCenter" class="w-3.5 h-3.5 animate-spin" />
               <span>Enregistrer</span>
@@ -717,7 +717,7 @@
             <button
               type="button"
               @click="showCreateUserForm = !showCreateUserForm"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] text-white text-xs font-bold transition-colors cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] text-white text-xs font-bold transition-colors cursor-pointer"
             >
               <Plus class="w-3.5 h-3.5" />
               <span>{{ showCreateUserForm ? 'Fermer' : 'Ajouter un email' }}</span>
@@ -734,13 +734,13 @@
               @keyup.enter="loadUsers"
               type="text"
               placeholder="Rechercher par nom ou email..."
-              class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
             />
           </div>
           <select
             v-model="usersRoleFilter"
             @change="loadUsers"
-            class="px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+            class="px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
           >
             <option value="">Tous les rôles</option>
             <option value="developer">Développeur (Support)</option>
@@ -772,7 +772,7 @@
                 type="text"
                 required
                 placeholder="Ex: Ahmed Benali"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -782,14 +782,14 @@
                 type="email"
                 required
                 placeholder="exemple@gmail.com"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-gray-700 mb-1">Rôle *</label>
               <select
                 v-model="newUserForm.role"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               >
                 <option value="director">Directeur</option>
                 <option value="secretary">Secrétaire</option>
@@ -802,7 +802,7 @@
               <select
                 v-model="newUserForm.center_id"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               >
                 <option value="">Sélectionner un centre...</option>
                 <option v-for="center in centersList" :key="center.id" :value="center.id">
@@ -816,7 +816,7 @@
                 v-model="newUserForm.phone"
                 type="text"
                 placeholder="+212..."
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -826,7 +826,7 @@
                 type="password"
                 minlength="8"
                 placeholder="Vide = accès Google uniquement"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
           </div>
@@ -841,7 +841,7 @@
             <button
               type="submit"
               :disabled="creatingUser"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               <RefreshCw v-if="creatingUser" class="w-3.5 h-3.5 animate-spin" />
               <span>Autoriser cet email</span>
@@ -853,7 +853,7 @@
         <form
           v-if="editingUser"
           @submit.prevent="updateUser"
-          class="bg-white rounded-2xl border border-[#7C3AED]/30 p-5 space-y-4 shadow-sm"
+          class="bg-white rounded-2xl border border-[#4F46E5]/30 p-5 space-y-4 shadow-sm"
         >
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-gray-900">Modifier le compte : {{ editingUser.email }}</h3>
@@ -868,7 +868,7 @@
                 v-model="editUserForm.name"
                 type="text"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -877,14 +877,14 @@
                 v-model="editUserForm.email"
                 type="email"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-gray-700 mb-1">Rôle *</label>
               <select
                 v-model="editUserForm.role"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               >
                 <option value="director">Directeur</option>
                 <option value="secretary">Secrétaire</option>
@@ -897,7 +897,7 @@
               <select
                 v-model="editUserForm.center_id"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               >
                 <option value="">Sélectionner un centre...</option>
                 <option v-for="center in centersList" :key="center.id" :value="center.id">
@@ -910,7 +910,7 @@
               <input
                 v-model="editUserForm.phone"
                 type="text"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
             <div>
@@ -920,7 +920,7 @@
                 type="password"
                 minlength="8"
                 placeholder="Vide = inchangé"
-                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED]"
+                class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 focus:border-[#4F46E5]"
               />
             </div>
           </div>
@@ -935,7 +935,7 @@
             <button
               type="submit"
               :disabled="updatingUser"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             >
               <RefreshCw v-if="updatingUser" class="w-3.5 h-3.5 animate-spin" />
               <span>Enregistrer</span>
@@ -969,7 +969,7 @@
                   <td class="px-4 py-3 font-semibold text-gray-900">{{ u.name }}</td>
                   <td class="px-4 py-3 text-gray-700 font-mono text-[11px]">{{ u.email }}</td>
                   <td class="px-4 py-3">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/20">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/20">
                       {{ u.role }}
                     </span>
                   </td>
@@ -1213,7 +1213,7 @@
 
           <!-- Section 1 : Informations du centre -->
           <div class="space-y-3">
-            <h4 class="text-xs font-bold text-[#7C3AED] uppercase tracking-wider border-b border-gray-100 pb-1.5">
+            <h4 class="text-xs font-bold text-[#4F46E5] uppercase tracking-wider border-b border-gray-100 pb-1.5">
               Informations du centre
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1224,7 +1224,7 @@
                   type="text"
                   required
                   placeholder="Ex : Centre El Najah"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
               <div>
@@ -1233,7 +1233,7 @@
                   v-model="centerForm.city"
                   type="text"
                   placeholder="Ex : Tunis"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
               <div>
@@ -1242,7 +1242,7 @@
                   v-model="centerForm.phone"
                   type="text"
                   placeholder="Ex : +216 71 000 000"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
               <div class="sm:col-span-2">
@@ -1251,7 +1251,7 @@
                   v-model="centerForm.address"
                   type="text"
                   placeholder="Ex : Avenue Habib Bourguiba"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
             </div>
@@ -1259,7 +1259,7 @@
 
           <!-- Section 2 : Compte Directeur -->
           <div class="space-y-3">
-            <h4 class="text-xs font-bold text-[#7C3AED] uppercase tracking-wider border-b border-gray-100 pb-1.5">
+            <h4 class="text-xs font-bold text-[#4F46E5] uppercase tracking-wider border-b border-gray-100 pb-1.5">
               Compte Directeur
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1270,7 +1270,7 @@
                   type="text"
                   required
                   placeholder="Ex : Ahmed Ben Ali"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
               <div>
@@ -1280,7 +1280,7 @@
                   type="email"
                   required
                   placeholder="directeur@centre.tn"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
               <div>
@@ -1289,7 +1289,7 @@
                   v-model="centerForm.director_phone"
                   type="text"
                   placeholder="Ex : +216 98 000 000"
-                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                 />
               </div>
               <div class="sm:col-span-2">
@@ -1301,12 +1301,12 @@
                     required
                     minlength="8"
                     placeholder="Minimum 8 caractères"
-                    class="flex-1 px-3 py-2 rounded-xl border border-gray-300 font-mono focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                    class="flex-1 px-3 py-2 rounded-xl border border-gray-300 font-mono focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                   />
                   <button
                     type="button"
                     @click="generateDirectorPassword"
-                    class="px-3 py-2 rounded-xl border border-[#7C3AED]/30 bg-[#F3F0FF] hover:bg-[#e1daf0] text-[#7C3AED] text-xs font-bold whitespace-nowrap cursor-pointer"
+                    class="px-3 py-2 rounded-xl border border-[#4F46E5]/30 bg-[#EEF2FF] hover:bg-[#e1daf0] text-[#4F46E5] text-xs font-bold whitespace-nowrap cursor-pointer"
                   >
                     Générer
                   </button>
@@ -1326,7 +1326,7 @@
             <button
               type="submit"
               :disabled="creatingCenter"
-              class="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#403264] disabled:opacity-50 text-xs font-bold text-white cursor-pointer"
+              class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#403264] disabled:opacity-50 text-xs font-bold text-white cursor-pointer"
             >
               {{ creatingCenter ? 'Création...' : 'Créer le centre' }}
             </button>

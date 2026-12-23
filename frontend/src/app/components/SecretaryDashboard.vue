@@ -43,12 +43,12 @@
         </button>
         <button
           @click="isGuideOpen = true"
-          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#7C3AED]/10 hover:bg-[#7C3AED]/20 border border-[#7C3AED]/20 text-[#7C3AED] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#4F46E5]/10 hover:bg-[#4F46E5]/20 border border-[#4F46E5]/20 text-[#4F46E5] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
           aria-label="Guide d'utilisation (Touche ?)"
           title="Guide d'utilisation (Touche ?)"
         >
           <BookOpen class="w-4 h-4" />
-          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#7C3AED] text-white">?</span>
+          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#4F46E5] text-white">?</span>
         </button>
       </div>
 
@@ -60,12 +60,12 @@
           :class="[
             'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px] cursor-pointer',
             activeTab === tab.id
-              ? 'bg-[#F3F0FF] text-[#7C3AED] font-bold'
+              ? 'bg-[#EEF2FF] text-[#4F46E5] font-bold'
               : 'text-[#5A5470] hover:bg-[#F5F5F7] hover:text-[#1E1A2B]'
           ]"
         >
-          <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#F59E0B] shrink-0" aria-hidden="true"></span>
-          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#7C3AED]' : 'text-[#5A5470]']" aria-hidden="true" />
+          <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#0EA5E9] shrink-0" aria-hidden="true"></span>
+          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#4F46E5]' : 'text-[#5A5470]']" aria-hidden="true" />
           {{ tab.label }}
         </button>
       </nav>
@@ -74,19 +74,19 @@
       <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#7A6AA8] border border-white/20 text-white transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#4338CA] hover:bg-[#7A6AA8] border border-white/20 text-white transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-[#7C3AED] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               <GraduationCap class="w-4 h-4" />
             </div>
             <div class="text-left min-w-0">
-              <p class="text-xs font-bold text-gray-900 group-hover:text-[#7C3AED] leading-tight truncate">Espace Enseignant</p>
-              <p class="text-[10px] text-[#7C3AED] font-medium truncate">Mes cours & groupes</p>
+              <p class="text-xs font-bold text-gray-900 group-hover:text-[#4F46E5] leading-tight truncate">Espace Enseignant</p>
+              <p class="text-[10px] text-[#4F46E5] font-medium truncate">Mes cours & groupes</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-[#7C3AED] group-hover:text-[#7C3AED] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+          <span class="text-xs font-bold text-[#4F46E5] group-hover:text-[#4F46E5] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
         </button>
       </div>
 
@@ -145,7 +145,7 @@
 
           <button
             @click="$emit('switch-portal', 'teacher')"
-            class="px-2.5 py-1.5 rounded-lg bg-[#F3F0FF] border border-[#7C3AED]/25 text-[#7C3AED] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F3F0FF] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
+            class="px-2.5 py-1.5 rounded-lg bg-[#EEF2FF] border border-[#4F46E5]/25 text-[#4F46E5] text-xs font-bold flex items-center gap-1.5 hover:bg-[#EEF2FF] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
             title="Basculer vers l'espace enseignant"
           >
             <GraduationCap class="w-3.5 h-3.5" />

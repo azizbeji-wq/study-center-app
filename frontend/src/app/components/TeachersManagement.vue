@@ -12,10 +12,10 @@
         <button
           v-if="isDirector"
           @click="openExtractModal()"
-          class="flex items-center gap-2 px-3.5 py-2 bg-[#F3F0FF] text-[#7C3AED] font-semibold rounded-lg hover:bg-[#F3F0FF] transition-colors border border-[#7C3AED]/25 text-sm shadow-xs cursor-pointer"
+          class="flex items-center gap-2 px-3.5 py-2 bg-[#EEF2FF] text-[#4F46E5] font-semibold rounded-lg hover:bg-[#EEF2FF] transition-colors border border-[#4F46E5]/25 text-sm shadow-xs cursor-pointer"
           title="Exporter un extrait officiel des paiements pour les enseignants (PDF / Excel)"
         >
-          <FileText class="w-4 h-4 text-[#7C3AED]" />
+          <FileText class="w-4 h-4 text-[#4F46E5]" />
           <span>Extraits de Paiements</span>
         </button>
 
@@ -32,7 +32,7 @@
         <button
           @click="openAddModal"
           data-tour="teachers-add-btn"
-          class="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-white font-medium rounded-lg hover:bg-[#7C3AED] transition-colors shadow-sm cursor-pointer"
+          class="flex items-center gap-2 px-4 py-2 bg-[#4F46E5] text-white font-medium rounded-lg hover:bg-[#4F46E5] transition-colors shadow-sm cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           Ajouter un enseignant
@@ -59,7 +59,7 @@
           type="text"
           placeholder="Rechercher par nom ou matière..."
           v-model="searchTerm"
-          class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-base shadow-sm"
+          class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4F46E5] text-base shadow-sm"
         />
       </div>
 
@@ -71,7 +71,7 @@
           :class="[
             'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer',
             payoutFilter === 'all'
-              ? 'bg-white text-[#7C3AED] shadow-xs'
+              ? 'bg-white text-[#4F46E5] shadow-xs'
               : 'text-gray-600 hover:text-gray-900'
           ]"
         >
@@ -108,7 +108,7 @@
 
     <!-- Loading State -->
     <div v-if="loading" class="flex justify-center py-12">
-      <div class="w-8 h-8 border-4 border-[#7C3AED]/25 border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-8 h-8 border-4 border-[#4F46E5]/25 border-t-transparent rounded-full animate-spin"></div>
     </div>
 
     <!-- Teachers Grid -->

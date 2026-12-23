@@ -24,7 +24,7 @@
           @input="onInput"
         />
         <div v-if="loading" class="shrink-0 mr-1">
-          <Loader2 class="w-5 h-5 text-[#7C3AED] animate-spin" />
+          <Loader2 class="w-5 h-5 text-[#4F46E5] animate-spin" />
         </div>
         <button
           v-else-if="searchQuery"
@@ -77,10 +77,10 @@
         <div v-if="students.length > 0" class="pt-2">
           <div class="flex items-center justify-between mb-2 px-1">
             <div class="flex items-center gap-2">
-              <GraduationCap class="w-4 h-4 text-[#7C3AED]" />
+              <GraduationCap class="w-4 h-4 text-[#4F46E5]" />
               <span class="text-xs font-black uppercase tracking-wider text-gray-500">Élèves</span>
             </div>
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#F3F0FF] text-[#7C3AED]">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#EEF2FF] text-[#4F46E5]">
               {{ students.length }} résultat{{ students.length > 1 ? 's' : '' }}
             </span>
           </div>
@@ -92,14 +92,14 @@
               :class="[
                 'p-3 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3',
                 selectedItemIndex === sIdx
-                  ? 'border-[#7C3AED]/25 bg-[#F3F0FF]/50 ring-2 ring-[#7C3AED]/30/30'
+                  ? 'border-[#4F46E5]/25 bg-[#EEF2FF]/50 ring-2 ring-[#4F46E5]/30/30'
                   : 'border-gray-200/80 bg-white hover:border-gray-300 hover:bg-gray-50/50'
               ]"
               @mouseenter="selectedItemIndex = sIdx"
             >
               <!-- Info élève -->
               <div class="flex items-start gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center font-bold text-sm shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center font-bold text-sm shrink-0">
                   {{ student.name.charAt(0).toUpperCase() }}
                 </div>
                 <div class="min-w-0">
@@ -107,7 +107,7 @@
                     <span class="text-sm font-bold text-gray-900 truncate">{{ student.name }}</span>
                     <span
                       v-if="student.group_name"
-                      class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/25"
+                      class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25"
                     >
                       {{ student.group_name }}
                     </span>
@@ -125,7 +125,7 @@
                 <button
                   type="button"
                   @click.stop="triggerStudentAction('view', student)"
-                  class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                   :aria-label="`Voir la fiche de ${student.name}`"
                 >
                   <Eye class="w-3.5 h-3.5 text-gray-500" />
@@ -147,10 +147,10 @@
                   v-if="student.can_statement"
                   type="button"
                   @click.stop="triggerStudentAction('statement', student)"
-                  class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F3F0FF] hover:bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/25 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-[#EEF2FF] hover:bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                   :aria-label="`Consulter l'extrait de compte de ${student.name}`"
                 >
-                  <FileText class="w-3.5 h-3.5 text-[#7C3AED]" />
+                  <FileText class="w-3.5 h-3.5 text-[#4F46E5]" />
                   <span>Extrait</span>
                 </button>
               </div>
@@ -162,10 +162,10 @@
         <div v-if="teachers.length > 0" class="pt-2">
           <div class="flex items-center justify-between mb-2 px-1">
             <div class="flex items-center gap-2">
-              <Users class="w-4 h-4 text-[#7C3AED]" />
+              <Users class="w-4 h-4 text-[#4F46E5]" />
               <span class="text-xs font-black uppercase tracking-wider text-gray-500">Enseignants</span>
             </div>
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#F3F0FF] text-[#7C3AED]">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#EEF2FF] text-[#4F46E5]">
               {{ teachers.length }} résultat{{ teachers.length > 1 ? 's' : '' }}
             </span>
           </div>
@@ -177,14 +177,14 @@
               :class="[
                 'p-3 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3',
                 selectedItemIndex === (students.length + tIdx)
-                  ? 'border-[#7C3AED]/25 bg-[#F3F0FF]/50 ring-2 ring-[#7C3AED]/30/30'
+                  ? 'border-[#4F46E5]/25 bg-[#EEF2FF]/50 ring-2 ring-[#4F46E5]/30/30'
                   : 'border-gray-200/80 bg-white hover:border-gray-300 hover:bg-gray-50/50'
               ]"
               @mouseenter="selectedItemIndex = students.length + tIdx"
             >
               <!-- Info prof -->
               <div class="flex items-start gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center font-bold text-sm shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center font-bold text-sm shrink-0">
                   {{ teacher.name.charAt(0).toUpperCase() }}
                 </div>
                 <div class="min-w-0">
@@ -192,7 +192,7 @@
                     <span class="text-sm font-bold text-gray-900 truncate">{{ teacher.name }}</span>
                     <span
                       v-if="teacher.subject"
-                      class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/25"
+                      class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25"
                     >
                       {{ teacher.subject }}
                     </span>
@@ -209,7 +209,7 @@
                 <button
                   type="button"
                   @click.stop="triggerTeacherAction(teacher)"
-                  class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+                  class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
                   :aria-label="`Consulter la fiche de l'enseignant ${teacher.name}`"
                 >
                   <Eye class="w-3.5 h-3.5 text-gray-500" />
