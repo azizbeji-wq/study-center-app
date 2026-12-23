@@ -74,19 +74,19 @@
       <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0F766E] hover:bg-[#7A6AA8] border border-white/20 text-white transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] border border-[#0F766E]/20 text-white transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-[#0D9488] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               <GraduationCap class="w-4 h-4" />
             </div>
             <div class="text-left min-w-0">
-              <p class="text-xs font-bold text-gray-900 group-hover:text-[#0D9488] leading-tight truncate">Espace Enseignant</p>
-              <p class="text-[10px] text-[#0D9488] font-medium truncate">Mes cours & groupes</p>
+              <p class="text-xs font-bold text-white leading-tight truncate">Espace Enseignant</p>
+              <p class="text-[10px] text-teal-50/90 font-medium truncate">Mes cours & groupes</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-[#0D9488] group-hover:text-[#0D9488] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+          <span class="text-xs font-bold text-white group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
         </button>
       </div>
 
