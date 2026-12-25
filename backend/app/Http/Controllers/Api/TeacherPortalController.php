@@ -9,6 +9,7 @@ use App\Models\ScheduleItem;
 use App\Models\Student;
 use App\Models\StudentSubjectEnrollment;
 use App\Models\Teacher;
+use App\Services\CenterCache;
 use App\Services\GroupEnrollmentService;
 use App\Services\TeacherPayoutService;
 use Illuminate\Http\Request;
@@ -457,7 +458,7 @@ class TeacherPortalController extends Controller
         $subjectName = $data['subject_name'];
         $groupName = $data['group_name'] ?? null;
 
-        $saved = DB::transaction(function () use ($data, $teacherId, $sessionDate, $subjectName, $groupName) {
+        $saved = CenterCache::withoutInvalidation(fn () => DB::transaction(function () use ($data, $teacherId, $sessionDate, $subjectName, $groupName) {
             $savedItems = [];
             foreach ($data['records'] as $record) {
                 $item = Attendance::updateOrCreate(
@@ -476,7 +477,7 @@ class TeacherPortalController extends Controller
                 $savedItems[] = $item;
             }
             return $savedItems;
-        });
+        }));
 
         // Enregistrement dans le journal d'activité
         $teacherName = $teacher ? $teacher->name : $request->user()->name;

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-linear-to-r from-emerald-50 via-teal-50 to-indigo-50 border border-emerald-200/80 rounded-2xl p-4 shadow-xs">
+  <div class="bg-linear-to-r from-emerald-50 via-teal-50 to-teal-50 border border-emerald-200/80 rounded-2xl p-4 shadow-xs">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-emerald-200/50">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-2xs">
@@ -32,10 +32,10 @@
         <p class="text-[10px] text-emerald-200">À reverser aux professeurs</p>
       </div>
 
-      <div class="bg-white/80 backdrop-blur-xs p-3 rounded-xl border border-[#0D9488]/25/60">
-        <p class="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider">Part Nette Centre</p>
-        <p class="text-lg font-extrabold text-[#0D9488] mt-0.5">{{ totalCenterShare.toLocaleString('fr-FR') }} TND</p>
-        <p class="text-[10px] text-[#0D9488]">Marge conservée</p>
+      <div class="bg-white/80 backdrop-blur-xs p-3 rounded-xl border border-[#0D9488]/25">
+        <p class="text-[11px] font-bold text-[#0F766E] uppercase tracking-wider">Part Nette Centre</p>
+        <p class="text-lg font-extrabold text-[#0F766E] mt-0.5">{{ totalCenterShare.toLocaleString('fr-FR') }} TND</p>
+        <p class="text-[10px] text-[#0F766E]">Marge conservée</p>
       </div>
 
       <div class="bg-white/80 backdrop-blur-xs p-3 rounded-xl border border-teal-200/60">

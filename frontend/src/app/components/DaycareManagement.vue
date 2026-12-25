@@ -8,7 +8,7 @@
       </div>
       <button
         @click="openAddModal"
-        class="flex items-center gap-2 px-4 py-2 bg-[#0D9488] text-white font-medium rounded-lg hover:bg-[#0D9488] transition-colors shadow-sm"
+        class="flex items-center gap-2 px-4 py-2 bg-[#0F766E] text-white font-medium rounded-lg hover:bg-[#115E59] transition-colors shadow-sm"
       >
         <Plus class="w-4 h-4" />
         Ajouter un enfant
@@ -20,7 +20,7 @@
       <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 bg-[#F0FDFA] rounded-lg flex items-center justify-center">
-            <Baby class="w-5 h-5 text-[#0D9488]" />
+            <Baby class="w-5 h-5 text-[#0F766E]" />
           </div>
           <div>
             <p class="text-xs text-gray-500 uppercase font-semibold">Total Garde</p>
@@ -60,7 +60,7 @@
           type="text"
           placeholder="Rechercher un enfant ou parent..."
           v-model="searchTerm"
-          class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0D9488] text-base shadow-sm"
+          class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] text-base shadow-sm"
         />
       </div>
       <div class="flex gap-2">
@@ -71,7 +71,7 @@
           :class="[
             'px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-xs',
             filterStatus === status
-              ? 'bg-[#0D9488] text-white'
+              ? 'bg-[#0F766E] text-white'
               : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
           ]"
         >
@@ -95,11 +95,11 @@
         <div class="flex items-start justify-between">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 bg-[#F0FDFA] rounded-full flex items-center justify-center">
-              <Baby class="w-6 h-6 text-[#0D9488]" />
+              <Baby class="w-6 h-6 text-[#0F766E]" />
             </div>
             <div>
               <h3 class="text-sm font-bold text-gray-900">{{ child.name }}</h3>
-              <p class="text-xs font-semibold text-[#0D9488]">{{ child.age }} ans</p>
+              <p class="text-xs font-semibold text-[#0F766E]">{{ child.age }} ans</p>
             </div>
           </div>
           <!-- Toggle Attendance Button Badge -->
@@ -118,7 +118,7 @@
           </button>
         </div>
 
-        <div class="space-y-1.5 text-xs text-gray-600 bg-[#F0FDFA]/40 p-3 rounded-lg border border-[#0D9488]/25/60">
+        <div class="space-y-1.5 text-xs text-gray-600 bg-[#F0FDFA]/40 p-3 rounded-lg border border-[#0D9488]/25">
           <div class="flex items-center gap-2">
             <span class="text-gray-400 font-medium">Parent:</span>
             <span class="font-medium text-gray-900">{{ child.parentName }}</span>
@@ -175,12 +175,12 @@
           <button @click="selectedChild = null" class="text-gray-400 hover:text-gray-600">✕</button>
         </div>
         <div class="flex items-center gap-4 bg-[#F0FDFA]/50 p-4 rounded-xl border border-[#0D9488]/25">
-          <div class="w-14 h-14 bg-[#F0FDFA] rounded-full flex items-center justify-center text-[#0D9488]">
+          <div class="w-14 h-14 bg-[#F0FDFA] rounded-full flex items-center justify-center text-[#0F766E]">
             <Baby class="w-8 h-8" />
           </div>
           <div>
             <h4 class="text-lg font-bold text-gray-900">{{ selectedChild.name }}</h4>
-            <p class="text-sm font-semibold text-[#0D9488]">{{ selectedChild.age }} ans</p>
+            <p class="text-sm font-semibold text-[#0F766E]">{{ selectedChild.age }} ans</p>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -229,7 +229,7 @@
               type="text"
               required
               placeholder="Ex: Aya Mansouri"
-              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
             />
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -241,14 +241,14 @@
                 min="3"
                 max="15"
                 required
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
               />
             </div>
             <div>
               <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Statut *</label>
               <select
                 v-model="formData.status"
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base bg-white focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
               >
                 <option value="present">Présent</option>
                 <option value="absent">Absent</option>
@@ -262,7 +262,7 @@
               type="text"
               required
               placeholder="Ex: Mme Mansouri"
-              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
             />
           </div>
           <div>
@@ -272,7 +272,7 @@
               type="text"
               required
               placeholder="Ex: 20 111 222"
-              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
             />
           </div>
           <div>
@@ -282,7 +282,7 @@
               type="text"
               required
               placeholder="Ex: Lun-Ven 8h-17h"
-              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+              class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
             />
           </div>
 
@@ -295,7 +295,7 @@
                 min="0"
                 step="1"
                 placeholder="Ex: 150"
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
               />
             </div>
             <div>
@@ -303,7 +303,7 @@
               <input
                 v-model="formData.startDate"
                 type="date"
-                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+                class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
               />
             </div>
           </div>
@@ -326,7 +326,7 @@
             <button
               type="submit"
               :disabled="submitting"
-              class="px-4 py-2 bg-[#0D9488] text-white text-sm font-medium rounded-lg hover:bg-[#0D9488] disabled:opacity-50 transition-colors shadow-sm"
+              class="px-4 py-2 bg-[#0F766E] text-white text-sm font-medium rounded-lg hover:bg-[#115E59] disabled:opacity-50 transition-colors shadow-sm"
             >
               {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
             </button>
@@ -340,7 +340,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import { Plus, Search, Eye, Edit2, Trash2, Baby, CheckCircle, Phone, Clock, Coins } from 'lucide-vue-next';
-import api from '../utils/api';
+import api, { cachedGet } from '../utils/api';
 
 interface DaycareChild {
   id: number;
@@ -379,11 +379,16 @@ const formData = ref({
   startDate: todayString()
 });
 
-async function loadChildren() {
+async function loadChildren(force = false) {
   loading.value = true;
   try {
-    const res = await api.get('/api/daycare');
-    children.value = res.data;
+    const res = await cachedGet<DaycareChild[]>('/api/daycare', undefined, {
+      force,
+      onUpdate: (data) => {
+        children.value = data || [];
+      },
+    });
+    children.value = res.data || [];
   } catch (e: any) {
     console.error('Erreur chargement élèves de garde:', e);
   } finally {
@@ -391,7 +396,7 @@ async function loadChildren() {
   }
 }
 
-onMounted(loadChildren);
+onMounted(() => loadChildren(false));
 
 const presentCount = computed(() => children.value.filter(c => c.status === 'present').length);
 const absentCount = computed(() => children.value.filter(c => c.status === 'absent').length);

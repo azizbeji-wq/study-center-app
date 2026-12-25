@@ -14,7 +14,7 @@
           <h3 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
             <span>{{ formatLevel(item.level) }}</span>
             <span>•</span>
-            <span class="text-[#0D9488]">{{ formatSectionDisplay(item.section) }}</span>
+            <span class="text-[#0F766E]">{{ formatSectionDisplay(item.section) }}</span>
           </h3>
           <p class="text-xs text-gray-500 truncate mt-0.5">
             {{ item.school_name }} — {{ item.file_name }}
@@ -36,7 +36,7 @@
             v-if="viewerUrl"
             :href="viewerUrl"
             :download="item.file_name"
-            class="flex items-center gap-1.5 px-3 py-1.5 bg-[#0D9488] text-white text-xs font-semibold rounded-lg hover:bg-[#0D9488] transition-colors shadow-xs"
+            class="flex items-center gap-1.5 px-3 py-1.5 bg-[#0F766E] text-white text-xs font-semibold rounded-lg hover:bg-[#115E59] transition-colors shadow-xs"
           >
             <Download class="w-3.5 h-3.5" />
             <span>Télécharger</span>

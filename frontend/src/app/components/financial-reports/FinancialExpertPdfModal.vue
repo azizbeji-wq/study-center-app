@@ -128,13 +128,13 @@ const totalTeachersRemaining = computed(() => {
       <!-- Actions barre (Sticky Top) -->
       <div class="p-4 bg-gray-900 text-white flex items-center justify-between no-print print:hidden shrink-0 shadow-sm z-20">
         <div class="flex items-center gap-2">
-          <FileText class="w-4 h-4 text-indigo-400" />
+          <FileText class="w-4 h-4 text-teal-400" />
           <span class="text-xs sm:text-sm font-bold">{{ expertPdfModalTitle }}</span>
         </div>
         <div class="flex items-center gap-2">
           <button
             @click="handlePrint"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Printer class="w-3.5 h-3.5" />
             <span>Imprimer / PDF (A4)</span>

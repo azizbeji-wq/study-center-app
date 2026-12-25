@@ -25,7 +25,7 @@
               <span
                 :class="[
                   'inline-flex px-2 py-0.5 rounded text-[11px] font-semibold',
-                  payment.daycareChildId ? 'bg-[#F0FDFA] text-[#0D9488]' : 'bg-[#F0FDFA] text-[#0D9488]'
+                  payment.daycareChildId ? 'bg-[#F0FDFA] text-[#0F766E]' : 'bg-[#F0FDFA] text-[#0F766E]'
                 ]"
               >
                 {{ payment.daycareChildId ? 'Garderie' : 'Élève' }}
@@ -38,7 +38,7 @@
             <td class="px-5 py-3.5">
               <span
                 class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold"
-                :class="payment.createdByRole === 'secretary' ? 'bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/25' : 'bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/25'"
+                :class="payment.createdByRole === 'secretary' ? 'bg-[#F0FDFA] text-[#0F766E] border border-[#0D9488]/25' : 'bg-[#F0FDFA] text-[#0F766E] border border-[#0D9488]/25'"
               >
                 <span>{{ payment.createdByName || 'Directeur Fondateur' }}</span>
                 <span class="text-[9px] font-medium opacity-75">({{ payment.createdByRole === 'secretary' ? 'Personnel' : 'Directeur' }})</span>
@@ -61,33 +61,37 @@
               </div>
             </td>
             <td class="px-5 py-3.5 text-right">
-              <div class="flex items-center justify-end gap-2">
+              <div class="flex items-center justify-end gap-1">
                 <button
                   v-if="isDirector && (payment.studentId || payment.teacherId)"
                   @click="payment.teacherId ? $emit('extractTeacher', payment.teacherId) : $emit('extractStudent', payment.studentId!)"
-                  class="p-1.5 hover:bg-emerald-50 text-gray-600 hover:text-emerald-600 rounded-lg transition-colors"
+                  class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center hover:bg-emerald-50 text-gray-600 hover:text-emerald-600 rounded-lg transition-colors cursor-pointer"
                   :title="payment.teacherId ? 'Extrait de paiement de cet enseignant' : 'Extrait de paiement de cet élève'"
+                  :aria-label="payment.teacherId ? 'Extrait de paiement de cet enseignant' : 'Extrait de paiement de cet élève'"
                 >
                   <FileText class="w-4 h-4" />
                 </button>
                 <button
                   @click="$emit('printReceipt', payment)"
-                  class="p-1.5 hover:bg-[#F0FDFA] text-gray-600 hover:text-[#0D9488] rounded-lg transition-colors"
+                  class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center hover:bg-[#F0FDFA] text-gray-600 hover:text-[#115E59] rounded-lg transition-colors cursor-pointer"
                   title="Imprimer le reçu"
+                  aria-label="Imprimer le reçu"
                 >
                   <Printer class="w-4 h-4" />
                 </button>
                 <button
                   @click="$emit('edit', payment)"
-                  class="p-1.5 hover:bg-gray-100 text-gray-600 hover:text-blue-600 rounded-lg transition-colors"
+                  class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center hover:bg-gray-100 text-gray-600 hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
                   title="Modifier"
+                  aria-label="Modifier"
                 >
                   <Edit2 class="w-4 h-4" />
                 </button>
                 <button
                   @click="$emit('delete', payment.id)"
-                  class="p-1.5 hover:bg-red-50 text-gray-600 hover:text-red-600 rounded-lg transition-colors"
+                  class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center hover:bg-red-50 text-gray-600 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
                   title="Supprimer"
+                  aria-label="Supprimer"
                 >
                   <Trash2 class="w-4 h-4" />
                 </button>

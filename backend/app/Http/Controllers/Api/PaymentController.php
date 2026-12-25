@@ -10,6 +10,7 @@ use App\Models\PaymentAuditLog;
 use App\Models\Student;
 use App\Models\Teacher;
 use App\Models\Pricing;
+use App\Services\CenterCache;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -50,15 +51,32 @@ class PaymentController extends Controller
      *  - garderie : mois ecoules depuis l'inscription moins mois payes
      * GET /api/payment-dues
      */
-    public function dues()
+    public function dues(Request $request)
+    {
+        $centerId = CenterCache::resolveCenterId($request);
+
+        $payload = CenterCache::remember($centerId, 'payment_dues', function () {
+            return $this->buildDuesPayload();
+        });
+
+        return response()->json($payload);
+    }
+
+    private function buildDuesPayload(): array
     {
         $teacherNames = Teacher::pluck('name', 'id');
 
         // ---------- Eleves ----------
-        $students = Student::where('status', 'active')->with('enrollments')->get();
+        $students = Student::where('status', 'active')
+            ->select(['id', 'name', 'group_name', 'phone', 'parent_phone', 'status', 'is_remise', 'remise', 'discount_type'])
+            ->with('enrollments:id,student_id,teacher_id,subject_name,price_per_month,price_per_session')
+            ->get();
 
         // Seances suivies : present ou en retard (les absents / excuses ne comptent pas)
-        $attendedBy = Attendance::whereIn('status', ['present', 'late'])->get()->groupBy('student_id');
+        $attendedBy = Attendance::whereIn('status', ['present', 'late'])
+            ->select(['id', 'student_id', 'teacher_id', 'subject_name', 'status'])
+            ->get()
+            ->groupBy('student_id');
 
         // Seances deja payees, par eleve et par enseignant
         $paidSessions = [];
@@ -215,7 +233,7 @@ class PaymentController extends Controller
         $actionablePending = $all->where('status', 'pending')->where('amountDue', '>', 0);
         $actionableOverdue = $all->where('status', 'overdue')->where('amountDue', '>', 0);
 
-        return response()->json([
+        return [
             'thresholds' => [
                 'studentPendingFrom'  => self::STUDENT_PENDING_FROM,
                 'studentOverdueAfter' => self::STUDENT_OVERDUE_AFTER,
@@ -236,7 +254,7 @@ class PaymentController extends Controller
                 'overdueCount'  => $actionableOverdue->count(),
                 'unsetFeeCount' => $all->where('status', 'fee_unset')->count(),
             ],
-        ]);
+        ];
     }
 
     /**

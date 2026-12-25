@@ -98,7 +98,7 @@ const emit = defineEmits<{
           <div class="mt-4 flex flex-col sm:flex-row items-stretch gap-2">
             <button
               @click="emit('openExpertPdf', 'receipts')"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
               title="Générer et exporter le Grand Livre des Recettes au format PDF officiel"
             >
               <Printer class="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ const emit = defineEmits<{
             </button>
             <button
               @click="emit('exportCsv', 'payments')"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-100 text-[#0D9488] border border-[#0D9488]/25 rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-100 text-[#0F766E] border border-[#0D9488]/25 rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
               title="Exporter au format Excel / CSV"
             >
               <Download class="w-3.5 h-3.5" />
@@ -124,7 +124,7 @@ const emit = defineEmits<{
           <div class="mt-4 flex flex-col sm:flex-row items-stretch gap-2">
             <button
               @click="emit('openExpertPdf', 'expenses')"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
               title="Générer et exporter le Journal des Dépenses au format PDF officiel"
             >
               <Printer class="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ const emit = defineEmits<{
             </button>
             <button
               @click="emit('exportCsv', 'expenses')"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-100 text-[#0D9488] border border-[#0D9488]/25 rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-100 text-[#0F766E] border border-[#0D9488]/25 rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
               title="Exporter au format Excel / CSV"
             >
               <Download class="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ const emit = defineEmits<{
           <div class="mt-4 flex flex-col sm:flex-row items-stretch gap-2">
             <button
               @click="emit('openExpertPdf', 'teachers')"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
               title="Générer et exporter les Honoraires des Enseignants au format PDF officiel"
             >
               <Printer class="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ const emit = defineEmits<{
             </button>
             <button
               @click="emit('exportCsv', 'teachers')"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-100 text-[#0D9488] border border-[#0D9488]/25 rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-100 text-[#0F766E] border border-[#0D9488]/25 rounded-xl text-xs font-bold transition-colors shadow-xs cursor-pointer"
               title="Exporter au format Excel / CSV"
             >
               <Download class="w-3.5 h-3.5" />

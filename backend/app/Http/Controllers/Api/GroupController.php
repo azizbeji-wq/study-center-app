@@ -25,7 +25,11 @@ class GroupController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Group::with(['subject', 'teacher'])
+        $query = Group::select(['id', 'name', 'level', 'subject', 'subject_id', 'teacher_id', 'user_id', 'max_capacity', 'notes'])
+            ->with([
+                'subject:id,name,slug,default_price_per_session',
+                'teacher:id,name,user_id,subject',
+            ])
             ->withCount('students')
             ->orderBy('name');
 
@@ -40,7 +44,56 @@ class GroupController extends Controller
             });
         }
 
-        $groups = $query->get()->map(fn (Group $g) => $this->formatGroup($g));
+        $groupModels = $query->get();
+
+        // Précharge en une seule requête les enseignants éventuellement référencés par user_id (évite N+1)
+        $unresolvedTeacherIds = $groupModels
+            ->filter(fn (Group $g) => $g->teacher_id && !$g->getRelation('teacher'))
+            ->pluck('teacher_id')
+            ->unique()
+            ->values();
+
+        $fallbackTeachersByUserId = $unresolvedTeacherIds->isNotEmpty()
+            ? Teacher::whereIn('user_id', $unresolvedTeacherIds)
+                ->select(['id', 'name', 'user_id', 'subject'])
+                ->get()
+                ->keyBy('user_id')
+            : collect();
+
+        $missingSubjectNames = $groupModels
+            ->filter(fn (Group $g) => !$g->subject_id && !empty($g->getAttributes()['subject'] ?? null))
+            ->map(fn (Group $g) => trim((string) $g->getAttributes()['subject']))
+            ->filter()
+            ->unique()
+            ->values();
+
+        $fallbackSubjects = $missingSubjectNames->isNotEmpty()
+            ? Subject::whereIn('name', $missingSubjectNames)
+                ->orWhereIn('slug', $missingSubjectNames->map(fn ($name) => Subject::normalizeSlug($name)))
+                ->select(['id', 'name', 'slug', 'default_price_per_session'])
+                ->get()
+            : collect();
+
+        $groups = $groupModels->map(function (Group $g) use ($fallbackTeachersByUserId, $fallbackSubjects) {
+            if ($g->teacher_id && !$g->getRelation('teacher') && $fallbackTeachersByUserId->has($g->teacher_id)) {
+                $g->setRelation('teacher', $fallbackTeachersByUserId->get($g->teacher_id));
+            }
+
+            if (!$g->subject_id && !$g->getRelation('subject')) {
+                $rawSubject = trim((string) ($g->getAttributes()['subject'] ?? ''));
+                if ($rawSubject !== '') {
+                    $slug = Subject::normalizeSlug($rawSubject);
+                    $matched = $fallbackSubjects->first(
+                        fn (Subject $s) => $s->name === $rawSubject || $s->slug === $slug
+                    );
+                    if ($matched) {
+                        $g->setRelation('subject', $matched);
+                    }
+                }
+            }
+
+            return $this->formatGroup($g);
+        });
 
         return response()->json($groups);
     }

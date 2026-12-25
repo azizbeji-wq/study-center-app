@@ -1,5 +1,6 @@
-import axios from 'axios';
-import { checkSessionValidity, clearSession, getStoredToken } from './session';
+import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios';
+import { checkSessionValidity, clearSession, getStoredToken, getStoredUser } from './session';
+import { buildCacheKey, clearApiCache, fetchWithCache, type FetchWithCacheOptions } from './apiCache';
 
 const rawBaseUrl = ((import.meta as any).env?.VITE_API_URL || '').trim();
 // Strip trailing slash and trailing '/api' since all components already use '/api/...'
@@ -39,8 +40,18 @@ api.interceptors.request.use((config) => {
   return Promise.reject(error);
 });
 
-// Interceptor to handle unauthorized and maintenance responses
+const NON_INVALIDATING_PATHS = ['/login', '/logout', '/guide/progress', '/ai/'];
+
+// Interceptor to handle cache invalidation, unauthorized and maintenance responses
 api.interceptors.response.use((response) => {
+  const method = (response.config?.method || 'get').toLowerCase();
+  const url = response.config?.url || '';
+  if (
+    ['post', 'put', 'patch', 'delete'].includes(method) &&
+    !NON_INVALIDATING_PATHS.some((p) => url.includes(p))
+  ) {
+    clearApiCache();
+  }
   return response;
 }, (error) => {
   if (error.response && error.response.status === 401 && !error.config?.url?.includes('/login')) {
@@ -56,5 +67,33 @@ api.interceptors.response.use((response) => {
   }
   return Promise.reject(error);
 });
+
+function currentCacheScope(): string {
+  const user = getStoredUser();
+  if (!user) return 'anon';
+  return `${user.id ?? user.email ?? 'u'}:${user.role ?? 'r'}:${user.center_id ?? user.center?.id ?? 'c'}`;
+}
+
+/**
+ * Requête GET avec cache en mémoire par utilisateur/centre et rafraîchissement en arrière-plan (SWR).
+ * Toute mutation (POST/PUT/PATCH/DELETE) invalide automatiquement ce cache.
+ */
+export async function cachedGet<T = any>(
+  url: string,
+  config?: AxiosRequestConfig,
+  options?: FetchWithCacheOptions<T>
+): Promise<{ data: T; fromCache: boolean }> {
+  const key = buildCacheKey(url, config?.params as Record<string, any> | undefined, currentCacheScope());
+  return fetchWithCache<T>(
+    key,
+    async () => {
+      const res: AxiosResponse<T> = await api.get<T>(url, config);
+      return res.data;
+    },
+    options
+  );
+}
+
+export { clearApiCache };
 
 export default api;

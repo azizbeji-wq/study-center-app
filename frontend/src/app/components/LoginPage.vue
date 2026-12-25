@@ -1,5 +1,5 @@
 <template>
-  <div class="size-full min-h-screen flex items-center justify-center bg-[#F5F4F8] p-4">
+  <div class="size-full min-h-screen flex items-center justify-center bg-[#F8FAFA] p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 space-y-6 animate-in fade-in zoom-in-95">
       <!-- En-tête avec Logo -->
       <div class="flex flex-col items-center text-center">
@@ -64,7 +64,7 @@
               type="email"
               required
               placeholder="nom@exemple.com"
-              class="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#0D9488] focus:border-[#0D9488]/25 transition-all font-medium"
+              class="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#0F766E] focus:border-[#0D9488]/25 transition-all font-medium"
             />
           </div>
         </div>
@@ -84,12 +84,13 @@
               :type="showPassword ? 'text' : 'password'"
               required
               placeholder="••••••••"
-              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#0D9488] focus:border-[#0D9488]/25 transition-all font-medium"
+              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#0F766E] focus:border-[#0D9488]/25 transition-all font-medium"
             />
             <button
               type="button"
               @click="showPassword = !showPassword"
-              class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+              class="absolute inset-y-0 right-0 min-h-[40px] min-w-[40px] flex items-center justify-center text-gray-500 hover:text-gray-700 cursor-pointer"
+              :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
               title="Afficher/masquer le mot de passe"
             >
               <Eye v-if="!showPassword" class="w-4 h-4" />
@@ -102,7 +103,7 @@
         <button
           type="submit"
           :disabled="loading"
-          class="w-full min-h-[44px] py-3 px-4 bg-[#0D9488] hover:bg-[#0D9488] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#0D9488]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#0F766E]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
         >
           <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           <LogIn v-else class="w-4 h-4" />
@@ -113,12 +114,12 @@
 
       <!-- Étape 2 : Code de vérification à 6 chiffres envoyé par e-mail -->
       <form v-else @submit.prevent="handleVerifySubmit" class="space-y-4">
-        <div class="p-3.5 bg-[#F0FDFA]/70 border border-[#0D9488]/20 rounded-xl text-xs text-[#0D9488] space-y-1">
+        <div class="p-3.5 bg-[#F0FDFA]/70 border border-[#0F766E]/20 rounded-xl text-xs text-[#0F766E] space-y-1">
           <p class="font-bold flex items-center gap-1.5">
             <MailCheck class="w-4 h-4 shrink-0" />
             <span>Vérification par e-mail</span>
           </p>
-          <p class="text-[#0D9488]/90">
+          <p class="text-[#0F766E]/90">
             Saisissez le code à 6 chiffres envoyé à <strong>{{ maskedEmail }}</strong> (valable 10 minutes).
           </p>
         </div>
@@ -136,14 +137,14 @@
             maxlength="6"
             required
             placeholder="000000"
-            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-2xl tracking-[0.5em] font-mono font-bold text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#0D9488] focus:border-[#0D9488]/25 transition-all"
+            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-2xl tracking-[0.5em] font-mono font-bold text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#0F766E] focus:border-[#0D9488]/25 transition-all"
           />
         </div>
 
         <button
           type="submit"
           :disabled="loading || verificationCode.length !== 6"
-          class="w-full min-h-[44px] py-3 px-4 bg-[#0D9488] hover:bg-[#0D9488] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#0D9488]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+          class="w-full min-h-[44px] py-3 px-4 bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-md shadow-[#0F766E]/20 flex items-center justify-center gap-2 cursor-pointer focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
         >
           <span v-if="loading" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           <ShieldCheck v-else class="w-4 h-4" />
@@ -165,7 +166,7 @@
             type="button"
             @click="handleResendCode"
             :disabled="loading || resending || resendCooldown > 0"
-            class="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#0D9488] hover:bg-[#F0FDFA] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            class="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#0F766E] hover:bg-[#CCFBF1] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RotateCw :class="['w-3.5 h-3.5', resending ? 'animate-spin' : '']" />
             <span>
@@ -195,15 +196,15 @@
           <a
             href="/guide_utilisation.html"
             target="_blank"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D9488] hover:text-[#0D9488] transition-colors hover:underline"
+            class="inline-flex items-center gap-1.5 min-h-[40px] px-2 text-xs font-semibold text-[#0F766E] hover:text-[#115E59] transition-colors hover:underline"
           >
             <BookOpen class="w-3.5 h-3.5" />
             <span>Consulter le Guide d'Utilisation Officiel</span>
           </a>
         </div>
-        <div class="text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
+        <div class="text-[11px] text-gray-500 flex items-center justify-center gap-1.5">
           <ShieldCheck class="w-3.5 h-3.5 text-emerald-600" />
-          <span>Authentification 2FA par e-mail & Laravel Sanctum</span>
+          <span>Authentification sécurisée Laravel Sanctum</span>
         </div>
       </div>
     </div>

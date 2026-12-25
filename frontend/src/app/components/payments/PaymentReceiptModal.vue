@@ -8,7 +8,7 @@
           <div class="flex items-center gap-3">
             <img src="/logo.png" alt="Logo" class="w-12 h-12 object-contain" />
             <div>
-              <h2 class="text-xl font-black text-[#0D9488] tracking-tight uppercase">{{ centerName }}</h2>
+              <h2 class="text-xl font-black text-[#0F766E] tracking-tight uppercase">{{ centerName }}</h2>
               <p class="text-xs text-gray-500 font-medium">
                 <template v-if="centerSubtitle">{{ centerSubtitle }}</template>
                 <template v-else>Soutien Scolaire & Garderie</template>
@@ -39,7 +39,7 @@
           </div>
           <div class="flex justify-between py-1 border-b border-gray-100">
             <span class="text-gray-500">Quantité réglée :</span>
-            <span class="font-semibold text-[#0D9488]">
+            <span class="font-semibold text-[#0F766E]">
               {{ payment.daycareChildId ? payment.monthsPaid + ' mois de garderie' : payment.sessionsPaid + ' séance(s)' }}
             </span>
           </div>
@@ -52,8 +52,8 @@
 
           <!-- Cadre Montant -->
           <div class="mt-4 p-4 rounded-xl bg-[#F0FDFA] border border-[#0D9488]/25 flex items-center justify-between">
-            <span class="text-sm font-bold text-[#0D9488] uppercase">Montant Réglé :</span>
-            <span class="text-2xl font-black text-[#0D9488]">{{ Number(payment.amount).toFixed(2) }} TND</span>
+            <span class="text-sm font-bold text-[#0F766E] uppercase">Montant Réglé :</span>
+            <span class="text-2xl font-black text-[#0F766E]">{{ Number(payment.amount).toFixed(2) }} TND</span>
           </div>
 
           <!-- Signatures -->
@@ -89,7 +89,7 @@
         <button
           type="button"
           @click="printReceipt"
-          class="min-h-[44px] flex items-center gap-2 px-5 py-2.5 bg-[#0D9488] text-white font-medium rounded-lg hover:bg-[#0D9488] shadow-md transition-colors focus:ring-2 focus:ring-[#0D9488] focus:outline-none"
+          class="min-h-[44px] flex items-center gap-2 px-5 py-2.5 bg-[#0F766E] text-white font-medium rounded-lg hover:bg-[#115E59] shadow-md transition-colors focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
         >
           <Printer class="w-4 h-4" />
           <span>Imprimer le reçu</span>

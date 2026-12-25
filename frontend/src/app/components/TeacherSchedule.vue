@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] text-xs font-bold mb-1">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-xs font-bold mb-1">
           <Calendar class="w-3.5 h-3.5" />
           <span>Planning & Planification des Cours</span>
         </div>
@@ -15,7 +15,7 @@
         <!-- Bouton Nouveau Créneau -->
         <button
           @click="openCreateModal"
-          class="px-3.5 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
+          class="px-3.5 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Planifier un cours</span>
@@ -27,7 +27,7 @@
           class="px-3 py-2 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold hover:bg-gray-50 transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
           title="Rafraîchir"
         >
-          <RotateCw :class="['w-3.5 h-3.5', loading ? 'animate-spin text-[#0D9488]' : '']" />
+          <RotateCw :class="['w-3.5 h-3.5', loading ? 'animate-spin text-[#0F766E]' : '']" />
           <span>Actualiser</span>
         </button>
 
@@ -60,11 +60,11 @@
     <!-- Bannière Cours du Jour (Aujourd'hui) -->
     <div
       v-if="todayItems.length > 0"
-      class="bg-[#0D9488] text-white rounded-2xl p-4 md:p-5 shadow-lg border border-violet-800/40"
+      class="bg-[#0F766E] text-white rounded-2xl p-4 md:p-5 shadow-lg border border-[#0F766E]/40"
     >
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#0D9488]/20 border border-[#0D9488]/25/30 flex items-center justify-center text-amber-300 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0D9488]/20 border border-[#0D9488]/25 flex items-center justify-center text-amber-300 shrink-0">
             <Clock class="w-5 h-5" />
           </div>
           <div>
@@ -72,7 +72,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Aujourd'hui ({{ currentDayName }})</span>
               <span class="text-[11px] bg-white/10 px-2 py-0.5 rounded-full font-semibold">{{ todayItems.length }} séance(s)</span>
             </div>
-            <p class="text-xs text-violet-200 mt-0.5">
+            <p class="text-xs text-teal-100 mt-0.5">
               Consultez vos cours du jour, modifiez vos créneaux ou effectuez l'appel rapidement.
             </p>
           </div>
@@ -86,12 +86,12 @@
           >
             <div>
               <span class="font-bold text-white">{{ item.time }}</span>
-              <span class="text-violet-200 ml-1.5 font-medium">{{ item.subject }}</span>
+              <span class="text-teal-100 ml-1.5 font-medium">{{ item.subject }}</span>
               <span v-if="item.group_name" class="text-amber-300 font-semibold ml-1.5">({{ item.group_name }})</span>
             </div>
             <button
               @click="$emit('take-attendance', { group_name: item.group_name, subject_name: item.subject })"
-              class="px-2 py-1 bg-[#0D9488] hover:bg-violet-400 text-white rounded-lg text-[10px] font-bold transition-colors cursor-pointer"
+              class="px-2 py-1 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-lg text-[10px] font-bold transition-colors cursor-pointer"
             >
               Faire l'appel
             </button>
@@ -107,7 +107,7 @@
         :class="[
           'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer',
           selectedDay === ''
-            ? 'bg-[#0D9488] text-white shadow-[#0D9488]/20'
+            ? 'bg-[#0F766E] text-white shadow-[#0D9488]/20'
             : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
         ]"
       >
@@ -120,7 +120,7 @@
         :class="[
           'px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer',
           selectedDay === day
-            ? 'bg-[#0D9488] text-white'
+            ? 'bg-[#0F766E] text-white'
             : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50',
           day === currentDayName ? 'border-[#0D9488]/25 ring-1 ring-[#0D9488]/30' : ''
         ]"
@@ -148,7 +148,7 @@
       v-else-if="filteredGroupedSchedule.length === 0"
       class="bg-white rounded-2xl border border-gray-200 p-12 text-center max-w-lg mx-auto space-y-4"
     >
-      <div class="w-14 h-14 bg-[#F0FDFA] text-[#0D9488] rounded-2xl flex items-center justify-center mx-auto">
+      <div class="w-14 h-14 bg-[#F0FDFA] text-[#0F766E] rounded-2xl flex items-center justify-center mx-auto">
         <CalendarX class="w-7 h-7" />
       </div>
       <div>
@@ -160,7 +160,7 @@
       <div>
         <button
           @click="openCreateModal"
-          class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#0D9488]/20 cursor-pointer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#0D9488]/20 cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Planifier un premier cours</span>
@@ -180,7 +180,7 @@
           :class="[
             'px-5 py-3.5 flex items-center justify-between border-b',
             group.day === currentDayName
-              ? 'bg-[#0D9488] text-white border-[#0D9488]/25'
+              ? 'bg-[#0F766E] text-white border-[#0D9488]/25'
               : 'bg-gray-50/80 text-gray-900 border-gray-100'
           ]"
         >
@@ -189,7 +189,7 @@
             <h3 class="text-sm font-black tracking-tight">{{ group.day }}</h3>
             <span
               v-if="group.day === currentDayName"
-              class="text-[10px] font-extrabold bg-amber-400 text-[#0D9488] px-2 py-0.5 rounded-full"
+              class="text-[10px] font-extrabold bg-amber-400 text-[#0F766E] px-2 py-0.5 rounded-full"
             >
               Aujourd'hui
             </span>
@@ -214,7 +214,7 @@
             <div>
               <!-- Horaire & Badge Matière / Actions CRUD -->
               <div class="flex items-start justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0D9488] bg-[#F0FDFA] px-2.5 py-1 rounded-lg border border-[#0D9488]/25/70">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F766E] bg-[#F0FDFA] px-2.5 py-1 rounded-lg border border-[#0D9488]/25">
                   <Clock class="w-3.5 h-3.5" />
                   {{ item.time }}
                 </span>
@@ -227,7 +227,7 @@
 
                   <button
                     @click="openEditModal(item)"
-                    class="p-1 text-gray-400 hover:text-[#0D9488] hover:bg-[#F0FDFA] rounded-md transition-colors cursor-pointer"
+                    class="p-1 text-gray-400 hover:text-[#115E59] hover:bg-[#F0FDFA] rounded-md transition-colors cursor-pointer"
                     title="Modifier ce cours"
                   >
                     <Pencil class="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@
               <!-- Matière & Groupe -->
               <div class="mb-3">
                 <h4 class="text-sm font-black text-gray-900 leading-snug">{{ item.subject }}</h4>
-                <div v-if="item.group_name" class="inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] bg-[#F0FDFA] px-2 py-0.5 rounded-md border border-[#0D9488]/25/70 mt-1">
+                <div v-if="item.group_name" class="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] bg-[#F0FDFA] px-2 py-0.5 rounded-md border border-[#0D9488]/25 mt-1">
                   <Users class="w-3 h-3" />
                   <span>{{ item.group_name }}</span>
                 </div>
@@ -261,7 +261,7 @@
 
               <button
                 @click="$emit('take-attendance', { group_name: item.group_name, subject_name: item.subject })"
-                class="px-2.5 py-1 bg-[#F0FDFA] hover:bg-[#0D9488] text-[#0D9488] hover:text-white rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 border border-[#0D9488]/25 hover:border-[#0D9488]/25 cursor-pointer"
+                class="px-2.5 py-1 bg-[#F0FDFA] hover:bg-[#115E59] text-[#0F766E] hover:text-white rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 border border-[#0D9488]/25 hover:border-[#0D9488]/25 cursor-pointer"
                 title="Pointer les présences pour cette séance"
               >
                 <UserCheck class="w-3.5 h-3.5" />
@@ -283,7 +283,7 @@
         class="bg-white rounded-2xl shadow-2xl w-full max-w-lg my-6 flex flex-col border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Modal Header -->
-        <div class="px-6 py-4.5 bg-[#0D9488] text-white flex items-center justify-between shrink-0 shadow-sm">
+        <div class="px-6 py-4.5 bg-[#0F766E] text-white flex items-center justify-between shrink-0 shadow-sm">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center font-bold text-lg border border-white/20 shadow-inner">
               <Calendar class="w-5 h-5 text-white" />
@@ -297,7 +297,7 @@
                   Emploi du Temps
                 </span>
               </div>
-              <p class="text-xs text-violet-100/90 mt-0.5">
+              <p class="text-xs text-teal-50/90 mt-0.5">
                 {{ isEditing ? 'Mettez à jour les horaires, la salle ou le groupe' : 'Ajoutez un créneau à votre planning personnel' }}
               </p>
             </div>
@@ -328,7 +328,7 @@
                 <input
                   v-model="form.force"
                   type="checkbox"
-                  class="rounded text-[#0D9488] focus:ring-[#0D9488]"
+                  class="rounded text-[#0F766E] focus:ring-[#0F766E]"
                 />
                 <span>Forcer la planification quand même (Ignorer l'avertissement de groupe)</span>
               </label>
@@ -343,7 +343,7 @@
             <select
               v-model="form.day"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer font-medium"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer font-medium"
             >
               <option v-for="d in daysOfWeek" :key="d" :value="d">{{ d }}</option>
             </select>
@@ -353,14 +353,14 @@
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
               <span>Créneau Horaire <span class="text-red-500">*</span></span>
-              <span class="text-[11px] font-normal text-[#0D9488]">ex: 08:00 - 10:00</span>
+              <span class="text-[11px] font-normal text-[#0F766E]">ex: 08:00 - 10:00</span>
             </label>
             <input
               v-model="form.time"
               type="text"
               required
               placeholder="08:00 - 10:00, 14:30 - 16:30..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all"
             />
             <!-- Suggestions rapides d'heures -->
             <div class="flex flex-wrap gap-1.5 pt-1">
@@ -370,7 +370,7 @@
                 :key="s"
                 type="button"
                 @click="form.time = s"
-                class="px-2 py-0.5 text-[10px] font-semibold bg-[#F0FDFA] hover:bg-[#F0FDFA] text-[#0D9488] rounded-md border border-[#0D9488]/25/60 cursor-pointer"
+                class="px-2 py-0.5 text-[10px] font-semibold bg-[#F0FDFA] hover:bg-[#CCFBF1] text-[#0F766E] rounded-md border border-[#0D9488]/25 cursor-pointer"
               >
                 {{ s }}
               </button>
@@ -386,7 +386,7 @@
             <select
               v-model="form.group_name"
               @change="onGroupSelect"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer font-medium"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer font-medium"
             >
               <option value="">-- Aucun groupe spécifique / Cours individuel --</option>
               <option v-for="g in teacherGroups" :key="g.group_name || g.name" :value="g.group_name || g.name">
@@ -404,7 +404,7 @@
               <select
                 v-model="form.subject"
                 required
-                class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer font-medium"
+                class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer font-medium"
               >
                 <option value="" disabled>Sélectionner la matière...</option>
                 <option v-for="subj in availableSubjects" :key="subj" :value="subj">
@@ -420,7 +420,7 @@
               <select
                 v-model="form.level"
                 required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all cursor-pointer"
               >
                 <option disabled value="">Choisir le niveau</option>
                 <optgroup label="Baccalauréat">
@@ -441,7 +441,7 @@
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-gray-700 flex items-center justify-between">
               <span>Salle de Cours <span class="text-red-500">*</span></span>
-              <span class="text-[11px] font-normal text-[#0D9488]">Vérification automatique de disponibilité</span>
+              <span class="text-[11px] font-normal text-[#0F766E]">Vérification automatique de disponibilité</span>
             </label>
             <div class="flex items-center gap-2">
               <input
@@ -449,7 +449,7 @@
                 type="text"
                 required
                 placeholder="ex: Salle 1, Salle 2, Labo..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0D9488]/25 focus:bg-white transition-all"
               />
             </div>
             <!-- Suggestions rapides de salles -->
@@ -481,7 +481,7 @@
             <button
               type="submit"
               :disabled="submitting"
-              class="px-5 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0D9488] text-white text-xs font-bold shadow-md shadow-[#0D9488]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shadow-md shadow-[#0D9488]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Loader2 v-if="submitting" class="w-4 h-4 animate-spin" />
               <CheckCircle2 v-else class="w-4 h-4" />

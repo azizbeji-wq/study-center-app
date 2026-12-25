@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue';
-import api from '../utils/api';
+import api, { cachedGet } from '../utils/api';
 import type {
   Payment,
   Dues,
@@ -36,9 +36,14 @@ export function usePayments() {
     return Math.round(value * 100) / 100;
   }
 
-  async function loadPayments() {
+  async function loadPayments(force = false) {
     try {
-      const res = await api.get('/api/payments');
+      const res = await cachedGet<Payment[]>('/api/payments', undefined, {
+        force,
+        onUpdate: (data) => {
+          payments.value = data || [];
+        },
+      });
       payments.value = res.data || [];
     } catch (e) {
       console.error('Erreur chargement paiements:', e);
@@ -46,9 +51,15 @@ export function usePayments() {
     }
   }
 
-  async function loadDues() {
+  async function loadDues(force = false) {
     try {
-      const res = await api.get('/api/payment-dues');
+      const res = await cachedGet<Dues>('/api/payment-dues', undefined, {
+        force,
+        onUpdate: (data) => {
+          dues.value = data;
+          loadError.value = '';
+        },
+      });
       dues.value = res.data;
       loadError.value = '';
     } catch (e) {
@@ -60,14 +71,24 @@ export function usePayments() {
     }
   }
 
-  async function loadData() {
+  async function loadData(force = false) {
     loading.value = true;
     try {
       const [, , sRes, cRes] = await Promise.all([
-        loadPayments(),
-        loadDues(),
-        api.get('/api/students').catch(() => ({ data: [] })),
-        api.get('/api/daycare').catch(() => ({ data: [] }))
+        loadPayments(force),
+        loadDues(force),
+        cachedGet<StudentLite[]>('/api/students', undefined, {
+          force,
+          onUpdate: (data) => {
+            students.value = data || [];
+          },
+        }).catch(() => ({ data: [] as StudentLite[] })),
+        cachedGet<ChildLite[]>('/api/daycare', undefined, {
+          force,
+          onUpdate: (data) => {
+            children.value = data || [];
+          },
+        }).catch(() => ({ data: [] as ChildLite[] })),
       ]);
       students.value = sRes.data || [];
       children.value = cRes.data || [];

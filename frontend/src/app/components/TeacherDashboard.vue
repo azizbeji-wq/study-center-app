@@ -32,23 +32,23 @@
       <div class="px-3 pt-3 pb-1 shrink-0 flex items-center gap-1.5">
         <button
           @click="isSearchOpen = true"
-          class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#F0FDFA]/70 hover:bg-[#F0FDFA]/70 border border-[#0D9488]/25/80 text-[#0D9488] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer group shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+          class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#0D9488]/25 text-[#0F766E] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer group shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           aria-label="Recherche rapide d'élèves (Touche /)"
         >
           <div class="flex items-center gap-2">
-            <Search class="w-4 h-4 text-[#0D9488]" />
+            <Search class="w-4 h-4 text-[#0F766E]" />
             <span>Rechercher...</span>
           </div>
-          <kbd class="px-1.5 py-0.5 text-[10px] bg-white border border-[#0D9488]/25 rounded text-[#0D9488] font-mono shadow-2xs">/</kbd>
+          <kbd class="px-1.5 py-0.5 text-[10px] bg-white border border-[#0D9488]/25 rounded text-[#0F766E] font-mono shadow-2xs">/</kbd>
         </button>
         <button
           @click="isGuideOpen = true"
-          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#0D9488]/10 hover:bg-[#0D9488]/20 border border-[#0D9488]/20 text-[#0D9488] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#0D9488]/10 hover:bg-[#0D9488]/20 border border-[#0D9488]/20 text-[#0F766E] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           aria-label="Guide d'utilisation (Touche ?)"
           title="Guide d'utilisation (Touche ?)"
         >
           <BookOpen class="w-4 h-4" />
-          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#0D9488] text-white">?</span>
+          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#0F766E] text-white">?</span>
         </button>
       </div>
 
@@ -60,7 +60,7 @@
           :class="[
             'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px] cursor-pointer',
             activeTab === tab.id
-              ? 'bg-[#F0FDFA] text-[#0D9488] font-bold'
+              ? 'bg-[#F0FDFA] text-[#0F766E] font-bold'
               : 'text-[#5A5470] hover:bg-[#F5F5F7] hover:text-[#1E1A2B]'
           ]"
         >
@@ -71,13 +71,13 @@
           ></span>
           <component
             :is="tab.icon"
-            :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#0D9488]' : 'text-[#5A5470]']"
+            :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#0F766E]' : 'text-[#5A5470]']"
             aria-hidden="true"
           />
           <span class="truncate">{{ tab.label }}</span>
           <span
             v-if="tab.badge"
-            class="ml-auto text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#F0FDFA] text-[#0D9488]"
+            class="ml-auto text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#F0FDFA] text-[#0F766E]"
           >
             {{ tab.badge }}
           </span>
@@ -94,15 +94,15 @@
           :title="primaryRole === 'director' ? 'Retourner à l\'espace Direction' : 'Retourner à l\'espace Personnel'"
         >
           <div class="flex items-center gap-2 min-w-0">
-            <component :is="primaryRole === 'director' ? Building2 : ClipboardList" class="w-4 h-4 text-[#0D9488] shrink-0" />
+            <component :is="primaryRole === 'director' ? Building2 : ClipboardList" class="w-4 h-4 text-[#0F766E] shrink-0" />
             <div class="text-left min-w-0">
               <p class="text-xs font-bold text-[#0F766E] leading-tight truncate">
                 {{ primaryRole === 'director' ? 'Retour Direction' : 'Retour Secrétariat' }}
               </p>
-              <p class="text-[10px] text-[#0D9488] font-medium truncate">Quitter mode enseignant</p>
+              <p class="text-[10px] text-[#0F766E] font-medium truncate">Quitter mode enseignant</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-[#0D9488] group-hover:-translate-x-0.5 transition-transform shrink-0">←</span>
+          <span class="text-xs font-bold text-[#0F766E] group-hover:-translate-x-0.5 transition-transform shrink-0">←</span>
         </button>
 
         <!-- Carte Enseignant -->
@@ -110,14 +110,14 @@
           @click="showAccountModal = true; isMobileMenuOpen = false"
           class="flex items-center gap-2.5 p-2 rounded-xl border border-transparent hover:bg-[#F0FDFA]/60 transition-all text-left group min-h-[44px]"
         >
-          <div class="w-9 h-9 rounded-xl bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
             {{ currentDisplayName ? currentDisplayName.charAt(0).toUpperCase() : 'P' }}
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-gray-900 truncate group-hover:text-[#0D9488]">{{ currentDisplayName }}</p>
+            <p class="text-sm font-bold text-gray-900 truncate group-hover:text-[#115E59]">{{ currentDisplayName }}</p>
             <p class="text-[10px] text-gray-500 truncate">{{ teacherProfile?.subject || 'Enseignant' }}</p>
           </div>
-          <UserCog class="w-4 h-4 text-gray-400 group-hover:text-[#0D9488] shrink-0" />
+          <UserCog class="w-4 h-4 text-gray-400 group-hover:text-[#115E59] shrink-0" />
         </button>
 
         <button
@@ -149,7 +149,7 @@
             </div>
             <div>
               <h1 class="text-sm font-bold text-gray-900 leading-tight">Centre d'Études</h1>
-              <p class="text-[10px] font-semibold text-[#0D9488]">Portail Enseignant</p>
+              <p class="text-[10px] font-semibold text-[#0F766E]">Portail Enseignant</p>
             </div>
           </div>
         </div>
@@ -164,12 +164,12 @@
             <span class="text-xs">Rechercher</span>
           </button>
 
-          <GuideButton color-scheme="violet" keyboard-hint="Touche ?" @open="isGuideOpen = true" />
+          <GuideButton color-scheme="emerald" keyboard-hint="Touche ?" @open="isGuideOpen = true" />
 
           <button
             v-if="primaryRole !== 'teacher'"
             @click="$emit('switch-back')"
-            class="px-2.5 py-1.5 rounded-lg bg-[#F0FDFA] border border-[#0D9488]/25 text-[#0D9488] text-xs font-bold flex items-center gap-1 hover:bg-[#F0FDFA] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
+            class="px-2.5 py-1.5 rounded-lg bg-[#F0FDFA] border border-[#0D9488]/25 text-[#0F766E] text-xs font-bold flex items-center gap-1 hover:bg-[#F0FDFA] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
             :title="primaryRole === 'director' ? 'Retourner à la Direction' : 'Retourner au Secrétariat'"
           >
             <span>←</span>
@@ -178,7 +178,7 @@
 
           <button
             @click="showAccountModal = true"
-            class="w-8 h-8 rounded-lg bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center font-bold text-xs"
+            class="w-8 h-8 rounded-lg bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center font-bold text-xs"
           >
             {{ currentDisplayName ? currentDisplayName.charAt(0).toUpperCase() : 'P' }}
           </button>
@@ -187,19 +187,19 @@
 
       <!-- Bannière Mode Double Rôle (Directeur ou Personnel en Mode Enseignant) -->
       <div v-if="primaryRole !== 'teacher'" class="px-4 md:px-6 pt-4 shrink-0">
-        <div class="bg-[#0D9488] text-white rounded-2xl p-3.5 px-4.5 shadow-sm border border-[#0D9488]/25/30 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-[#0F766E] text-white rounded-2xl p-3.5 px-4.5 shadow-sm border border-[#0D9488]/25 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white shadow-xs shrink-0">
               <component :is="primaryRole === 'director' ? Building2 : ClipboardList" class="w-5 h-5" />
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <p class="text-xs font-black uppercase tracking-wider text-indigo-200">Mode Enseignant Actif</p>
+                <p class="text-xs font-black uppercase tracking-wider text-teal-100">Mode Enseignant Actif</p>
                 <span class="text-[10px] font-bold bg-white/25 px-2 py-0.5 rounded-full text-white">
                   {{ primaryRole === 'director' ? 'Compte Directeur' : 'Compte Personnel' }}
                 </span>
               </div>
-              <p class="text-xs text-indigo-100 mt-0.5">
+              <p class="text-xs text-teal-100 mt-0.5">
                 Vous gérez ici vos propres classes, planning et fiches d'appel en tant qu'enseignant du centre.
               </p>
             </div>
@@ -207,7 +207,7 @@
 
           <button
             @click="$emit('switch-back')"
-            class="px-3.5 py-2 bg-white hover:bg-[#F0FDFA] text-[#0D9488] font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
+            class="px-3.5 py-2 bg-white hover:bg-[#F0FDFA] text-[#0F766E] font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
           >
             <span>← Revenir {{ primaryRole === 'director' ? 'à la Direction' : 'au Secrétariat' }}</span>
           </button>
@@ -218,13 +218,13 @@
       <div v-if="teacherProfile" class="px-4 md:px-6 pt-4 shrink-0 hidden sm:block">
         <div class="bg-white rounded-2xl p-4 border border-gray-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-[#0D9488] text-white flex items-center justify-center font-black text-sm shadow-sm">
+            <div class="w-11 h-11 rounded-2xl bg-[#0F766E] text-white flex items-center justify-center font-black text-sm shadow-sm">
               {{ currentDisplayName.charAt(0).toUpperCase() }}
             </div>
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="text-sm font-black text-gray-900">{{ currentDisplayName }}</h2>
-                <span class="text-[10px] bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/25/80 px-2 py-0.5 rounded-full font-bold">
+                <span class="text-[10px] bg-[#F0FDFA] text-[#0F766E] border border-[#0D9488]/25 px-2 py-0.5 rounded-full font-bold">
                   {{ teacherProfile.subject }}
                 </span>
               </div>
@@ -256,7 +256,7 @@
 
             <button
               @click="selectTab('attendance')"
-              class="px-3 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
+              class="px-3 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
             >
               <UserCheck class="w-3.5 h-3.5" />
               <span>Faire l'appel</span>
@@ -278,7 +278,7 @@
         <div v-if="activeTab === 'today'" class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] text-xs font-bold mb-1">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-xs font-bold mb-1">
                 <Sparkles class="w-3.5 h-3.5" />
                 <span>Accueil Enseignant</span>
               </div>
@@ -291,10 +291,10 @@
             <button
               @click="fetchScheduleData"
               :disabled="loadingSchedule"
-              class="min-h-[44px] px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              class="min-h-[44px] px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               aria-label="Actualiser mes séances d'aujourd'hui"
             >
-              <RotateCw :class="['w-3.5 h-3.5', loadingSchedule ? 'animate-spin text-[#0D9488]' : '']" />
+              <RotateCw :class="['w-3.5 h-3.5', loadingSchedule ? 'animate-spin text-[#0F766E]' : '']" />
               <span>Actualiser mes séances</span>
             </button>
           </div>
@@ -311,7 +311,7 @@
             <button
               type="button"
               @click="showCreateGroupModal = true"
-              class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold shrink-0 cursor-pointer"
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold shrink-0 cursor-pointer"
             >
               Créer un groupe
             </button>
@@ -370,12 +370,12 @@
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center font-bold text-xs">
+                    <span class="w-8 h-8 rounded-lg bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center font-bold text-xs">
                       <Clock class="w-4 h-4" />
                     </span>
                     <span class="text-sm font-black text-gray-900">{{ session.time }}</span>
                   </div>
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/25">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#0D9488]/25">
                     {{ formatRoomLabel(session.room) }}
                   </span>
                 </div>
@@ -391,7 +391,7 @@
                 <button
                   @click="handleTakeAttendanceFromSchedule({ group_name: session.group_name, subject_name: session.subject })"
                   data-tour="teacher-attendance-btn"
-                  class="min-h-[44px] w-full px-4 py-2.5 bg-[#0D9488] hover:bg-[#0D9488] active:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm shadow-[#0D9488]/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0D9488] cursor-pointer"
+                  class="min-h-[44px] w-full px-4 py-2.5 bg-[#0F766E] hover:bg-[#115E59] active:bg-[#134E4A] text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm shadow-[#0D9488]/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0F766E] cursor-pointer"
                   :aria-label="`Faire l'appel pour le cours de ${session.subject} avec le groupe ${session.group_name}`"
                 >
                   <UserCheck class="w-4 h-4" />
@@ -406,7 +406,7 @@
             v-else-if="!loadingSchedule"
             class="bg-white rounded-2xl p-8 border border-gray-200/90 text-center max-w-lg mx-auto space-y-4 shadow-xs"
           >
-            <div class="w-16 h-16 rounded-2xl bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center mx-auto">
               <Coffee class="w-8 h-8 stroke-[1.5]" />
             </div>
             <div class="space-y-1">
@@ -419,7 +419,7 @@
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 @click="selectTab('schedule')"
-                class="min-h-[44px] px-4 py-2.5 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#0D9488]/20 flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0D9488]"
+                class="min-h-[44px] px-4 py-2.5 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#0D9488]/20 flex items-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0F766E]"
               >
                 <Calendar class="w-4 h-4" />
                 <span>Consulter tout le planning</span>
@@ -447,7 +447,7 @@
         <div v-else-if="activeTab === 'groups'" class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] text-xs font-bold mb-1">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-xs font-bold mb-1">
                 <Users class="w-3.5 h-3.5" />
                 <span>Groupes Pédagogiques</span>
               </div>
@@ -458,7 +458,7 @@
             <div class="flex items-center gap-2 shrink-0">
               <button
                 @click="showCreateGroupModal = true"
-                class="px-3.5 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
+                class="px-3.5 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
               >
                 <Plus class="w-3.5 h-3.5" />
                 <span>Créer un groupe</span>
@@ -469,7 +469,7 @@
                 :disabled="loadingGroups"
                 class="px-3 py-2 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold hover:bg-gray-50 transition-colors flex items-center gap-1.5 shadow-2xs shrink-0 cursor-pointer"
               >
-                <RotateCw :class="['w-3.5 h-3.5', loadingGroups ? 'animate-spin text-[#0D9488]' : '']" />
+                <RotateCw :class="['w-3.5 h-3.5', loadingGroups ? 'animate-spin text-[#0F766E]' : '']" />
                 <span>Actualiser</span>
               </button>
             </div>
@@ -485,7 +485,7 @@
             v-else-if="groupsList.length === 0"
             class="bg-white rounded-2xl border border-gray-200 p-12 text-center max-w-lg mx-auto space-y-4"
           >
-            <div class="w-14 h-14 bg-[#F0FDFA] text-[#0D9488] rounded-2xl flex items-center justify-center mx-auto">
+            <div class="w-14 h-14 bg-[#F0FDFA] text-[#0F766E] rounded-2xl flex items-center justify-center mx-auto">
               <Users class="w-7 h-7" />
             </div>
             <h3 class="text-base font-bold text-gray-900">Aucun groupe assigné</h3>
@@ -495,7 +495,7 @@
             <div class="pt-2">
               <button
                 @click="showCreateGroupModal = true"
-                class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#0D9488]/20 cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all shadow-sm shadow-[#0D9488]/20 cursor-pointer"
               >
                 <Plus class="w-4 h-4" />
                 <span>Créer un groupe</span>
@@ -512,16 +512,16 @@
             >
               <div>
                 <div class="flex items-start justify-between gap-2 mb-3">
-                  <div class="w-10 h-10 rounded-xl bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center font-bold">
+                  <div class="w-10 h-10 rounded-xl bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center font-bold">
                     <Users class="w-5 h-5" />
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-extrabold text-[#0D9488] bg-[#F0FDFA] px-2.5 py-1 rounded-full border border-[#0D9488]/25/70">
+                    <span class="text-xs font-extrabold text-[#0F766E] bg-[#F0FDFA] px-2.5 py-1 rounded-full border border-[#0D9488]/25">
                       {{ grp.student_count }} élève(s)
                     </span>
                     <button
                       @click="openEditGroup(grp)"
-                      class="p-1.5 text-gray-400 hover:text-[#0D9488] hover:bg-[#F0FDFA] rounded-lg transition-colors cursor-pointer"
+                      class="p-1.5 text-gray-400 hover:text-[#115E59] hover:bg-[#F0FDFA] rounded-lg transition-colors cursor-pointer"
                       title="Modifier les informations du groupe"
                     >
                       <Pencil class="w-3.5 h-3.5" />
@@ -565,7 +565,7 @@
               <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                 <button
                   @click="openGroupStudents(grp)"
-                  class="px-2.5 py-1.5 bg-[#F0FDFA] hover:bg-[#F0FDFA] text-[#0D9488] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border border-[#0D9488]/25/60"
+                  class="px-2.5 py-1.5 bg-[#F0FDFA] hover:bg-[#CCFBF1] text-[#0F766E] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border border-[#0D9488]/25"
                   title="Ajouter ou gérer les élèves de ce groupe"
                 >
                   <UserPlus class="w-3.5 h-3.5" />
@@ -574,7 +574,7 @@
 
                 <button
                   @click="openAttendanceForGroup(grp.group_name, grp.subjects?.[0])"
-                  class="px-3 py-1.5 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
+                  class="px-3 py-1.5 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm shadow-[#0D9488]/20 cursor-pointer"
                 >
                   <UserCheck class="w-3.5 h-3.5" />
                   <span>Faire l'appel</span>

@@ -13,11 +13,28 @@ class TeacherController extends Controller
     public function index(Request $request)
     {
         $teachers = Teacher::withCount('enrollments')
-            ->with('enrollments')
+            ->with([
+                'enrollments:id,teacher_id,student_id,price_per_month',
+                'user:id,role',
+            ])
             ->get();
 
-        $formatted = $teachers->map(function ($t) use ($request) {
-            return $this->formatTeacher($request, $t);
+        $attendanceStudentIdsByTeacher = \App\Models\Attendance::whereIn('teacher_id', $teachers->pluck('id'))
+            ->select(['teacher_id', 'student_id'])
+            ->distinct()
+            ->get()
+            ->groupBy('teacher_id')
+            ->map(fn ($rows) => $rows->pluck('student_id')->all());
+
+        $payoutService = app(TeacherPayoutService::class);
+        $formatted = $teachers->map(function ($t) use ($request, $payoutService, $attendanceStudentIdsByTeacher) {
+            $row = $payoutService->formatTeacher(
+                $t,
+                $request,
+                $attendanceStudentIdsByTeacher->get($t->id, [])
+            );
+            $row['subjects'] = $this->splitSubjects($t->subject);
+            return $row;
         });
 
         return response()->json($formatted);
@@ -246,33 +263,6 @@ class TeacherController extends Controller
         $formatted['subjects'] = $this->splitSubjects($t->subject);
 
         return $formatted;
-    }
-
-    /**
-     * Retire les champs de remuneration pour tout utilisateur qui n'est pas directeur.
-     */
-    private function hideSalary(Request $request, array $row): array
-    {
-        if ($request->user() && $request->user()->role !== 'director') {
-            unset(
-                $row['remuneration_type'],
-                $row['rate_percentage'],
-                $row['salary_per_lesson'],
-                $row['fixed_student_rate'],
-                $row['center_fixed_per_student'],
-                $row['monthly_gross_revenue'],
-                $row['teacher_share'],
-                $row['center_share'],
-                $row['per_session_share'],
-                $row['payout_status'],
-                $row['payout_date'],
-                $row['payout_month'],
-                $row['payout_amount'],
-                $row['payout_by_user_name']
-            );
-        }
-
-        return $row;
     }
 
     /**

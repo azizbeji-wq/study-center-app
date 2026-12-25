@@ -8,10 +8,10 @@
       class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl my-6 flex flex-col max-h-[92vh] border border-gray-200 overflow-hidden"
     >
       <!-- Modal Header (Hidden on Print) -->
-      <div class="px-6 py-4 bg-[#0D9488] text-white flex items-center justify-between no-print shrink-0">
+      <div class="px-6 py-4 bg-[#0F766E] text-white flex items-center justify-between no-print shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center font-bold text-lg border border-white/20">
-            <FileText class="w-5 h-5 text-indigo-200" />
+            <FileText class="w-5 h-5 text-teal-100" />
           </div>
           <div>
             <div class="flex items-center gap-2">
@@ -20,7 +20,7 @@
                 Directeur Uniquement
               </span>
             </div>
-            <p class="text-xs text-indigo-200 mt-0.5">
+            <p class="text-xs text-teal-100 mt-0.5">
               Générez et exportez des états financiers pour un ou plusieurs professeurs ou élèves (PDF & Excel)
             </p>
           </div>
@@ -46,13 +46,13 @@
               :class="[
                 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all',
                 extractType === 'teachers'
-                  ? 'bg-white text-[#0D9488] shadow-xs'
+                  ? 'bg-white text-[#0F766E] shadow-xs'
                   : 'text-gray-600 hover:text-gray-900'
               ]"
             >
-              <GraduationCap class="w-4 h-4 text-[#0D9488]" />
+              <GraduationCap class="w-4 h-4 text-[#0F766E]" />
               <span>Extraits Enseignants</span>
-              <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="extractType === 'teachers' ? 'bg-[#F0FDFA] text-[#0D9488]' : 'bg-gray-300/70 text-gray-700'">
+              <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="extractType === 'teachers' ? 'bg-[#F0FDFA] text-[#0F766E]' : 'bg-gray-300/70 text-gray-700'">
                 {{ teachers.length }}
               </span>
             </button>
@@ -62,13 +62,13 @@
               :class="[
                 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all',
                 extractType === 'students'
-                  ? 'bg-white text-[#0D9488] shadow-xs'
+                  ? 'bg-white text-[#0F766E] shadow-xs'
                   : 'text-gray-600 hover:text-gray-900'
               ]"
             >
-              <Users class="w-4 h-4 text-[#0D9488]" />
+              <Users class="w-4 h-4 text-[#0F766E]" />
               <span>Extraits Élèves</span>
-              <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="extractType === 'students' ? 'bg-[#F0FDFA] text-[#0D9488]' : 'bg-gray-300/70 text-gray-700'">
+              <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="extractType === 'students' ? 'bg-[#F0FDFA] text-[#0F766E]' : 'bg-gray-300/70 text-gray-700'">
                 {{ students.length }}
               </span>
             </button>
@@ -80,7 +80,7 @@
               type="button"
               @click="triggerPrint"
               :disabled="loading || displayedItemsCount === 0"
-              class="flex items-center gap-1.5 px-3.5 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-lg text-xs font-bold transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+              class="flex items-center gap-1.5 px-3.5 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-lg text-xs font-bold transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
             >
               <Printer class="w-4 h-4" />
               <span>Imprimer / PDF (A4)</span>
@@ -107,7 +107,7 @@
                 type="radio"
                 value="all"
                 v-model="selectionMode"
-                class="text-[#0D9488] focus:ring-[#0D9488]"
+                class="text-[#0F766E] focus:ring-[#0F766E]"
               />
               <span>Tous ({{ extractType === 'teachers' ? teachers.length : students.length }})</span>
             </label>
@@ -116,7 +116,7 @@
                 type="radio"
                 value="custom"
                 v-model="selectionMode"
-                class="text-[#0D9488] focus:ring-[#0D9488]"
+                class="text-[#0F766E] focus:ring-[#0F766E]"
               />
               <span>Sélection spécifique</span>
             </label>
@@ -167,7 +167,7 @@
         <!-- Specific Multi-Selector Drawer (When selectionMode === 'custom') -->
         <div
           v-if="selectionMode === 'custom'"
-          class="bg-white p-3 rounded-xl border border-[#0D9488]/25/80 shadow-2xs space-y-2"
+          class="bg-white p-3 rounded-xl border border-[#0D9488]/25 shadow-2xs space-y-2"
         >
           <div class="flex items-center justify-between text-xs pb-1 border-b border-gray-100">
             <span class="font-bold text-gray-800">
@@ -177,7 +177,7 @@
               <button
                 type="button"
                 @click="selectAll"
-                class="text-[11px] text-[#0D9488] hover:text-[#0D9488] font-semibold"
+                class="text-[11px] text-[#0F766E] hover:text-[#115E59] font-semibold"
               >
                 Tout sélectionner
               </button>
@@ -197,7 +197,7 @@
             type="text"
             v-model="entitySearch"
             :placeholder="`Filtrer par nom ou matière...`"
-            class="w-full px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
+            class="w-full px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0F766E]"
           />
 
           <!-- Checkboxes Grid -->
@@ -211,7 +211,7 @@
                 type="checkbox"
                 :value="item.id"
                 v-model="selectedIds"
-                class="rounded text-[#0D9488] focus:ring-[#0D9488]"
+                class="rounded text-[#0F766E] focus:ring-[#0F766E]"
               />
               <span class="truncate font-medium text-gray-800">{{ item.name }}</span>
               <span v-if="item.sub" class="text-[10px] text-gray-400 truncate">({{ item.sub }})</span>
@@ -249,11 +249,11 @@
           class="bg-white rounded-xl shadow-xs border border-gray-200 p-6 sm:p-10 max-w-4xl mx-auto space-y-8 print:shadow-none print:border-none print:p-4 print:max-w-none max-h-[90vh] overflow-y-auto"
         >
           <!-- Document Official Header -->
-          <div class="border-b-2 border-indigo-900 pb-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="border-b-2 border-[#0F766E] pb-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
               <div class="flex items-center gap-3">
                 <img src="/logo.png" alt="Logo" class="w-10 h-10 object-contain" />
-                <h1 class="text-xl font-black text-[#0D9488] uppercase tracking-tight">
+                <h1 class="text-xl font-black text-[#0F766E] uppercase tracking-tight">
                   Centre d'Études & de Formation
                 </h1>
               </div>
@@ -266,13 +266,13 @@
             </div>
 
             <div class="text-right sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-100">
-              <span class="inline-block px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/25">
+              <span class="inline-block px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider bg-[#F0FDFA] text-[#0F766E] border border-[#0D9488]/25">
                 {{ extractType === 'teachers' ? 'Extrait Rémunérations Enseignants' : 'Extrait Compte Élèves' }}
               </span>
               <p class="text-[11px] text-gray-500 mt-1">
                 Date d'édition : <strong>{{ formattedNow }}</strong>
               </p>
-              <p v-if="dateFrom || dateTo" class="text-[11px] text-[#0D9488] font-semibold">
+              <p v-if="dateFrom || dateTo" class="text-[11px] text-[#0F766E] font-semibold">
                 Période : {{ dateFrom || 'Début' }} → {{ dateTo || 'Ce jour' }}
               </p>
               <p class="text-[10px] text-gray-400">
@@ -284,7 +284,7 @@
           <!-- ================= TEACHERS EXTRACT VIEW ================= -->
           <template v-if="extractType === 'teachers'">
             <!-- Grand Totals Banner -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-linear-to-r from-emerald-50 via-teal-50 to-indigo-50 p-4 rounded-xl border border-emerald-200 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-linear-to-r from-emerald-50 via-teal-50 to-teal-50 p-4 rounded-xl border border-emerald-200 text-center">
               <div>
                 <p class="text-[10px] font-bold uppercase text-gray-500">C.A. Total Encaissé</p>
                 <p class="text-xl font-black text-gray-900 mt-0.5">{{ formatMoney(teachersDataTotals.grand_total_collected) }} TND</p>
@@ -296,9 +296,9 @@
                 <p class="text-[10px] text-emerald-100">À reverser aux enseignants</p>
               </div>
               <div>
-                <p class="text-[10px] font-bold uppercase text-[#0D9488]">Marge Totale Centre</p>
-                <p class="text-xl font-black text-[#0D9488] mt-0.5">+{{ formatMoney(teachersDataTotals.grand_total_center_margin) }} TND</p>
-                <p class="text-[10px] text-[#0D9488]">Bénéfice net conservé</p>
+                <p class="text-[10px] font-bold uppercase text-[#0F766E]">Marge Totale Centre</p>
+                <p class="text-xl font-black text-[#0F766E] mt-0.5">+{{ formatMoney(teachersDataTotals.grand_total_center_margin) }} TND</p>
+                <p class="text-[10px] text-[#0F766E]">Bénéfice net conservé</p>
               </div>
             </div>
 
@@ -314,7 +314,7 @@
                   <div>
                     <div class="flex items-center gap-2">
                       <h3 class="text-sm font-bold text-gray-900">{{ item.teacher.name }}</h3>
-                      <span class="px-2 py-0.5 bg-[#F0FDFA] text-[#0D9488] text-[10px] font-semibold rounded">
+                      <span class="px-2 py-0.5 bg-[#F0FDFA] text-[#0F766E] text-[10px] font-semibold rounded">
                         {{ item.teacher.subject }}
                       </span>
                     </div>
@@ -340,7 +340,7 @@
 
                     <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-white border border-gray-300 text-gray-800">
                       Formule :
-                      <strong class="text-[#0D9488]">
+                      <strong class="text-[#0F766E]">
                         <template v-if="item.teacher.remuneration_type === 'percentage' || (item.teacher.rate_percentage && item.teacher.rate_percentage > 0)">
                           Formule C : {{ item.teacher.rate_percentage || 70 }}% du brut
                         </template>
@@ -365,7 +365,7 @@
                         <th class="py-2 px-2 text-center">Séances</th>
                         <th class="py-2 px-3 text-right">Montant Reçu</th>
                         <th class="py-2 px-3 text-right text-emerald-800 bg-emerald-50/50">Part Professeur</th>
-                        <th class="py-2 px-3 text-right text-[#0D9488] bg-[#F0FDFA]/50">Marge Centre</th>
+                        <th class="py-2 px-3 text-right text-[#0F766E] bg-[#F0FDFA]/50">Marge Centre</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
@@ -375,7 +375,7 @@
                         <td class="py-2 px-2 text-center text-gray-600">{{ pay.sessions_paid }}</td>
                         <td class="py-2 px-3 text-right font-bold text-gray-900">{{ formatMoney(pay.amount) }} TND</td>
                         <td class="py-2 px-3 text-right font-black text-emerald-700 bg-emerald-50/30">{{ formatMoney(pay.teacher_share) }} TND</td>
-                        <td class="py-2 px-3 text-right font-bold text-[#0D9488] bg-[#F0FDFA]/30">+{{ formatMoney(pay.center_margin) }} TND</td>
+                        <td class="py-2 px-3 text-right font-bold text-[#0F766E] bg-[#F0FDFA]/30">+{{ formatMoney(pay.center_margin) }} TND</td>
                       </tr>
                       <tr v-if="item.payments.length === 0">
                         <td colspan="6" class="py-4 text-center text-gray-400 italic">
@@ -393,7 +393,7 @@
                         <td class="py-2.5 px-3 text-right text-emerald-800 font-black text-sm bg-emerald-50/60">
                           {{ formatMoney(item.summary.total_teacher_share) }} TND
                         </td>
-                        <td class="py-2.5 px-3 text-right text-[#0D9488] font-black text-sm bg-[#F0FDFA]/60">
+                        <td class="py-2.5 px-3 text-right text-[#0F766E] font-black text-sm bg-[#F0FDFA]/60">
                           +{{ formatMoney(item.summary.total_center_margin) }} TND
                         </td>
                       </tr>
@@ -407,16 +407,16 @@
           <!-- ================= STUDENTS EXTRACT VIEW ================= -->
           <template v-else>
             <!-- Grand Totals Banner -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-linear-to-r from-blue-50 via-indigo-50 to-purple-50 p-4 rounded-xl border border-[#0D9488]/25 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-linear-to-r from-emerald-50 via-teal-50 to-cyan-50 p-4 rounded-xl border border-[#0D9488]/25 text-center">
               <div>
                 <p class="text-[10px] font-bold uppercase text-gray-500">Élèves Extraits</p>
                 <p class="text-xl font-black text-gray-900 mt-0.5">{{ studentsDataTotals.students_count }}</p>
                 <p class="text-[10px] text-gray-500">Fiches de comptes</p>
               </div>
-              <div class="bg-[#0D9488] text-white p-2.5 rounded-lg shadow-2xs">
-                <p class="text-[10px] font-bold uppercase text-indigo-100">Total Encaissé</p>
+              <div class="bg-[#0F766E] text-white p-2.5 rounded-lg shadow-2xs">
+                <p class="text-[10px] font-bold uppercase text-teal-100">Total Encaissé</p>
                 <p class="text-xl font-black mt-0.5">{{ formatMoney(studentsDataTotals.grand_total_paid) }} TND</p>
-                <p class="text-[10px] text-indigo-100">Paiements validés</p>
+                <p class="text-[10px] text-teal-100">Paiements validés</p>
               </div>
               <div>
                 <p class="text-[10px] font-bold uppercase text-red-600">Total Soldes Impayés</p>
