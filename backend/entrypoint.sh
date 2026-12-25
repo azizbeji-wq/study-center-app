@@ -29,6 +29,12 @@ else
     echo "Skipping seeders (RUN_SEEDERS=$RUN_SEEDERS)."
 fi
 
+# Cache Laravel configuration, routes and views for production performance
+echo "Caching Laravel config, routes and views..."
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
 # Start server on Render port (defaults to 10000 or 8000)
 PORT=${PORT:-8000}
 echo "Starting Laravel server on port $PORT..."

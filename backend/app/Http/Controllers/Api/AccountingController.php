@@ -11,8 +11,8 @@ use App\Models\Payment;
 use App\Models\PaymentAuditLog;
 use App\Models\Pricing;
 use App\Models\Student;
-use App\Models\Subject;
 use App\Models\Teacher;
+use App\Services\CenterCache;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +33,32 @@ class AccountingController extends Controller
         $selectedSchoolYear = $request->input('school_year', '2025-2026');
         $selectedMonth = $request->input('month', now()->format('Y-m'));
         $journalDate = $request->input('journal_date', now()->toDateString());
+
+        $centerId = CenterCache::resolveCenterId($request);
+        $cacheSegment = 'accounting_summary:' . md5(json_encode([
+            'period' => $period,
+            'school_year' => $selectedSchoolYear,
+            'month' => $selectedMonth,
+            'journal_date' => $journalDate,
+        ]));
+
+        $payload = CenterCache::remember(
+            $centerId,
+            $cacheSegment,
+            function () use ($period, $selectedSchoolYear, $selectedMonth, $journalDate) {
+                return $this->buildSummaryPayload($period, $selectedSchoolYear, $selectedMonth, $journalDate);
+            }
+        );
+
+        return response()->json($payload);
+    }
+
+    private function buildSummaryPayload(
+        string $period,
+        string $selectedSchoolYear,
+        string $selectedMonth,
+        string $journalDate
+    ): array {
 
         // 1. Définition de la plage de dates
         $now = now();
@@ -56,15 +82,17 @@ class AccountingController extends Controller
         $payments = Payment::where('status', 'paid')
             ->whereDate('date', '>=', $startDate->toDateString())
             ->whereDate('date', '<=', $endDate->toDateString())
+            ->select(['id', 'student_id', 'teacher_id', 'daycare_child_id', 'amount', 'date', 'sessions_paid', 'payment_method', 'student_name'])
             ->get();
 
         $expenses = Expense::whereDate('date', '>=', $startDate->toDateString())
             ->whereDate('date', '<=', $endDate->toDateString())
+            ->select(['id', 'title', 'category', 'amount', 'date', 'payment_method'])
             ->get();
 
         $teachers = Teacher::all()->keyBy('id');
-        $students = Student::with('enrollments')->get()->keyBy('id');
-        $daycareChildren = DaycareChild::all()->keyBy('id');
+        $students = Student::with('enrollments:id,student_id,teacher_id,subject_name,sessions_per_month,price_per_month,price_per_session')->get()->keyBy('id');
+        $daycareChildren = DaycareChild::select(['id', 'name', 'parent_name', 'phone', 'monthly_fee', 'start_date', 'created_at'])->get()->keyBy('id');
 
         // 3. Tendance mensuelle (12 mois ou mois de l'année scolaire)
         $monthsTrend = [];
@@ -304,7 +332,7 @@ class AccountingController extends Controller
         // 11. Clôture mensuelle du mois en cours / sélectionné
         $closing = MonthlyClosing::where('month', $selectedMonth)->first();
 
-        return response()->json([
+        return [
             'period'           => $period,
             'selectedMonth'    => $selectedMonth,
             'schoolYear'       => $selectedSchoolYear,
@@ -344,7 +372,7 @@ class AccountingController extends Controller
                 'notes'      => null,
                 'netProfit'  => null,
             ],
-        ]);
+        ];
     }
 
     /**
@@ -797,8 +825,14 @@ class AccountingController extends Controller
     private function calculateRealDues(): array
     {
         $teacherNames = Teacher::pluck('name', 'id');
-        $students = Student::where('status', 'active')->with('enrollments')->get();
-        $attendedBy = Attendance::whereIn('status', ['present', 'late'])->get()->groupBy('student_id');
+        $students = Student::where('status', 'active')
+            ->select(['id', 'name', 'group_name', 'phone', 'parent_phone', 'status', 'is_remise', 'remise', 'discount_type'])
+            ->with('enrollments:id,student_id,teacher_id,subject_name,price_per_month,price_per_session')
+            ->get();
+        $attendedBy = Attendance::whereIn('status', ['present', 'late'])
+            ->select(['id', 'student_id', 'teacher_id', 'subject_name', 'status'])
+            ->get()
+            ->groupBy('student_id');
 
         $paidRows = Payment::whereNotNull('student_id')
             ->whereNotNull('teacher_id')

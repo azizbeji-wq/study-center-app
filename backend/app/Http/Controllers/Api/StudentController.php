@@ -15,7 +15,26 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::with(['enrollments.teacher', 'attendances', 'groups'])->get();
+        $students = Student::select([
+                'id',
+                'name',
+                'level',
+                'group_name',
+                'phone',
+                'parent_phone',
+                'status',
+                'is_remise',
+                'remise',
+                'discount_type',
+                'base_fee',
+            ])
+            ->with([
+                'enrollments:id,student_id,subject_name,teacher_id,group_name,sessions_per_month,price_per_month,price_per_session',
+                'enrollments.teacher:id,name,salary_per_lesson',
+                'attendances:id,student_id,subject_name,status',
+                'groups:groups.id,groups.name,groups.level,groups.subject,groups.teacher_id',
+            ])
+            ->get();
 
         $formatted = $students->map(function ($s) {
             return $this->formatStudent($s);

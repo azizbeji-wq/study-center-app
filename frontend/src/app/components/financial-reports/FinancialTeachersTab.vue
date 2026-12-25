@@ -25,9 +25,9 @@ const emit = defineEmits<{
       </div>
 
       <div class="bg-[#F0FDFA] border border-[#0D9488]/25 rounded-2xl p-4 shadow-xs">
-        <span class="text-xs font-semibold text-[#0D9488] uppercase tracking-wider">Total Parts Professeurs</span>
-        <p class="text-2xl font-black text-[#0D9488] mt-1">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
-        <p class="text-[11px] text-[#0D9488] mt-0.5">Calculé selon la formule exacte de chaque enseignant</p>
+        <span class="text-xs font-semibold text-[#0F766E] uppercase tracking-wider">Total Parts Professeurs</span>
+        <p class="text-2xl font-black text-[#0F766E] mt-1">{{ (kpis?.totalTeacherPayouts || 0).toLocaleString('fr-FR') }} TND</p>
+        <p class="text-[11px] text-[#0F766E] mt-0.5">Calculé selon la formule exacte de chaque enseignant</p>
       </div>
 
       <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-xs">
@@ -58,7 +58,7 @@ const emit = defineEmits<{
               <th class="py-3 px-3 text-center">Formule Rémunération</th>
               <th class="py-3 px-3 text-center">Séances Payées</th>
               <th class="py-3 px-3 text-right">C.A. Encaissé</th>
-              <th class="py-3 px-4 text-right bg-[#F0FDFA] text-[#0D9488] font-bold">Part Due</th>
+              <th class="py-3 px-4 text-right bg-[#F0FDFA] text-[#0F766E] font-bold">Part Due</th>
               <th class="py-3 px-4 text-right text-emerald-700 font-bold">Déjà Versé</th>
               <th class="py-3 px-4 text-right text-red-600 font-bold">Reste à Payer</th>
               <th class="py-3 px-3 text-center">Statut Versement</th>
@@ -79,9 +79,9 @@ const emit = defineEmits<{
                   :class="[
                     'px-2 py-0.5 rounded-full text-[10px] font-bold border',
                     t.remunerationType === 'percentage'
-                      ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]/25'
+                      ? 'bg-[#F0FDFA] text-[#0F766E] border-[#0D9488]/25'
                       : t.remunerationType === 'fixed_center'
-                        ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]/25'
+                        ? 'bg-[#F0FDFA] text-[#0F766E] border-[#0D9488]/25'
                         : 'bg-blue-50 text-blue-700 border-blue-200'
                   ]"
                 >
@@ -98,7 +98,7 @@ const emit = defineEmits<{
               <td class="py-3 px-3 text-right font-medium text-gray-700">
                 {{ Number(t.revenueCollected || 0).toLocaleString('fr-FR') }} TND
               </td>
-              <td class="py-3 px-4 text-right font-black text-[#0D9488] bg-[#F0FDFA]/50 text-sm">
+              <td class="py-3 px-4 text-right font-black text-[#0F766E] bg-[#F0FDFA]/50 text-sm">
                 {{ Number(t.teacherShare || 0).toLocaleString('fr-FR') }} TND
               </td>
               <td class="py-3 px-4 text-right font-bold text-emerald-700">

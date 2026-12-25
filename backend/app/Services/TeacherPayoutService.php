@@ -219,15 +219,22 @@ class TeacherPayoutService
 
     /**
      * Formate et calcule la synthèse mensuelle complète d'un enseignant (compatible formatTeacher).
+     *
+     * @param  array<int, int>|null  $preloadedAttendanceStudentIds
      */
-    public function formatTeacher(Teacher $t, ?Request $request = null): array
+    public function formatTeacher(Teacher $t, ?Request $request = null, ?array $preloadedAttendanceStudentIds = null): array
     {
-        $enrollmentStudentIds = $t->enrollments()->pluck('student_id')->toArray();
-        $attendanceStudentIds = Attendance::where('teacher_id', $t->id)->pluck('student_id')->toArray();
+        $enrollments = $t->relationLoaded('enrollments')
+            ? $t->enrollments
+            : $t->enrollments()->get(['id', 'teacher_id', 'student_id', 'price_per_month']);
+
+        $enrollmentStudentIds = $enrollments->pluck('student_id')->toArray();
+        $attendanceStudentIds = $preloadedAttendanceStudentIds
+            ?? Attendance::where('teacher_id', $t->id)->distinct()->pluck('student_id')->toArray();
         $allDistinctStudentIds = array_unique(array_filter(array_merge($enrollmentStudentIds, $attendanceStudentIds)));
         $studentCount = count($allDistinctStudentIds);
 
-        $monthlyGross = (float) $t->enrollments->sum('price_per_month');
+        $monthlyGross = (float) $enrollments->sum('price_per_month');
         if ($monthlyGross == 0 && $studentCount > 0) {
             $monthlyGross = $studentCount * ((float) ($t->salary_per_lesson ?? 35.0) * Pricing::SESSIONS_PER_MONTH);
         }

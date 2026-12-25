@@ -35,9 +35,9 @@ defineProps<{
         <p class="text-[10px] text-amber-600 mt-0.5">Services de garde</p>
       </div>
       <div class="p-3 bg-[#F0FDFA]/70 rounded-xl border border-[#0D9488]/25">
-        <span class="text-[#0D9488] uppercase text-[10px] tracking-wider font-semibold">Règlements Espèces</span>
-        <p class="text-lg font-black text-[#0D9488] mt-0.5">{{ totalCash.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
-        <p class="text-[10px] text-[#0D9488] mt-0.5">Caisse directe</p>
+        <span class="text-[#0F766E] uppercase text-[10px] tracking-wider font-semibold">Règlements Espèces</span>
+        <p class="text-lg font-black text-[#0F766E] mt-0.5">{{ totalCash.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} TND</p>
+        <p class="text-[10px] text-[#0F766E] mt-0.5">Caisse directe</p>
       </div>
     </div>
 

@@ -1,7 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\HealthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return response()->json(['status' => 'ok', 'app' => 'Study Center API']);
-});
+Route::get('/', HealthController::class);

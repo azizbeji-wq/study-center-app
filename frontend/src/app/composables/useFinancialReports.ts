@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue';
-import api from '../utils/api';
+import api, { cachedGet } from '../utils/api';
 import type {
   AccountingSubTab,
   AccountingPeriod,
@@ -50,16 +50,21 @@ export function useFinancialReports() {
 
   const kpis = computed(() => summaryData.value?.kpis || {});
 
-  async function fetchPayments() {
+  async function fetchPayments(force = false) {
     try {
-      const res = await api.get('/api/payments');
+      const res = await cachedGet('/api/payments', undefined, {
+        force,
+        onUpdate: (data) => {
+          paymentsList.value = Array.isArray(data) ? data : (data?.data || []);
+        },
+      });
       paymentsList.value = Array.isArray(res.data) ? res.data : (res.data?.data || []);
     } catch (e) {
       console.error('Erreur chargement paiements pour exports:', e);
     }
   }
 
-  async function fetchSummary() {
+  async function fetchSummary(force = false) {
     if (!isDirector.value) return;
     isLoading.value = true;
     try {
@@ -70,7 +75,12 @@ export function useFinancialReports() {
         journal_date: journalDate.value,
       };
 
-      const res = await api.get('/api/accounting/summary', { params });
+      const res = await cachedGet('/api/accounting/summary', { params }, {
+        force,
+        onUpdate: (data) => {
+          summaryData.value = data;
+        },
+      });
       summaryData.value = res.data;
     } catch (e) {
       console.error('Erreur chargement synthèse comptable:', e);
@@ -79,18 +89,28 @@ export function useFinancialReports() {
     }
   }
 
-  async function fetchExpenses() {
+  async function fetchExpenses(force = false) {
     try {
-      const res = await api.get('/api/accounting/expenses');
+      const res = await cachedGet('/api/accounting/expenses', undefined, {
+        force,
+        onUpdate: (data) => {
+          expensesList.value = data?.data || [];
+        },
+      });
       expensesList.value = res.data?.data || [];
     } catch (e) {
       console.error('Erreur chargement dépenses:', e);
     }
   }
 
-  async function fetchAuditLogs() {
+  async function fetchAuditLogs(force = false) {
     try {
-      const res = await api.get('/api/accounting/audit-logs');
+      const res = await cachedGet('/api/accounting/audit-logs', undefined, {
+        force,
+        onUpdate: (data) => {
+          auditLogs.value = data || [];
+        },
+      });
       auditLogs.value = res.data || [];
     } catch (e) {
       console.error('Erreur chargement audit logs:', e);

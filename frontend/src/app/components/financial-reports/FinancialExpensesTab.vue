@@ -121,12 +121,12 @@ const totalFilteredExpenses = computed(() => {
             v-model="expenseSearch"
             type="text"
             placeholder="Rechercher une facture ou dépense..."
-            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           />
 
           <select
             v-model="expenseCategoryFilter"
-            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           >
             <option value="">Toutes catégories</option>
             <option value="loyer">Loyer</option>
@@ -141,7 +141,7 @@ const totalFilteredExpenses = computed(() => {
 
           <select
             v-model="expensePaymentMethodFilter"
-            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           >
             <option value="">Tous règlements</option>
             <option value="especes">Espèces</option>
@@ -153,7 +153,7 @@ const totalFilteredExpenses = computed(() => {
 
         <button
           @click="emit('openModal')"
-          class="inline-flex items-center gap-1.5 px-3 py-2 bg-[#0D9488] hover:bg-[#0D9488] text-white rounded-xl text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white rounded-xl text-xs font-semibold transition-colors shadow-xs cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>+ Nouvelle Dépense</span>
@@ -199,7 +199,7 @@ const totalFilteredExpenses = computed(() => {
               <td class="py-3 px-3 whitespace-nowrap">
                 <span
                   class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold"
-                  :class="exp.creator?.role === 'secretary' ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]/25' : 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]/25'"
+                  :class="exp.creator?.role === 'secretary' ? 'bg-[#F0FDFA] text-[#0F766E] border-[#0D9488]/25' : 'bg-[#F0FDFA] text-[#0F766E] border-[#0D9488]/25'"
                 >
                   <span>{{ exp.creator?.name || 'Directeur Fondateur' }}</span>
                   <span class="text-[9px] font-medium opacity-75">({{ exp.creator?.role === 'secretary' ? 'Personnel' : 'Directeur' }})</span>
@@ -218,7 +218,7 @@ const totalFilteredExpenses = computed(() => {
                 <div class="flex items-center justify-center gap-1">
                   <button
                     @click="emit('openModal', exp)"
-                    class="p-1.5 text-gray-500 hover:text-[#0D9488] hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+                    class="p-1.5 text-gray-500 hover:text-[#115E59] hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
                     title="Modifier"
                   >
                     <Pencil class="w-3.5 h-3.5" />

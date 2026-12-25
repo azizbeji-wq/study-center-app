@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\GuideController;
+use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\SessionNoteController;
 use App\Http\Controllers\Api\ScheduleRequestController;
 use App\Http\Controllers\Api\ParentContactController;
@@ -34,9 +35,7 @@ use Illuminate\Support\Facades\Route;
 | Route publique : vérification de santé (Health Check)
 |--------------------------------------------------------------------------
 */
-Route::get('/health', function () {
-    return response()->json(['status' => 'ok', 'app' => 'Study Center API']);
-});
+Route::get('/health', HealthController::class);
 
 // État public de maintenance (aucune autre information exposée)
 Route::get('/system/status', [DevMaintenanceController::class, 'publicStatus'])->middleware('throttle:60,1');
@@ -103,22 +102,26 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/stats', [DashboardController::class, 'index']);
 
     Route::apiResource('teachers', TeacherController::class)->except(['destroy']);
-    Route::apiResource('students', StudentController::class)->except(['destroy']);
-    Route::apiResource('daycare', DaycareController::class)->except(['destroy']);
+
+    // Gestion élèves, garderie et paiements (Directeur & Secrétaire uniquement)
+    Route::middleware('role:director,secretary')->group(function () {
+        Route::apiResource('students', StudentController::class)->except(['destroy']);
+        Route::apiResource('daycare', DaycareController::class)->except(['destroy']);
+
+        // Soldes a regler (calcules : seances par enseignant, mois de garderie)
+        Route::get('/payment-dues', [PaymentController::class, 'dues']);
+
+        // Extraits de gestion de paiements (Directeur uniquement)
+        Route::get('/payments/extract-teachers', [PaymentController::class, 'extractTeachers']);
+        Route::get('/payments/extract-students', [PaymentController::class, 'extractStudents']);
+
+        Route::apiResource('payments', PaymentController::class)->except(['destroy']);
+    });
 
     // Groupes pédagogiques & Rattachement dynamique d'élèves
     Route::post('/groups/{group}/students', [GroupController::class, 'attachStudent']);
     Route::delete('/groups/{group}/students/{student}', [GroupController::class, 'detachStudent']);
     Route::apiResource('groups', GroupController::class);
-
-    // Soldes a regler (calcules : seances par enseignant, mois de garderie)
-    Route::get('/payment-dues', [PaymentController::class, 'dues']);
-
-    // Extraits de gestion de paiements (Directeur uniquement)
-    Route::get('/payments/extract-teachers', [PaymentController::class, 'extractTeachers']);
-    Route::get('/payments/extract-students', [PaymentController::class, 'extractStudents']);
-
-    Route::apiResource('payments', PaymentController::class)->except(['destroy']);
 
     Route::apiResource('schedules', ScheduleController::class);
 
@@ -160,9 +163,11 @@ Route::middleware('auth:sanctum')->group(function () {
     // 1. Suppression définitive d'enregistrements (Permission 'can_delete')
     Route::middleware('permission:can_delete')->group(function () {
         Route::delete('/teachers/{teacher}', [TeacherController::class, 'destroy']);
-        Route::delete('/students/{student}', [StudentController::class, 'destroy']);
-        Route::delete('/daycare/{daycare}', [DaycareController::class, 'destroy']);
-        Route::delete('/payments/{payment}', [PaymentController::class, 'destroy']);
+        Route::middleware('role:director,secretary')->group(function () {
+            Route::delete('/students/{student}', [StudentController::class, 'destroy']);
+            Route::delete('/daycare/{daycare}', [DaycareController::class, 'destroy']);
+            Route::delete('/payments/{payment}', [PaymentController::class, 'destroy']);
+        });
         Route::delete('/attendances/{attendance}', [\App\Http\Controllers\Api\AttendanceController::class, 'destroy']);
         Route::delete('/subjects/{subject}', [SubjectController::class, 'destroy']);
     });

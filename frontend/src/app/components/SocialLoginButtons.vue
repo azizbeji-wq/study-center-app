@@ -12,7 +12,7 @@
           type="button"
           :disabled="disabled || loadingProvider !== null"
           @click="$emit('google')"
-          class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+          class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
         >
           <span class="absolute left-4 flex items-center justify-center" aria-hidden="true">
             <svg v-if="loadingProvider !== 'google'" class="w-4 h-4" viewBox="0 0 24 24">
@@ -32,7 +32,7 @@
         type="button"
         :disabled="disabled || loadingProvider !== null"
         @click="$emit('facebook')"
-        class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+        class="relative w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-gray-50 disabled:opacity-60 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
       >
         <span class="absolute left-4 flex items-center justify-center" aria-hidden="true">
           <svg v-if="loadingProvider !== 'facebook'" class="w-4 h-4" viewBox="0 0 24 24" fill="#1877F2">

@@ -9,7 +9,7 @@
     <!-- Écran plein « Maintenance en cours » sur réponse 503 pour un non-developer -->
     <div
       v-if="maintenanceBlocked && user && user.role !== 'developer'"
-      class="flex-1 flex items-center justify-center p-6 bg-[#F5F4F8]"
+      class="flex-1 flex items-center justify-center p-6 bg-[#F8FAFA]"
     >
       <div class="max-w-md w-full bg-white rounded-3xl border border-amber-200 shadow-xl p-8 text-center space-y-4">
         <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center">
@@ -23,7 +23,7 @@
           <button
             type="button"
             @click="retryAfterMaintenance"
-            class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#403264] text-white text-xs font-bold cursor-pointer"
+            class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer"
           >
             Réessayer
           </button>
@@ -78,9 +78,6 @@ import { ref, defineAsyncComponent, onMounted, onUnmounted } from 'vue';
 import { AlertTriangle } from 'lucide-vue-next';
 import LoginPage from './components/LoginPage.vue';
 import MaintenanceBanner from './components/MaintenanceBanner.vue';
-import DirectorDashboard from './components/DirectorDashboard.vue';
-import SecretaryDashboard from './components/SecretaryDashboard.vue';
-import TeacherDashboard from './components/TeacherDashboard.vue';
 import api from './utils/api';
 import {
   checkSessionValidity,
@@ -91,6 +88,9 @@ import {
 } from './utils/session';
 
 const DeveloperDashboard = defineAsyncComponent(() => import('./components/DeveloperDashboard.vue'));
+const DirectorDashboard = defineAsyncComponent(() => import('./components/DirectorDashboard.vue'));
+const SecretaryDashboard = defineAsyncComponent(() => import('./components/SecretaryDashboard.vue'));
+const TeacherDashboard = defineAsyncComponent(() => import('./components/TeacherDashboard.vue'));
 
 type UserRole = 'director' | 'secretary' | 'teacher' | 'developer';
 
@@ -110,19 +110,30 @@ const maintenanceBlocked = ref(false);
 let stopMonitor: (() => void) | null = null;
 let statusPollId: number | null = null;
 
-const resolveAllowedPortal = (role: UserRole, candidate?: string | null): UserRole => {
+const resolveAllowedPortal = (
+  role: UserRole,
+  candidate?: string | null,
+  permissions?: string[]
+): UserRole => {
   if (role === 'developer') {
     return 'developer';
   }
-  if (candidate && ['director', 'secretary', 'teacher'].includes(candidate)) {
-    return candidate as UserRole;
+  if (role === 'director') {
+    return candidate === 'teacher' ? 'teacher' : 'director';
   }
-  return role;
+  if (role === 'secretary') {
+    const canSwitchToTeacher = Array.isArray(permissions) && permissions.includes('teacher_portal');
+    if (candidate === 'teacher' && canSwitchToTeacher) {
+      return 'teacher';
+    }
+    return 'secretary';
+  }
+  return 'teacher';
 };
 
 const switchPortal = (portal: UserRole) => {
   if (!user.value) return;
-  const safePortal = resolveAllowedPortal(user.value.role, portal);
+  const safePortal = resolveAllowedPortal(user.value.role, portal, user.value.permissions);
   activePortal.value = safePortal;
   sessionStorage.setItem('active_portal', safePortal);
 };
@@ -203,7 +214,7 @@ onMounted(() => {
   if (savedUser) {
     user.value = savedUser;
     const savedPortal = sessionStorage.getItem('active_portal');
-    activePortal.value = resolveAllowedPortal(savedUser.role, savedPortal);
+    activePortal.value = resolveAllowedPortal(savedUser.role, savedPortal, savedUser.permissions);
     sessionStorage.setItem('active_portal', activePortal.value);
     stopMonitor = startSessionMonitor(onSessionExpired);
     startStatusPolling();
@@ -223,7 +234,7 @@ onUnmounted(() => {
 
 const handleLogin = (role: UserRole, name: string, permissions?: string[]) => {
   user.value = { role, name, permissions };
-  activePortal.value = resolveAllowedPortal(role, role);
+  activePortal.value = resolveAllowedPortal(role, role, permissions);
   sessionStorage.setItem('active_portal', activePortal.value);
   sessionNotice.value = '';
   maintenanceBlocked.value = false;

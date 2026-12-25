@@ -36,6 +36,20 @@ export default defineConfig({
     },
   },
   assetsInclude: ['**/*.svg', '**/*.csv'],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('lucide-vue-next')) return 'vendor-icons';
+          if (id.includes('axios')) return 'vendor-http';
+          if (id.includes('/vue/') || id.includes('\\vue\\') || id.includes('vue-router') || id.includes('pinia') || id.includes('@vue/')) {
+            return 'vendor-vue';
+          }
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'node',

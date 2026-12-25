@@ -10,7 +10,7 @@
         <button
           v-if="isDirector"
           @click="openExtractModal('teachers')"
-          class="flex items-center gap-2 px-3.5 py-2 bg-emerald-50 text-emerald-800 font-bold rounded-lg hover:bg-emerald-100 transition-colors border border-emerald-200 text-sm shadow-xs"
+          class="min-h-[44px] flex items-center gap-2 px-3.5 py-2 bg-emerald-50 text-emerald-800 font-bold rounded-lg hover:bg-emerald-100 transition-colors border border-emerald-200 text-sm shadow-xs cursor-pointer"
           title="Exporter un extrait officiel des paiements pour les enseignants ou les élèves (PDF / Excel)"
         >
           <FileText class="w-4 h-4 text-emerald-600" />
@@ -19,7 +19,7 @@
 
         <button
           @click="openAddModal()"
-          class="flex items-center gap-2 px-4 py-2 bg-[#0D9488] text-white font-medium rounded-lg hover:bg-[#0D9488] transition-colors shadow-sm"
+          class="min-h-[44px] flex items-center gap-2 px-4 py-2 bg-[#0F766E] text-white font-medium rounded-lg hover:bg-[#115E59] transition-colors shadow-sm cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           Enregistrer un paiement
@@ -47,7 +47,7 @@
         type="text"
         placeholder="Rechercher un élève, un enseignant ou un enfant de garde..."
         v-model="searchTerm"
-        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0D9488] text-base shadow-sm"
+        class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] text-base shadow-sm"
       />
     </div>
 
@@ -63,9 +63,9 @@
           type="button"
           @click="activeMainTab = 'dues'"
           :class="[
-            'px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
+            'min-h-[44px] px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
             activeMainTab === 'dues'
-              ? 'bg-[#0D9488] text-white shadow-sm'
+              ? 'bg-[#0F766E] text-white shadow-sm'
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           ]"
         >
@@ -85,9 +85,9 @@
           type="button"
           @click="activeMainTab = 'history'"
           :class="[
-            'px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
+            'min-h-[44px] px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition-all cursor-pointer',
             activeMainTab === 'history'
-              ? 'bg-[#0D9488] text-white shadow-sm'
+              ? 'bg-[#0F766E] text-white shadow-sm'
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           ]"
         >
@@ -154,6 +154,7 @@
 
     <!-- Official Payment Extract Modal (Director only) -->
     <PaymentExtractModal
+      v-if="showExtractModal"
       :isOpen="showExtractModal"
       :initialType="extractInitialType"
       :initialTeacherId="extractInitialTeacherId"
@@ -164,15 +165,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, defineAsyncComponent, onMounted, watch } from 'vue';
 import { Clock, CheckCircle, Search, Plus, FileText } from 'lucide-vue-next';
 import PaymentStats from './payments/PaymentStats.vue';
 import PaymentDuesTable from './payments/PaymentDuesTable.vue';
 import PaymentHistoryTable from './payments/PaymentHistoryTable.vue';
 import PaymentFormModal from './payments/PaymentFormModal.vue';
 import PaymentReceiptModal from './payments/PaymentReceiptModal.vue';
-import PaymentExtractModal from './PaymentExtractModal.vue';
 import { usePayments } from '../composables/usePayments';
+
+const PaymentExtractModal = defineAsyncComponent(() => import('./PaymentExtractModal.vue'));
 import { getStoredUser } from '../utils/session';
 import type { Payment, Kind } from '../types/payments';
 

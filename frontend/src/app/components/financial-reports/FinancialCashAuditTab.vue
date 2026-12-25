@@ -39,7 +39,7 @@ function onDateChange(e: Event) {
             :value="journalDate"
             type="date"
             @change="onDateChange"
-            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+            class="text-xs bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           />
         </div>
       </div>
@@ -69,9 +69,9 @@ function onDateChange(e: Event) {
 
         <!-- Solde Net Global -->
         <div class="bg-[#F0FDFA] border border-[#0D9488]/25 rounded-xl p-4">
-          <span class="text-xs font-semibold text-[#0D9488] uppercase tracking-wider">Flux Net de la Journée</span>
-          <p class="text-2xl font-black text-[#0D9488] mt-1">{{ (summaryData?.dailyCashJournal?.netTotal || 0).toLocaleString('fr-FR') }} TND</p>
-          <p class="text-[11px] text-[#0D9488] mt-0.5">Encaissements nets générés</p>
+          <span class="text-xs font-semibold text-[#0F766E] uppercase tracking-wider">Flux Net de la Journée</span>
+          <p class="text-2xl font-black text-[#0F766E] mt-1">{{ (summaryData?.dailyCashJournal?.netTotal || 0).toLocaleString('fr-FR') }} TND</p>
+          <p class="text-[11px] text-[#0F766E] mt-0.5">Encaissements nets générés</p>
         </div>
       </div>
 
@@ -104,7 +104,7 @@ function onDateChange(e: Event) {
       <div class="p-4 border-b border-gray-100 flex items-center justify-between">
         <div>
           <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
-            <ShieldAlert class="w-4 h-4 text-[#0D9488]" />
+            <ShieldAlert class="w-4 h-4 text-[#0F766E]" />
             <span>Traçabilité & Journal d'Audit des Paiements</span>
           </h3>
           <p class="text-xs text-gray-500 mt-0.5">Historique certifié : qui a créé, modifié, validé ou supprimé un paiement</p>
@@ -142,7 +142,7 @@ function onDateChange(e: Event) {
                 {{ log.user_name || 'Système' }}
               </td>
               <td class="py-3 px-3">
-                <span :class="['px-2 py-0.5 rounded-full text-[10px] font-bold', log.user_role === 'director' ? 'bg-[#F0FDFA] text-[#0D9488]' : 'bg-gray-100 text-gray-700']">
+                <span :class="['px-2 py-0.5 rounded-full text-[10px] font-bold', log.user_role === 'director' ? 'bg-[#F0FDFA] text-[#0F766E]' : 'bg-gray-100 text-gray-700']">
                   {{ log.user_role === 'director' ? 'Directeur' : 'Personnel' }}
                 </span>
               </td>

@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue';
-import api from '../utils/api';
+import { cachedGet } from '../utils/api';
 import type { School, CalendarImport, SectionOption } from '../types/calendar';
 
 export const levels = [1, 2, 3, 4, 5, 6];
@@ -140,28 +140,38 @@ export function useSchoolCalendar() {
     return `${first.school_name} (${formatLevel(first.level)})`;
   });
 
-  async function loadSchools() {
+  async function loadSchools(force = false) {
     try {
-      const res = await api.get('/api/schools');
-      schools.value = res.data;
+      const res = await cachedGet<School[]>('/api/schools', undefined, {
+        force,
+        onUpdate: (data) => {
+          schools.value = data || [];
+        },
+      });
+      schools.value = res.data || [];
     } catch (e) {
       errorMessage.value = extractError(e, 'Impossible de charger la liste des écoles.');
     }
   }
 
-  async function loadImports() {
+  async function loadImports(force = false) {
     loadingList.value = true;
     errorMessage.value = '';
 
     try {
-      const res = await api.get('/api/school-calendar-imports', {
+      const res = await cachedGet<CalendarImport[]>('/api/school-calendar-imports', {
         params: {
           school_id: filterSchoolId.value ?? undefined,
           level: filterLevel.value ?? undefined,
           section: filterSection.value ?? undefined
         }
+      }, {
+        force,
+        onUpdate: (data) => {
+          imports.value = data || [];
+        },
       });
-      imports.value = res.data;
+      imports.value = res.data || [];
     } catch (e) {
       imports.value = [];
       errorMessage.value = extractError(e, 'Impossible de charger les emplois du temps.');

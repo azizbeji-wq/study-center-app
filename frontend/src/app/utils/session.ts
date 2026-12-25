@@ -1,4 +1,5 @@
 // src/app/utils/session.ts
+import { clearApiCache } from './apiCache';
 
 export const SESSION_KEYS = {
   TOKEN: 'token',
@@ -45,6 +46,7 @@ export function clearSession(noticeMessage?: string): void {
   localStorage.removeItem(SESSION_KEYS.USER);
   localStorage.removeItem(SESSION_KEYS.LOGIN_TIME);
   localStorage.removeItem(SESSION_KEYS.LAST_HEARTBEAT);
+  clearApiCache();
 
   if (noticeMessage) {
     sessionStorage.setItem(SESSION_KEYS.NOTICE, noticeMessage);

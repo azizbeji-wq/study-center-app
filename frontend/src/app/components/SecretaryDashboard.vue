@@ -43,12 +43,12 @@
         </button>
         <button
           @click="isGuideOpen = true"
-          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#0D9488]/10 hover:bg-[#0D9488]/20 border border-[#0D9488]/20 text-[#0D9488] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+          class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-[#0D9488]/10 hover:bg-[#0D9488]/20 border border-[#0D9488]/20 text-[#0F766E] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           aria-label="Guide d'utilisation (Touche ?)"
           title="Guide d'utilisation (Touche ?)"
         >
           <BookOpen class="w-4 h-4" />
-          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#0D9488] text-white">?</span>
+          <span class="inline-flex items-center justify-center w-4 h-4 text-[10px] font-black rounded-full bg-[#0F766E] text-white">?</span>
         </button>
       </div>
 
@@ -60,21 +60,21 @@
           :class="[
             'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left text-sm font-medium w-full min-h-[44px] cursor-pointer',
             activeTab === tab.id
-              ? 'bg-[#F0FDFA] text-[#0D9488] font-bold'
+              ? 'bg-[#F0FDFA] text-[#0F766E] font-bold'
               : 'text-[#5A5470] hover:bg-[#F5F5F7] hover:text-[#1E1A2B]'
           ]"
         >
           <span v-if="activeTab === tab.id" class="w-2 h-2 rounded-full bg-[#D97706] shrink-0" aria-hidden="true"></span>
-          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#0D9488]' : 'text-[#5A5470]']" aria-hidden="true" />
+          <component :is="tab.icon" :class="['w-5 h-5 shrink-0', activeTab === tab.id ? 'text-[#0F766E]' : 'text-[#5A5470]']" aria-hidden="true" />
           {{ tab.label }}
         </button>
       </nav>
 
       <!-- Bouton Passerelle : Mode Enseignant (Double Rôle Personnel & Prof) -->
-      <div class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
+      <div v-if="hasTeacherPortal" class="px-3 pb-2 pt-1 border-t border-gray-100 shrink-0">
         <button
           @click="$emit('switch-portal', 'teacher'); isMobileMenuOpen = false"
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] border border-[#0F766E]/20 text-white transition-all shadow-2xs group cursor-pointer"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] border border-[#0F766E]/20 text-white transition-all shadow-2xs group cursor-pointer"
           title="Gérer vos propres cours, groupes et fiches d'appel"
         >
           <div class="flex items-center gap-2.5 min-w-0">
@@ -120,7 +120,12 @@
       <!-- Mobile Header -->
       <header class="md:hidden bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4 shrink-0">
         <div class="flex items-center gap-3">
-          <button @click="isMobileMenuOpen = true" class="p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center">
+          <button
+            @click="isMobileMenuOpen = true"
+            aria-label="Ouvrir le menu de navigation"
+            :aria-expanded="isMobileMenuOpen"
+            class="p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center"
+          >
             <Menu class="w-6 h-6" />
           </button>
           <div class="flex items-center gap-2">
@@ -144,8 +149,9 @@
           <GuideButton color-scheme="emerald" keyboard-hint="Touche ?" @open="isGuideOpen = true" />
 
           <button
+            v-if="hasTeacherPortal"
             @click="$emit('switch-portal', 'teacher')"
-            class="px-2.5 py-1.5 rounded-lg bg-[#F0FDFA] border border-[#0D9488]/25 text-[#0D9488] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F0FDFA] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
+            class="px-2.5 py-1.5 rounded-lg bg-[#F0FDFA] border border-[#0F766E]/25 text-[#0F766E] text-xs font-bold flex items-center gap-1.5 hover:bg-[#CCFBF1] transition-colors shadow-2xs cursor-pointer min-h-[44px]"
             title="Basculer vers l'espace enseignant"
           >
             <GraduationCap class="w-3.5 h-3.5" />
@@ -200,6 +206,7 @@
 
     <!-- Modale de Mon Compte (Personnel) -->
     <AccountManagementModal
+      v-if="showAccountModal"
       :is-open="showAccountModal"
       current-role="secretary"
       :current-user-name="currentDisplayName"
@@ -230,6 +237,7 @@
 
     <!-- Visite guidée -->
     <TourOverlay
+      v-if="isTourActive"
       :steps="currentTourSteps"
       :active="isTourActive"
       @finish="onTourFinish"
@@ -239,7 +247,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { ref, computed, defineAsyncComponent, onMounted, onUnmounted, watch } from 'vue';
 import { getCenterName } from '../utils/session';
 
 const centerName = computed(() => getCenterName());
@@ -248,27 +256,33 @@ import {
   Baby, UserCheck, UserCog, Menu, BarChart3, Search, GraduationCap
 } from 'lucide-vue-next';
 import DashboardOverview from './DashboardOverview.vue';
-import StudentsManagement from './StudentsManagement.vue';
-import DaycareManagement from './DaycareManagement.vue';
-import TeachersManagement from './TeachersManagement.vue';
-import ScheduleManagement from './ScheduleManagement.vue';
-import AttendanceManagement from './AttendanceManagement.vue';
-import PaymentsManagement from './PaymentsManagement.vue';
-import FinancialReports from './FinancialReports.vue';
-import SchoolCalendar from './SchoolCalendar.vue';
-import AccountManagementModal from './AccountManagementModal.vue';
 import GlobalSearchModal from './GlobalSearchModal.vue';
 import GuideDrawer from './GuideDrawer.vue';
 import GuideButton from './GuideButton.vue';
 import NewHereBanner from './NewHereBanner.vue';
-import TourOverlay from './TourOverlay.vue';
 import { useGuide, loadProgress } from '../guide/useGuide';
 import type { TabKey } from '../guide/types';
+
+const AccountManagementModal = defineAsyncComponent(() => import('./AccountManagementModal.vue'));
+const TourOverlay = defineAsyncComponent(() => import('./TourOverlay.vue'));
+
+const StudentsManagement = defineAsyncComponent(() => import('./StudentsManagement.vue'));
+const DaycareManagement = defineAsyncComponent(() => import('./DaycareManagement.vue'));
+const TeachersManagement = defineAsyncComponent(() => import('./TeachersManagement.vue'));
+const AttendanceManagement = defineAsyncComponent(() => import('./AttendanceManagement.vue'));
+const PaymentsManagement = defineAsyncComponent(() => import('./PaymentsManagement.vue'));
+const ScheduleManagement = defineAsyncComponent(() => import('./ScheduleManagement.vue'));
+const FinancialReports = defineAsyncComponent(() => import('./FinancialReports.vue'));
+const SchoolCalendar = defineAsyncComponent(() => import('./SchoolCalendar.vue'));
 
 const props = defineProps<{
   userName: string;
   permissions?: string[];
 }>();
+
+const hasTeacherPortal = computed(() =>
+  Array.isArray(props.permissions) && props.permissions.includes('teacher_portal')
+);
 
 defineEmits<{
   (e: 'logout'): void;

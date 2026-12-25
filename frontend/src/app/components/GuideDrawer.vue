@@ -42,7 +42,7 @@
         <!-- En-tête -->
         <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0 bg-white">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-[#0D9488] flex items-center justify-center shrink-0">
+            <div class="w-8 h-8 rounded-xl bg-[#0F766E] flex items-center justify-center shrink-0">
               <BookOpen class="w-4 h-4 text-[#F0FDFA]" />
             </div>
             <h2 :id="titleId" class="text-base font-bold text-gray-900">Guide d'utilisation</h2>
@@ -50,7 +50,7 @@
           <button
             ref="closeButtonRef"
             @click="close"
-            class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+            class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
             aria-label="Fermer le guide"
           >
             <X class="w-5 h-5" />
@@ -83,7 +83,7 @@
                 class="h-2 bg-gray-200 rounded-full overflow-hidden"
               >
                 <div
-                  class="h-full bg-[#0D9488] rounded-full transition-all duration-500"
+                  class="h-full bg-[#0F766E] rounded-full transition-all duration-500"
                   :style="{ width: `${checklistProgress}%` }"
                 />
               </div>
@@ -104,9 +104,9 @@
               >
                 <button
                   @click="toggleChecklist(item)"
-                  class="shrink-0 w-5 h-5 mt-0.5 rounded-full border-2 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  class="shrink-0 w-5 h-5 mt-0.5 rounded-full border-2 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                   :class="isDone(item.key)
-                    ? 'bg-[#0D9488] border-[#0D9488]'
+                    ? 'bg-[#0F766E] border-[#0D9488]'
                     : 'border-gray-300 bg-white'"
                   :aria-label="isDone(item.key) ? `Marquer non fait : ${item.label}` : `Marquer fait : ${item.label}`"
                   :aria-pressed="isDone(item.key)"
@@ -124,7 +124,7 @@
                   <button
                     v-if="item.targetTab && !isDone(item.key)"
                     @click="navigateToTab(item.targetTab)"
-                    class="mt-1.5 text-xs font-bold text-[#0D9488] hover:underline focus:outline-none focus:ring-1 focus:ring-[#0D9488] rounded"
+                    class="mt-1.5 text-xs font-bold text-[#0F766E] hover:underline focus:outline-none focus:ring-1 focus:ring-[#0F766E] rounded"
                   >
                     Aller a cet onglet &rarr;
                   </button>
@@ -144,12 +144,12 @@
             </p>
             <button
               @click="startTour"
-              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-bold text-sm rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2"
+              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:ring-offset-2"
             >
               <Play class="w-4 h-4" />
               Lancer la visite guidée de cette page
             </button>
-            <p v-if="isTourDone(currentTab)" class="text-xs text-[#0D9488] font-medium mt-2 text-center">
+            <p v-if="isTourDone(currentTab)" class="text-xs text-[#0F766E] font-medium mt-2 text-center">
               Visite deja effectuee. Vous pouvez la relancer.
             </p>
           </div>
@@ -188,7 +188,7 @@
             <a
               href="/guide_utilisation.html"
               target="_blank"
-              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-[#0D9488] text-[#0D9488] font-bold text-sm rounded-xl hover:bg-[#0D9488]/5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488] no-underline"
+              class="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-[#0D9488] text-[#0F766E] font-bold text-sm rounded-xl hover:bg-[#0D9488]/5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F766E] no-underline"
             >
               <BookOpen class="w-4 h-4" />
               <span>Ouvrir le manuel officiel</span>

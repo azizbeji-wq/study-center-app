@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Student;
-use App\Models\Teacher;
 use App\Models\Pricing;
+use App\Services\CenterCache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -17,7 +17,23 @@ class AttendanceController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Attendance::with(['student', 'teacher'])->orderBy('session_date', 'desc');
+        $query = Attendance::select([
+                'id',
+                'student_id',
+                'teacher_id',
+                'group_name',
+                'subject_name',
+                'session_date',
+                'status',
+                'notes',
+                'created_at',
+                'updated_at',
+            ])
+            ->with([
+                'student:id,name,phone,level,group_name',
+                'teacher:id,name,subject',
+            ])
+            ->orderBy('session_date', 'desc');
 
         if ($request->filled('student_id')) {
             $query->where('student_id', $request->student_id);
@@ -89,7 +105,7 @@ class AttendanceController extends Controller
             'records.*.notes'      => 'nullable|string',
         ]);
 
-        $saved = DB::transaction(function () use ($data) {
+        $saved = CenterCache::withoutInvalidation(fn () => DB::transaction(function () use ($data) {
             $saved = [];
             foreach ($data['records'] as $record) {
                 $item = Attendance::updateOrCreate(
@@ -108,7 +124,7 @@ class AttendanceController extends Controller
                 $saved[] = $item;
             }
             return $saved;
-        });
+        }));
 
         $date = $data['session_date'];
         $subject = $data['subject_name'];

@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue';
-import api from '../utils/api';
+import api, { cachedGet } from '../utils/api';
 import { parseSubjects } from '../utils/teacherSubjects';
 import type { Teacher, PayoutFilter } from '../types/teachers';
 
@@ -123,11 +123,16 @@ export function useTeachers() {
     });
   });
 
-  async function loadTeachers() {
+  async function loadTeachers(force = false) {
     loading.value = true;
     try {
-      const res = await api.get('/api/teachers');
-      teachers.value = res.data;
+      const res = await cachedGet<Teacher[]>('/api/teachers', undefined, {
+        force,
+        onUpdate: (data) => {
+          teachers.value = data || [];
+        },
+      });
+      teachers.value = res.data || [];
     } catch (e: any) {
       console.error('Erreur chargement enseignants:', e);
     } finally {
